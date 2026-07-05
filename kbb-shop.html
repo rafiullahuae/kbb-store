@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop · K-Beauty Bliss</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --cream:#FFF8F5; --pink-soft:#FFF0F4; --blush:#FCE0E8;
+  --pink:#E0567B; --pink-deep:#C13E63; --pink-ink:#A82F53;
+  --ink:#2A2228; --ink-2:#5E545A; --muted:#8C828A;
+  --line:rgba(42,34,40,.10); --line-2:rgba(42,34,40,.06);
+  --sale:#E23A4E; --gold:#BE8E2E; --green:#2E9E6B;
+  --r-s:8px; --r-m:14px; --r-l:20px;
+  --sh-s:0 1px 2px rgba(42,34,40,.05), 0 3px 10px rgba(42,34,40,.05);
+  --sh-m:0 8px 26px rgba(42,34,40,.10);
+  --sh-l:0 20px 60px rgba(42,34,40,.20);
+  --sans:"Poppins", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.5}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+::selection{background:var(--blush)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+/* announcement + header */
+.anno{background:var(--ink);color:#F6E9EE;font-size:12.5px;text-align:center;padding:8px 14px}
+.anno b{color:#fff}
+.head{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid var(--line-2)}
+.head-in{display:flex;align-items:center;gap:18px;height:68px}
+.logo{font-weight:800;font-size:21px;color:var(--pink-deep);letter-spacing:-.02em;white-space:nowrap}
+.logo span{color:var(--ink)}
+.search-in{flex:1;max-width:520px;display:flex;align-items:center;gap:10px;background:var(--cream);
+  border:1.5px solid var(--line);border-radius:12px;padding:0 6px 0 16px;transition:.16s var(--ease)}
+.search-in:focus-within{border-color:var(--pink);background:#fff;box-shadow:0 0 0 4px var(--pink-soft)}
+.search-in svg{width:18px;height:18px;color:var(--muted);flex-shrink:0}
+.search-in input{flex:1;border:none;background:none;outline:none;font-size:14px;color:var(--ink);padding:11px 0}
+.tools{display:flex;align-items:center;gap:4px;margin-left:auto}
+.tool{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--ink);position:relative;transition:.14s var(--ease)}
+.tool:hover{background:var(--pink-soft);color:var(--pink-deep)}
+.tool svg{width:22px;height:22px}
+.tool .ct{position:absolute;top:4px;right:4px;min-width:17px;height:17px;border-radius:99px;background:var(--pink);
+  color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;padding:0 4px;border:2px solid #fff}
+/* site menu + mobile burger */
+.burger{display:none;width:44px;height:44px;border-radius:12px;place-items:center;color:var(--ink);background:none;border:none;cursor:pointer}
+.burger:hover{background:var(--pink-soft);color:var(--pink-deep)}
+.burger svg{width:24px;height:24px}
+.nav-links{display:flex;align-items:center;gap:20px}
+.nav-links a{color:var(--ink-2);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap;transition:.14s var(--ease)}
+.nav-links a:hover{color:var(--pink-deep)}
+.mnav{position:fixed;top:0;left:0;height:100%;width:300px;max-width:85vw;background:#fff;z-index:110;transform:translateX(-100%);transition:.3s var(--ease);display:flex;flex-direction:column;padding:20px}
+.mnav.on{transform:translateX(0)}
+.mnav-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.mnav-h .logo{font-size:19px}
+.mnav-x{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:20px;color:var(--ink-2);background:none;border:none;cursor:pointer}
+.mnav a{display:block;padding:14px 6px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;border-bottom:1px solid var(--line-2)}
+.mnav a:hover{color:var(--pink-deep)}
+.navov{position:fixed;inset:0;background:rgba(42,34,40,.42);z-index:105;opacity:0;visibility:hidden;transition:.3s var(--ease)}
+.navov.on{opacity:1;visibility:visible}
+
+/* page head */
+.crumb{font-size:12.5px;color:var(--muted);padding:18px 0 4px}
+.crumb b{color:var(--ink-2)}
+.ptitle{font-size:32px;font-weight:600;letter-spacing:-.02em;line-height:1.08}
+.psub{color:var(--ink-2);font-size:14px;margin-top:3px}
+
+.shop{display:grid;grid-template-columns:250px 1fr;gap:28px;padding:22px 0 60px}
+
+/* filters */
+.fcol{align-self:start;position:sticky;top:82px;max-height:calc(100vh - 100px);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
+.fcol.no-sticky{position:static;max-height:none}
+.fgroup{border-bottom:1px solid rgba(224,86,123,.12);padding:15px 0}
+.fgroup:first-child{padding-top:8px}
+.fgroup:last-child{border-bottom:0}
+.fgroup h4{font-size:12.5px;font-weight:700;margin-bottom:11px;display:flex;justify-content:space-between;align-items:center;color:var(--pink-ink);letter-spacing:.01em}
+.fopt{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--ink-2);padding:5px 0;cursor:pointer}
+.fopt:hover{color:var(--pink-deep)}
+.fopt .cb{width:18px;height:18px;border:1.5px solid var(--line);border-radius:5px;display:grid;place-items:center;flex-shrink:0;background:#fff;transition:.12s}
+.fopt .cb svg{width:11px;height:11px;color:#fff;opacity:0}
+.fopt.on .cb{background:var(--pink);border-color:var(--pink)}
+.fopt.on .cb svg{opacity:1}
+.fopt .ct{margin-left:auto;font-size:11.5px;color:var(--muted)}
+.fopt.on{color:var(--pink-deep);font-weight:600}
+.pchips{display:flex;flex-wrap:wrap;gap:7px}
+.pchip{font-size:12px;font-weight:600;color:var(--ink-2);padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:#fff;transition:.14s}
+.pchip:hover{border-color:var(--pink)}
+.pchip.on{background:var(--pink-soft);color:var(--pink-deep);border-color:transparent}
+.ftog{display:flex;align-items:center;justify-content:space-between;font-size:13.5px;font-weight:500;padding:5px 0}
+.tog{width:40px;height:23px;border-radius:99px;background:var(--line);position:relative;transition:.18s;cursor:pointer;flex-shrink:0}
+.tog::after{content:"";position:absolute;top:2.5px;left:2.5px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:.18s}
+.tog.on{background:var(--pink)}.tog.on::after{transform:translateX(17px)}
+
+/* toolbar */
+.gtop{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.gcount{font-size:13.5px;color:var(--ink-2)}.gcount b{color:var(--ink)}
+.sortsel{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
+.sortsel select{font-family:inherit;font-size:13px;border:1px solid var(--line);border-radius:10px;padding:8px 11px;background:#fff;color:var(--ink);cursor:pointer}
+.mobi-filter{display:none;align-items:center;gap:7px;font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:10px;padding:8px 13px;background:#fff}
+.mobi-filter svg{width:16px;height:16px}
+.gright{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sortsel{margin-left:0}
+.colsel{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.colsel button{width:38px;height:38px;display:grid;place-items:center;color:var(--muted);transition:.14s}
+.colsel button+button{border-left:1px solid var(--line)}
+.colsel button.on{background:var(--pink-soft);color:var(--pink-deep)}
+.colsel svg{width:18px;height:18px}
+#showFilters{display:none;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--pink-deep);background:var(--pink-soft);border-radius:10px;padding:9px 15px;white-space:nowrap;flex-shrink:0}
+#showFilters:hover{background:var(--blush)}
+.mobi-filter{white-space:nowrap;flex-shrink:0}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--pink);margin:6px 0 7px}
+/* colorful filter panel */
+.fpanel{background:linear-gradient(178deg,#FFF8F5,#FFF0F4 52%,#FCE7EE);border:1px solid rgba(224,86,123,.18);border-radius:18px;padding:2px 16px 16px;box-shadow:0 12px 34px rgba(224,86,123,.10)}
+.fhead{display:flex;align-items:center;padding:15px 2px 12px;margin-bottom:2px;border-bottom:1px solid rgba(224,86,123,.14)}
+.ftitle{font-weight:600;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--pink-ink)}
+.fhide{margin-left:auto;font-size:12px;font-weight:600;color:var(--pink-deep);background:#fff;border:1px solid rgba(224,86,123,.25);border-radius:99px;padding:6px 13px;transition:.14s}
+.fhide:hover{background:var(--pink);color:#fff;border-color:transparent}
+.fclose{display:none;margin-left:auto;width:34px;height:34px;border-radius:9px;place-items:center;color:var(--pink-deep);font-size:16px}
+.catdot{width:9px;height:9px;border-radius:50%;flex-shrink:0;box-shadow:0 0 0 2px rgba(255,255,255,.8)}
+.achips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.achip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--pink-deep);background:var(--pink-soft);border-radius:99px;padding:6px 8px 6px 12px}
+.achip button{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;background:rgba(193,62,99,.15);color:var(--pink-deep);font-size:11px;line-height:1}
+.achip.clear{background:none;color:var(--ink-2);padding:6px 4px}
+
+/* grid */
+.grid{display:grid;gap:18px}
+.grid[data-cols="2"]{grid-template-columns:repeat(2,1fr)}
+.grid[data-cols="3"]{grid-template-columns:repeat(3,1fr)}
+.grid[data-cols="4"]{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1080px){.grid[data-cols="4"]{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:820px){.grid{grid-template-columns:repeat(2,1fr)!important}}
+@media(max-width:680px){.grid{gap:12px}}
+.pc{background:#fff;border:1px solid var(--line-2);border-radius:var(--r-m);overflow:hidden;transition:.18s var(--ease);display:flex;flex-direction:column}
+.pc:hover{box-shadow:var(--sh-m);transform:translateY(-3px);border-color:transparent}
+.pc .ph{position:relative;aspect-ratio:1;display:grid;place-items:center;cursor:pointer;overflow:hidden}
+.pc .binit{font-size:13px;font-weight:800;color:rgba(42,34,40,.34);letter-spacing:.05em;text-align:center;padding:0 12px}
+.lbl{position:absolute;display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:800;color:#fff;padding:4px 8px;border-radius:7px;box-shadow:0 3px 9px rgba(0,0,0,.16);white-space:nowrap;z-index:2}
+.heart{position:absolute;top:9px;right:9px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.9);backdrop-filter:blur(4px);display:grid;place-items:center;z-index:3;transition:.14s;box-shadow:var(--sh-s)}
+.heart svg{width:17px;height:17px;color:var(--ink-2);transition:.14s}
+.heart:hover{background:#fff}.heart.on svg{color:var(--pink);fill:var(--pink)}
+.qv{position:absolute;left:50%;bottom:12px;transform:translateX(-50%) translateY(12px);background:rgba(255,255,255,.96);backdrop-filter:blur(4px);
+  font-size:12px;font-weight:600;color:var(--ink);padding:8px 16px;border-radius:99px;box-shadow:var(--sh-m);opacity:0;transition:.18s var(--ease);z-index:2;white-space:nowrap}
+.pc:hover .qv{opacity:1;transform:translateX(-50%) translateY(0)}
+.cbody{padding:12px 13px 14px;display:flex;flex-direction:column;gap:3px;flex:1}
+.cbrand{font-size:11px;font-weight:700;color:var(--pink-deep);text-transform:uppercase;letter-spacing:.04em}
+.cname{font-size:13px;font-weight:500;line-height:1.32;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
+.crate{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)}
+.stars{color:#ddd;font-size:12px;letter-spacing:1px}.stars .f{color:var(--gold)}
+.cprice{margin-top:4px;font-size:15px;font-weight:700;color:var(--ink)}
+.cprice .fromlbl{font-size:11px;font-weight:500;color:var(--muted)}
+.addbtn.choose{text-decoration:none;justify-content:center}
+.cprice s{color:var(--muted);font-weight:500;font-size:12px;margin-left:6px}
+.cprice .off{color:var(--sale);font-size:11px;font-weight:700;margin-left:6px}
+.addbtn{margin-top:11px;width:100%;height:40px;border-radius:10px;background:var(--ink);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:7px;transition:.16s}
+.addbtn:hover{background:var(--pink-deep)}
+.addbtn svg{width:16px;height:16px}
+.addbtn.out{background:var(--cream);color:var(--muted);cursor:not-allowed}
+.loadmore{display:block;margin:30px auto 0;border:1.5px solid var(--pink);color:var(--pink-deep);font-weight:600;font-size:14px;padding:12px 28px;border-radius:99px;transition:.16s}
+.loadmore:hover{background:var(--pink-soft)}
+.empty{text-align:center;padding:60px 20px;color:var(--muted)}
+.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
+
+/* drawers */
+.scrim{position:fixed;inset:0;background:rgba(42,34,40,.42);backdrop-filter:blur(2px);z-index:90;opacity:0;visibility:hidden;transition:.25s}
+.scrim.on{opacity:1;visibility:visible}
+.dw{position:fixed;top:0;right:0;height:100%;width:410px;max-width:92vw;background:#fff;z-index:95;display:flex;flex-direction:column;transform:translateX(100%);transition:.3s var(--ease);box-shadow:var(--sh-l)}
+.dw.on{transform:none}
+.dw.left{left:0;right:auto;transform:translateX(-100%);width:320px}
+.dw.left.on{transform:none}
+.dwh{display:flex;align-items:center;gap:10px;padding:18px 20px;border-bottom:1px solid var(--line-2)}
+.dwh b{font-size:16px;font-weight:700}
+.dwh .x{margin-left:auto;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:var(--ink-2)}
+.dwh .x:hover{background:var(--pink-soft);color:var(--pink-deep)}
+.dwb{flex:1;overflow-y:auto;padding:18px 20px}
+.dwf{padding:16px 20px;border-top:1px solid var(--line-2)}
+
+/* cart */
+.fship{background:var(--pink-soft);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:12.5px;color:var(--pink-ink)}
+.fbar{height:7px;background:#fff;border-radius:99px;margin-top:8px;overflow:hidden}
+.fbar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--pink-deep));border-radius:99px;transition:.4s}
+.ci{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line-2)}
+.ci .cth{width:62px;height:62px;border-radius:10px;display:grid;place-items:center;font-size:10px;font-weight:800;color:rgba(42,34,40,.4);flex-shrink:0}
+.ci .cinfo{flex:1;min-width:0}
+.ci .cn2{font-size:13px;font-weight:500;line-height:1.3}
+.ci .cb2{font-size:11px;color:var(--pink-deep);font-weight:700;text-transform:uppercase}
+.ci .cp2{font-size:13px;font-weight:700;margin-top:3px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;margin-top:7px}
+.qty button{width:28px;height:28px;display:grid;place-items:center;color:var(--ink-2);font-size:15px}
+.qty button:hover{color:var(--pink-deep)}
+.qty span{min-width:28px;text-align:center;font-size:13px;font-weight:600}
+.ci .rm{align-self:flex-start;color:var(--muted);font-size:11px;text-decoration:underline;margin-top:4px}
+.sumrow{display:flex;justify-content:space-between;font-size:14px;margin-bottom:7px}
+.sumrow.tot{font-size:17px;font-weight:800;margin:10px 0 4px}
+.paybadges{display:flex;gap:6px;align-items:center;justify-content:center;margin-top:10px;font-size:10.5px;color:var(--muted);flex-wrap:wrap}
+.paybadges span{border:1px solid var(--line);border-radius:6px;padding:3px 7px;font-weight:600;color:var(--ink-2)}
+.cobtn{width:100%;height:50px;border-radius:12px;background:var(--pink);color:#fff;font-size:15px;font-weight:700;margin-top:4px;transition:.16s}
+.cobtn:hover{background:var(--pink-deep)}
+.btn-ghost{width:100%;height:44px;border-radius:11px;border:1.5px solid var(--line);color:var(--ink);font-weight:600;font-size:13.5px;margin-top:9px}
+
+/* quick view modal */
+.qvbg{position:fixed;inset:0;background:rgba(42,34,40,.5);backdrop-filter:blur(3px);z-index:100;display:none;place-items:center;padding:20px}
+.qvbg.on{display:grid}
+.qvm{background:#fff;border-radius:var(--r-l);max-width:760px;width:100%;max-height:90vh;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;box-shadow:var(--sh-l)}
+@media(max-width:640px){.qvm{grid-template-columns:1fr;max-height:92vh;overflow-y:auto}}
+.qvm .qvimg{aspect-ratio:1;display:grid;place-items:center;position:relative}
+.qvm .qvinfo{padding:26px;overflow-y:auto;position:relative}
+.qvm .qvx{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center;z-index:3}
+.qvm h3{font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.2;margin:4px 0 8px}
+.qvm .qvprice{font-size:22px;font-weight:800;margin:12px 0}
+.qvm .qvprice s{font-size:15px;color:var(--muted);font-weight:500;margin-left:8px}
+.qvm .qvdesc{font-size:13.5px;color:var(--ink-2);line-height:1.6;margin-bottom:16px}
+.qvtags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.qvtag{font-size:11px;font-weight:600;color:var(--pink-deep);background:var(--pink-soft);border-radius:99px;padding:5px 11px}
+
+/* toast */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-size:13.5px;font-weight:500;padding:13px 20px;border-radius:12px;box-shadow:var(--sh-l);z-index:120;opacity:0;transition:.25s var(--ease);pointer-events:none;display:flex;align-items:center;gap:9px}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast svg{width:17px;height:17px;color:#7BE0A8}
+
+@media(max-width:900px){
+  .shop{grid-template-columns:1fr}
+  .fcol{position:fixed;top:0;left:0;height:100%;width:300px;max-width:90vw;z-index:95;transform:translateX(-100%);transition:.3s var(--ease);overflow-y:auto}
+  .filters-open .fcol{transform:none}
+  .fpanel{border-radius:0;border:0;box-shadow:none;min-height:100%;padding:2px 16px 28px}
+  .fhide{display:none}
+  .fclose{display:grid}
+  .mobi-filter{display:inline-flex}
+  .colsel{display:none}
+  .search-in{display:none}
+  .nav-links{display:none}
+  .burger{display:grid}
+}
+@media(min-width:901px){
+  body.filters-hidden .shop{grid-template-columns:1fr}
+  body.filters-hidden .fcol{display:none}
+  body.filters-hidden #showFilters{display:inline-flex}
+}
+.searchwrap{position:relative;flex:1;max-width:520px;display:flex}
+.searchwrap .search-in{flex:1;max-width:none;width:100%}
+.sclear{border:none;background:none;color:var(--muted);font-size:15px;cursor:pointer;padding:2px 4px;line-height:1;border-radius:50%}
+.sclear:hover{color:var(--pink-deep);background:var(--pink-soft)}
+.spanel{position:absolute;top:calc(100% + 10px);left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--sh-l);padding:8px;z-index:120;display:none;max-height:76vh;overflow:auto;-webkit-overflow-scrolling:touch}
+.spanel.on{display:block;animation:spop .15s var(--ease)}
+@keyframes spop{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:none}}
+.s-head{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);padding:11px 11px 6px;display:flex;justify-content:space-between;align-items:center}
+.s-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 9px 8px}
+.s-chip{font-size:12px;font-weight:500;padding:6px 12px;border-radius:999px;background:var(--cream);color:var(--ink-2);border:1px solid var(--line);cursor:pointer;transition:.12s var(--ease)}
+.s-chip:hover{background:var(--pink-soft);color:var(--pink-deep);border-color:transparent}
+.s-item{display:flex;align-items:center;gap:11px;padding:7px 10px;border-radius:var(--r-m);cursor:pointer}
+.s-item:hover,.s-item.sel{background:var(--cream)}
+.s-thumb{width:42px;height:42px;border-radius:9px;flex-shrink:0;border:1px solid var(--line)}
+.s-meta{flex:1;min-width:0}
+.s-name{font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.005em}
+.s-name mark{background:none;color:var(--pink-deep);font-weight:500;padding:0}
+.s-brand{font-size:11px;color:var(--muted);margin-top:1px}
+.s-price{font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap;text-align:right}
+.s-price s{display:block;color:var(--muted);font-weight:400;font-size:10px}
+.s-price .now{color:var(--sale)}
+.s-sug{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--r-m);cursor:pointer;font-size:12.5px;font-weight:400;color:var(--ink-2)}
+.s-sug:hover,.s-sug.sel{background:var(--cream)}
+.s-sug .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--pink-soft);color:var(--pink-deep);font-size:12px;flex-shrink:0}
+.s-sug mark{background:none;color:var(--pink-deep);font-weight:500;padding:0}
+.s-sug .tag{margin-left:auto;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.05em;font-weight:500}
+.s-all{margin-top:4px;padding:12px;border-top:1px solid var(--line-2);font-size:12.5px;font-weight:500;color:var(--pink-deep);cursor:pointer;text-align:center}
+.s-all:hover{background:var(--pink-soft)}
+.s-empty{padding:28px 16px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7}
+.scancel{display:none;border:none;background:none;color:var(--pink-deep);font-weight:500;font-size:13.5px;cursor:pointer;white-space:nowrap;padding:4px 4px}
+@media(max-width:760px){
+  .search-in{display:flex}                      /* re-enable search on mobile */
+  .searchwrap{position:static;flex:1;min-width:0}
+  .head-in{gap:8px}
+  .logo{font-size:17px}
+  .search-in{padding:0 6px 0 13px}
+  .search-in input{font-size:13px;padding:7px 0;min-width:0}
+  .search-in svg{width:16px;height:16px}
+  /* tap to search: the header stays put; a slim full-width bar drops in directly below it */
+  .searchwrap.expanded{position:absolute;top:100%;left:0;right:0;z-index:5;background:#fff;display:flex;align-items:center;gap:6px;padding:7px 12px;box-shadow:var(--sh-m);border-top:1px solid var(--line-2)}
+  .searchwrap.expanded .search-in{flex:1}
+  .searchwrap.expanded .scancel{display:block}
+  /* results open beneath the dropped-in bar — never over it or the header */
+  .spanel{position:absolute;top:calc(100% + 6px);left:8px;right:8px;max-height:calc(100vh - 160px)}
+  .searchwrap.expanded .spanel{top:calc(100% + 6px);left:6px;right:6px}
+}
+
+/* ===== category bar + mega menus (real KBB menu) ===== */
+.catbar{position:sticky;top:68px;z-index:59;background:#fff;border-bottom:1px solid var(--line-2)}
+.catbar-in{display:flex;align-items:center;gap:0;height:46px}
+.cat{position:relative;display:flex;align-items:center;gap:4px;padding:0 11px;height:46px;font-size:13.5px;font-weight:500;color:var(--ink);text-decoration:none;white-space:nowrap;cursor:pointer;transition:.14s var(--ease)}
+.cat:hover{color:var(--pink-deep)}
+.cat .chev{width:12px;height:12px;transition:.2s var(--ease)}
+.cat.has-mega:hover .chev{transform:rotate(180deg)}
+.cat.sale{color:var(--sale);font-weight:700;letter-spacing:.01em}
+.cat.sale:hover{color:#b02a3b}
+.mega{position:absolute;top:100%;left:0;background:#fff;border:1px solid var(--line);border-top:2px solid var(--pink);border-radius:0 0 14px 14px;box-shadow:var(--sh-l);padding:14px;display:none;z-index:120;animation:mfade .16s var(--ease)}
+@keyframes mfade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.cat.has-mega:hover .mega{display:block}
+.mega-title{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);padding:2px 10px 8px}
+.mega a{display:block;padding:8px 10px;border-radius:8px;font-size:13px;font-weight:400;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.mega a:hover{background:var(--pink-soft);color:var(--pink-deep)}
+.mega-skin{min-width:220px}
+.mega-all{color:var(--pink-deep)!important;font-weight:600!important;margin-top:4px;border-top:1px solid var(--line-2)}
+.mega-brands{right:0;left:auto;grid-template-columns:170px 1fr;gap:12px;width:min(760px,86vw)}
+.cat.has-mega:hover .mega-brands{display:grid}
+.mega-brands .mcol-trend{border-right:1px solid var(--line-2);padding-right:8px}
+.mega-brands .bgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:0 6px;max-height:56vh;overflow:auto}
+.mega-brands .bgrid a{font-size:12.5px;padding:6px 8px}
+/* mobile drawer dropdowns */
+.mnav{overflow-y:auto}
+.mnav details summary{list-style:none;cursor:pointer;padding:14px 6px;font-size:15px;font-weight:500;color:var(--ink);border-bottom:1px solid var(--line-2);display:flex;justify-content:space-between;align-items:center}
+.mnav details summary::-webkit-details-marker{display:none}
+.mnav details summary::after{content:'+';color:var(--muted);font-size:18px}
+.mnav details[open] summary::after{content:'–'}
+.mnav .msub{padding:4px 0 8px}
+.mnav .msub a{padding:11px 6px 11px 18px;font-size:14px;font-weight:400;border-bottom:1px solid var(--line-2)}
+.mnav .msale{color:var(--sale);font-weight:700}
+/* show catbar on desktop, burger+drawer on smaller */
+@media(max-width:1024px){.catbar{display:none}.burger{display:grid}}
+
+/* === desktop header redesign v2 (keeps all functionality) === */
+.catbar{background:#fff;border-bottom:1px solid var(--line-2)}
+.catbar-in{gap:3px;height:52px}
+.cat{font-size:13px;font-weight:500;letter-spacing:.015em;padding:0 13px;height:52px;color:var(--ink-2)}
+.cat:hover{color:var(--pink-deep)}
+.cat::after{content:"";position:absolute;left:13px;right:13px;bottom:9px;height:2px;background:var(--pink);border-radius:2px;transform:scaleX(0);transform-origin:center;transition:transform .22s var(--ease)}
+.cat:not(.sale):hover::after{transform:scaleX(1)}
+.cat .chev{opacity:.55}
+.cat.sale{color:var(--sale);font-weight:600;background:var(--pink-soft);border-radius:99px;height:30px;padding:0 14px;margin:0 6px;align-self:center;letter-spacing:.02em}
+.cat.sale:hover{background:var(--sale);color:#fff}
+.cat.sale::after{display:none}
+.mega{border:1px solid var(--line-2);border-top:2px solid var(--pink);border-radius:0 0 16px 16px;box-shadow:0 22px 48px rgba(42,34,40,.15);padding:18px}
+.mega-title{color:var(--pink-deep);letter-spacing:.1em}
+.mega a{border-radius:10px}
+.mega a:hover{background:var(--pink-soft);color:var(--pink-deep)}
+.mega-brands{border-radius:0 0 16px 16px}
+</style>
+</head>
+<body>
+<div class="anno">✨ Free UAE delivery over <b>AED 100</b> · Pay in 4 with <b>Tabby</b> &amp; <b>Tamara</b> · Authentic Korean skincare</div>
+
+<header class="head"><div class="wrap head-in">
+  <button class="burger" aria-label="Menu" onclick="document.getElementById('mnav').classList.add('on');document.getElementById('navov').classList.add('on')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="logo" href="kbb-home.html" style="text-decoration:none">K-Beauty<span>Bliss</span></a>
+  <div class="searchwrap" id="searchWrap">
+    <label class="search-in">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg>
+      <input id="search" placeholder="Search products, brands…" autocomplete="off">
+      <button class="sclear" id="sclear" type="button" aria-label="Clear search" style="display:none">✕</button>
+    </label>
+    <button class="scancel" id="scancel" type="button">Cancel</button>
+    <div class="spanel" id="searchPanel"></div>
+  </div>
+  <div class="tools">
+    <button class="tool" id="wishBtn" aria-label="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.5-1.5 3-3.4 3-5.5A4.5 4.5 0 0 0 12 5 4.5 4.5 0 0 0 2 8.5C2 12 5 14.5 12 21c7-6.5 7-7 7-7z"/></svg><span class="ct" id="wishCt" style="display:none">0</span></button>
+    <button class="tool" id="cartBtn" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M6 6 5 3H2"/></svg><span class="ct" id="cartCt" style="display:none">0</span></button>
+  </div>
+</div></header>
+
+<nav class="catbar"><div class="wrap catbar-in"><div class="cat has-mega">Skincare <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg><div class="mega mega-skin"><div class="mega-title">Shop Skincare</div><a href="kbb-category.html?cat=Cleansing%20Oils">Cleansing Oils</a><a href="kbb-category.html?cat=Face%20Washes">Face Washes</a><a href="kbb-category.html?cat=Exfoliators">Exfoliators</a><a href="kbb-category.html?cat=Toners">Toners</a><a href="kbb-category.html?cat=Face%20Serums">Face Serums</a><a href="kbb-category.html?cat=Eye%20Care">Eye Care</a><a href="kbb-category.html?cat=Face%20Masks">Face Masks</a><a href="kbb-category.html?cat=Moisturizers">Moisturizers</a><a href="kbb-category.html?cat=Lip%20Care">Lip Care</a><a href="kbb-category.html?cat=Sunscreens">Sunscreens</a><a href="kbb-category.html?cat=Skincare" class="mega-all">View all Skincare →</a></div></div><a class="cat" href="kbb-category.html?cat=Sunscreens">Sunscreens</a><a class="cat" href="kbb-category.html?cat=Moisturizers">Moisturizers</a><a class="cat" href="kbb-category.html?cat=Toners">Toners</a><a class="cat" href="kbb-category.html?cat=Lip Care">Lip Care</a><a class="cat" href="kbb-category.html?cat=Hair Care">Hair Care</a><a class="cat" href="kbb-category.html?cat=Skincare Sets">Skincare Sets</a><a class="cat sale" href="kbb-shop.html?sale=1">SUPER SALE</a><a class="cat" href="kbb-category.html?cat=Beauty Devices">Beauty Devices</a><a class="cat" href="kbb-shop.html?maxprice=54">Under 54 AED</a><div class="cat has-mega">Brands <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg><div class="mega mega-brands"><div class="mcol mcol-trend"><div class="mega-title">Trending</div><a href="kbb-category.html?brand=Anua">Anua</a><a href="kbb-category.html?brand=Beauty%20of%20Joseon">Beauty of Joseon</a><a href="kbb-category.html?brand=COSRX">COSRX</a><a href="kbb-category.html?brand=Medicube">Medicube</a><a href="kbb-category.html?brand=SKIN%201004">SKIN 1004</a><a href="kbb-category.html?brand=LANEIGE">LANEIGE</a><a href="kbb-category.html?brand=numbuzin">numbuzin</a><a href="kbb-category.html?brand=Goodal">Goodal</a><a href="kbb-category.html?brand=Axis-Y">Axis-Y</a><a href="kbb-category.html?brand=SOME%20BY%20MI">SOME BY MI</a></div><div class="mcol-all"><div class="mega-title">All Brands</div><div class="bgrid"><a href="kbb-category.html?brand=Abib">Abib</a><a href="kbb-category.html?brand=Anua">Anua</a><a href="kbb-category.html?brand=APLB">APLB</a><a href="kbb-category.html?brand=Aquaphor">Aquaphor</a><a href="kbb-category.html?brand=Axis-Y">Axis-Y</a><a href="kbb-category.html?brand=A'PIEU">A'PIEU</a><a href="kbb-category.html?brand=APRILSKIN">APRILSKIN</a><a href="kbb-category.html?brand=Arencia">Arencia</a><a href="kbb-category.html?brand=Aromatica">Aromatica</a><a href="kbb-category.html?brand=Beauty%20of%20Joseon">Beauty of Joseon</a><a href="kbb-category.html?brand=Beauty%20Works">Beauty Works</a><a href="kbb-category.html?brand=B_LAB">B_LAB</a><a href="kbb-category.html?brand=BANILA%20CO">BANILA CO</a><a href="kbb-category.html?brand=Benton">Benton</a><a href="kbb-category.html?brand=BIODANCE">BIODANCE</a><a href="kbb-category.html?brand=Celimax">Celimax</a><a href="kbb-category.html?brand=Centellian24">Centellian24</a><a href="kbb-category.html?brand=COSRX">COSRX</a><a href="kbb-category.html?brand=d'Alba">d'Alba</a><a href="kbb-category.html?brand=Dr.Althea">Dr.Althea</a><a href="kbb-category.html?brand=Dr.Reju-All">Dr.Reju-All</a><a href="kbb-category.html?brand=Dear%20Klairs">Dear Klairs</a><a href="kbb-category.html?brand=Dr.%20Ceuracle">Dr. Ceuracle</a><a href="kbb-category.html?brand=Dr.G">Dr.G</a><a href="kbb-category.html?brand=Dr.%20Jart%2B">Dr. Jart+</a><a href="kbb-category.html?brand=Dr.Melaxin">Dr.Melaxin</a><a href="kbb-category.html?brand=EQQUALBERRY">EQQUALBERRY</a><a href="kbb-category.html?brand=ETUDE">ETUDE</a><a href="kbb-category.html?brand=EUNYUL">EUNYUL</a><a href="kbb-category.html?brand=Goodal">Goodal</a><a href="kbb-category.html?brand=Haruharu%20Wonder">Haruharu Wonder</a><a href="kbb-category.html?brand=Heimish">Heimish</a><a href="kbb-category.html?brand=House%20of%20Hur">House of Hur</a><a href="kbb-category.html?brand=ilso">ilso</a><a href="kbb-category.html?brand=illiyoon">illiyoon</a><a href="kbb-category.html?brand=I'm%20from">I'm from</a><a href="kbb-category.html?brand=Innisfree">Innisfree</a><a href="kbb-category.html?brand=Isntree">Isntree</a><a href="kbb-category.html?brand=iUNIK">iUNIK</a><a href="kbb-category.html?brand=JUMISO">JUMISO</a><a href="kbb-category.html?brand=KAINE">KAINE</a><a href="kbb-category.html?brand=LANEIGE">LANEIGE</a><a href="kbb-category.html?brand=La%20Roche-Posay">La Roche-Posay</a><a href="kbb-category.html?brand=Manyo">Manyo</a><a href="kbb-category.html?brand=Medicube">Medicube</a><a href="kbb-category.html?brand=Mary%26May">Mary&amp;May</a><a href="kbb-category.html?brand=Mediheal">Mediheal</a><a href="kbb-category.html?brand=Missha">Missha</a><a href="kbb-category.html?brand=mixsoon">mixsoon</a><a href="kbb-category.html?brand=numbuzin">numbuzin</a><a href="kbb-category.html?brand=Ongredients">Ongredients</a><a href="kbb-category.html?brand=Purito%20SEOUL">Purito SEOUL</a><a href="kbb-category.html?brand=Pyunkang%20Yul">Pyunkang Yul</a><a href="kbb-category.html?brand=ROUND%20LAB">ROUND LAB</a><a href="kbb-category.html?brand=SKIN%201004">SKIN 1004</a><a href="kbb-category.html?brand=Shiseido">Shiseido</a><a href="kbb-category.html?brand=SKIN%26LAB">SKIN&amp;LAB</a><a href="kbb-category.html?brand=Skin%20Food">Skin Food</a><a href="kbb-category.html?brand=SOME%20BY%20MI">SOME BY MI</a><a href="kbb-category.html?brand=TIA'M">TIA'M</a><a href="kbb-category.html?brand=TIRTIR">TIRTIR</a><a href="kbb-category.html?brand=TOCOBO">TOCOBO</a><a href="kbb-category.html?brand=Torriden">Torriden</a><a href="kbb-category.html?brand=TOSOWOONG">TOSOWOONG</a><a href="kbb-category.html?brand=VT%20Cosmetics">VT Cosmetics</a></div><a href="kbb-shop.html" class="mega-all">View all brands →</a></div></div></div><a class="cat" href="kbb-blog.html">Blog</a></div></nav>
+
+<!-- mobile nav drawer -->
+<div class="navov" id="navov" onclick="this.classList.remove('on');document.getElementById('mnav').classList.remove('on')"></div>
+<nav class="mnav" id="mnav">
+  <div class="mnav-h">
+    <a class="logo" href="kbb-home.html" style="text-decoration:none;font-size:19px">K-Beauty<span>Bliss</span></a>
+    <button class="mnav-x" aria-label="Close" onclick="document.getElementById('mnav').classList.remove('on');document.getElementById('navov').classList.remove('on')">✕</button>
+  </div>
+  <a href="kbb-home.html">Home</a>
+  <details class="mdrop"><summary>Skincare</summary><div class="msub"><a href="kbb-category.html?cat=Cleansing%20Oils">Cleansing Oils</a><a href="kbb-category.html?cat=Face%20Washes">Face Washes</a><a href="kbb-category.html?cat=Exfoliators">Exfoliators</a><a href="kbb-category.html?cat=Toners">Toners</a><a href="kbb-category.html?cat=Face%20Serums">Face Serums</a><a href="kbb-category.html?cat=Eye%20Care">Eye Care</a><a href="kbb-category.html?cat=Face%20Masks">Face Masks</a><a href="kbb-category.html?cat=Moisturizers">Moisturizers</a><a href="kbb-category.html?cat=Lip%20Care">Lip Care</a><a href="kbb-category.html?cat=Sunscreens">Sunscreens</a><a href="kbb-category.html?cat=Skincare"><b>View all Skincare</b></a></div></details><a class="" href="kbb-category.html?cat=Sunscreens">Sunscreens</a><a class="" href="kbb-category.html?cat=Moisturizers">Moisturizers</a><a class="" href="kbb-category.html?cat=Toners">Toners</a><a class="" href="kbb-category.html?cat=Lip Care">Lip Care</a><a class="" href="kbb-category.html?cat=Hair Care">Hair Care</a><a class="" href="kbb-category.html?cat=Skincare Sets">Skincare Sets</a><a class="msale" href="kbb-shop.html?sale=1">SUPER SALE</a><a class="" href="kbb-category.html?cat=Beauty Devices">Beauty Devices</a><a class="" href="kbb-shop.html?maxprice=54">Under 54 AED</a><details class="mdrop"><summary>Brands</summary><div class="msub"><a href="kbb-category.html?brand=Abib">Abib</a><a href="kbb-category.html?brand=Anua">Anua</a><a href="kbb-category.html?brand=APLB">APLB</a><a href="kbb-category.html?brand=Aquaphor">Aquaphor</a><a href="kbb-category.html?brand=Axis-Y">Axis-Y</a><a href="kbb-category.html?brand=A'PIEU">A'PIEU</a><a href="kbb-category.html?brand=APRILSKIN">APRILSKIN</a><a href="kbb-category.html?brand=Arencia">Arencia</a><a href="kbb-category.html?brand=Aromatica">Aromatica</a><a href="kbb-category.html?brand=Beauty%20of%20Joseon">Beauty of Joseon</a><a href="kbb-category.html?brand=Beauty%20Works">Beauty Works</a><a href="kbb-category.html?brand=B_LAB">B_LAB</a><a href="kbb-category.html?brand=BANILA%20CO">BANILA CO</a><a href="kbb-category.html?brand=Benton">Benton</a><a href="kbb-category.html?brand=BIODANCE">BIODANCE</a><a href="kbb-category.html?brand=Celimax">Celimax</a><a href="kbb-category.html?brand=Centellian24">Centellian24</a><a href="kbb-category.html?brand=COSRX">COSRX</a><a href="kbb-category.html?brand=d'Alba">d'Alba</a><a href="kbb-category.html?brand=Dr.Althea">Dr.Althea</a><a href="kbb-category.html?brand=Dr.Reju-All">Dr.Reju-All</a><a href="kbb-category.html?brand=Dear%20Klairs">Dear Klairs</a><a href="kbb-category.html?brand=Dr.%20Ceuracle">Dr. Ceuracle</a><a href="kbb-category.html?brand=Dr.G">Dr.G</a><a href="kbb-category.html?brand=Dr.%20Jart%2B">Dr. Jart+</a><a href="kbb-category.html?brand=Dr.Melaxin">Dr.Melaxin</a><a href="kbb-category.html?brand=EQQUALBERRY">EQQUALBERRY</a><a href="kbb-category.html?brand=ETUDE">ETUDE</a><a href="kbb-category.html?brand=EUNYUL">EUNYUL</a><a href="kbb-category.html?brand=Goodal">Goodal</a><a href="kbb-category.html?brand=Haruharu%20Wonder">Haruharu Wonder</a><a href="kbb-category.html?brand=Heimish">Heimish</a><a href="kbb-category.html?brand=House%20of%20Hur">House of Hur</a><a href="kbb-category.html?brand=ilso">ilso</a><a href="kbb-category.html?brand=illiyoon">illiyoon</a><a href="kbb-category.html?brand=I'm%20from">I'm from</a><a href="kbb-category.html?brand=Innisfree">Innisfree</a><a href="kbb-category.html?brand=Isntree">Isntree</a><a href="kbb-category.html?brand=iUNIK">iUNIK</a><a href="kbb-category.html?brand=JUMISO">JUMISO</a><a href="kbb-category.html?brand=KAINE">KAINE</a><a href="kbb-category.html?brand=LANEIGE">LANEIGE</a><a href="kbb-category.html?brand=La%20Roche-Posay">La Roche-Posay</a><a href="kbb-category.html?brand=Manyo">Manyo</a><a href="kbb-category.html?brand=Medicube">Medicube</a><a href="kbb-category.html?brand=Mary%26May">Mary&amp;May</a><a href="kbb-category.html?brand=Mediheal">Mediheal</a><a href="kbb-category.html?brand=Missha">Missha</a><a href="kbb-category.html?brand=mixsoon">mixsoon</a><a href="kbb-category.html?brand=numbuzin">numbuzin</a><a href="kbb-category.html?brand=Ongredients">Ongredients</a><a href="kbb-category.html?brand=Purito%20SEOUL">Purito SEOUL</a><a href="kbb-category.html?brand=Pyunkang%20Yul">Pyunkang Yul</a><a href="kbb-category.html?brand=ROUND%20LAB">ROUND LAB</a><a href="kbb-category.html?brand=SKIN%201004">SKIN 1004</a><a href="kbb-category.html?brand=Shiseido">Shiseido</a><a href="kbb-category.html?brand=SKIN%26LAB">SKIN&amp;LAB</a><a href="kbb-category.html?brand=Skin%20Food">Skin Food</a><a href="kbb-category.html?brand=SOME%20BY%20MI">SOME BY MI</a><a href="kbb-category.html?brand=TIA'M">TIA'M</a><a href="kbb-category.html?brand=TIRTIR">TIRTIR</a><a href="kbb-category.html?brand=TOCOBO">TOCOBO</a><a href="kbb-category.html?brand=Torriden">Torriden</a><a href="kbb-category.html?brand=TOSOWOONG">TOSOWOONG</a><a href="kbb-category.html?brand=VT%20Cosmetics">VT Cosmetics</a></div></details><a class="" href="kbb-blog.html">Blog</a>
+</nav>
+
+<div class="wrap">
+  <div class="crumb"><b>Home</b> / Shop</div>
+  <div class="eyebrow">K-Beauty · Skincare</div>
+  <h1 class="ptitle">Shop all</h1>
+  <p class="psub" id="psub">Authentic Korean skincare, curated for the UAE.</p>
+</div>
+
+<div class="wrap shop">
+  <aside class="fcol" id="fcol">
+    <div class="fpanel">
+      <div class="fhead">
+        <span class="ftitle">Filters</span>
+        <button class="fhide" onclick="hideFiltersPanel()">Hide</button>
+        <button class="fclose" onclick="toggleFilters(false)">✕</button>
+      </div>
+      <div id="filters"></div>
+    </div>
+  </aside>
+  <main>
+    <div class="gtop">
+      <button class="mobi-filter" onclick="toggleFilters(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Filters</button>
+      <button id="showFilters" onclick="showFiltersPanel()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Show filters</button>
+      <span class="gcount" id="count"></span>
+      <div class="gright">
+        <div class="colsel" id="colsel">
+          <button data-c="2" title="2 columns"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="5" width="6.5" height="14" rx="1.5"/><rect x="13.5" y="5" width="6.5" height="14" rx="1.5"/></svg></button>
+          <button data-c="3" title="3 columns"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="5" width="4.5" height="14" rx="1.3"/><rect x="9.75" y="5" width="4.5" height="14" rx="1.3"/><rect x="16.5" y="5" width="4.5" height="14" rx="1.3"/></svg></button>
+          <button data-c="4" class="on" title="4 columns"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2.5" y="5" width="3.4" height="14" rx="1"/><rect x="7.7" y="5" width="3.4" height="14" rx="1"/><rect x="12.9" y="5" width="3.4" height="14" rx="1"/><rect x="18.1" y="5" width="3.4" height="14" rx="1"/></svg></button>
+        </div>
+        <div class="sortsel">Sort
+          <select id="sort">
+            <option value="featured">Featured</option>
+            <option value="plow">Price: low to high</option>
+            <option value="phigh">Price: high to low</option>
+            <option value="rating">Top rated</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="achips" id="achips"></div>
+    <div class="grid" id="grid"></div>
+    <button class="loadmore" id="loadmore" style="display:none">Load more</button>
+  </main>
+</div>
+
+<!-- cart drawer -->
+<div class="scrim" id="scrim"></div>
+<aside class="dw" id="cartDw">
+  <div class="dwh"><b>Your cart</b> <span class="gcount" id="cartHdr"></span><button class="x" onclick="closeAll()">✕</button></div>
+  <div class="dwb" id="cartBody"></div>
+  <div class="dwf" id="cartFoot" style="display:none"></div>
+</aside>
+
+<!-- wishlist drawer -->
+<aside class="dw" id="wishDw">
+  <div class="dwh"><b>Wishlist</b><button class="x" onclick="closeAll()">✕</button></div>
+  <div class="dwb" id="wishBody"></div>
+</aside>
+
+<!-- quick view -->
+<div class="qvbg" id="qvbg"><div class="qvm" id="qvm"></div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+const P=[
+ {n:'Shark CryoGlow Under-Eye LED Mask',b:'Shark',c:'Beauty Devices',p:2450,s:null,st:8,r:4.8,rv:64,cn:['Anti-aging','Soothing'],lb:[{t:'NEW',c:'#2E9E6B',pos:'tl'}]},
+ {n:'Heartleaf 77% Soothing Toner',b:'Anua',c:'Toners',p:89,s:null,st:142,r:4.9,rv:1280,cn:['Soothing','Hydration'],lb:[{t:'★ Bestseller',c:'#BE8E2E',pos:'tl'}]},
+ {n:'Low pH Good Morning Gel Cleanser',b:'COSRX',c:'Cleansers',p:49,s:39,st:88,r:4.7,rv:980,cn:['Acne','Pores'],lb:[]},
+ {n:'Advanced Snail 96 Mucin Power Essence',b:'COSRX',c:'Essences',p:79,s:null,st:24,r:4.8,rv:2100,cn:['Hydration'],lb:[{t:'★ Bestseller',c:'#BE8E2E',pos:'tl'}]},
+ {n:'Glow Deep Serum Rice + Arbutin',b:'Beauty of Joseon',c:'Serums',p:75,s:null,st:60,r:4.9,rv:1540,cn:['Brightening'],lb:[]},
+ {n:'Relief Sun Rice + Probiotics SPF50+',b:'Beauty of Joseon',c:'Sun Care',p:65,s:55,st:210,r:4.9,rv:3200,cn:['Sun protection'],lb:[{t:'🌙 Eid Offer',c:'#1b9e77',pos:'tl'}]},
+ {n:'Dive-In Low Molecular HA Serum',b:'Torriden',c:'Serums',p:69,s:null,st:65,r:4.8,rv:870,cn:['Hydration'],lb:[]},
+ {n:'PDRN Pink Collagen Capsule Cream',b:'Medicube',c:'Moisturisers',p:129,s:99,st:12,r:4.6,rv:540,cn:['Anti-aging'],lb:[{t:'SALE',c:'#E23A4E',pos:'tr'}]},
+ {n:'No.5 Vitamin C Serum',b:'Numbuzin',c:'Serums',p:99,s:null,st:47,r:4.7,rv:610,cn:['Brightening'],lb:[]},
+ {n:'AHA-BHA-PHA 30 Days Miracle Serum',b:'Some By Mi',c:'Serums',p:89,s:null,st:5,r:4.6,rv:1320,cn:['Acne'],lb:[{t:'Low stock',c:'#E23A4E',pos:'tr'}]},
+ {n:'Centella Ampoule',b:'SKIN1004',c:'Ampoules',p:79,s:null,st:91,r:4.8,rv:760,cn:['Soothing'],lb:[]},
+ {n:'Heartleaf Quercetinol Cleansing Oil',b:'Anua',c:'Cleansers',p:79,s:null,st:33,r:4.8,rv:910,cn:['Pores']},
+ {n:'Collagen Night Wrapping Mask',b:'Medicube',c:'Masks',p:99,s:null,st:18,r:4.5,rv:430,cn:['Anti-aging','Hydration'],lb:[]},
+ {n:'Centella Water-Fit Sun Serum SPF50+',b:'SKIN1004',c:'Sun Care',p:72,s:null,st:60,r:4.9,rv:2400,cn:['Sun protection'],lb:[{t:'★ Bestseller',c:'#BE8E2E',pos:'tl'}]},
+ {n:'Hyaluronic Acid Watery Sun Gel',b:'Isntree',c:'Sun Care',p:79,s:69,st:40,r:4.7,rv:520,cn:['Sun protection','Hydration'],lb:[{t:'SALE',c:'#E23A4E',pos:'tr'}]},
+ {n:'Rice Toner',b:'I&#39;m From',c:'Toners',p:95,s:null,st:54,r:4.8,rv:680,cn:['Brightening','Hydration'],lb:[]},
+ {n:'Birch Juice Moisturizing Sun Cream',b:'Round Lab',c:'Sun Care',p:69,s:null,st:73,r:4.8,rv:1100,cn:['Sun protection']},
+ {n:'Retinol Collagen Lifting Cream',b:'Medicube',c:'Moisturisers',p:149,s:119,st:21,r:4.6,rv:390,cn:['Anti-aging'],lb:[{t:'🌙 Eid Offer',c:'#1b9e77',pos:'tl'},{t:'SALE',c:'#E23A4E',pos:'tr'}]}
+];
+const GRAD={'Beauty Devices':['#ece7ff','#d7ccff'],'Toners':['#FFF0F4','#FCE0E8'],'Cleansers':['#e6f7ef','#cdeede'],'Essences':['#fff3e0','#ffe6c2'],'Serums':['#FFF0F4','#f7d9e6'],'Sun Care':['#fff7da','#ffe8a8'],'Masks':['#eef1ff','#dfe4ff'],'Moisturisers':['#e6fbff','#cdf0f7'],'Ampoules':['#f0e9ff','#e0d2ff']};
+const CATS=[...new Set(P.map(p=>p.c))];
+const BRANDS=[...new Set(P.map(p=>p.b))];
+const CONCERNS=['Hydration','Brightening','Acne','Soothing','Anti-aging','Pores','Sun protection'];
+const PRICES=[['u50','Under AED 50',p=>cur(p)<50],['50-100','AED 50–100',p=>cur(p)>=50&&cur(p)<=100],['100-200','AED 100–200',p=>cur(p)>100&&cur(p)<=200],['200','AED 200+',p=>cur(p)>200]];
+const cur=p=>p.s||p.p;
+const slugOf=p=>p.slug||(p.n||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const grad=c=>{const g=GRAD[c]||['#FFF0F4','#FCE0E8'];return `linear-gradient(135deg,${g[0]},${g[1]})`;};
+const init=b=>b.replace(/&#39;/g,"'");
+const money=n=>'AED '+n;
+const stars=r=>{let h='';for(let i=1;i<=5;i++)h+=`<span class="${i<=Math.round(r)?'f':''}">★</span>`;return `<span class="stars">${h}</span>`;};
+const lpos=p=>({tl:'top:10px;left:10px',tr:'top:10px;right:10px',bl:'bottom:10px;left:10px',br:'bottom:10px;right:10px'}[p]||'top:10px;left:10px');
+const ck=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5L20 7"/></svg>`;
+
+const F={q:'',cats:new Set(),brands:new Set(),concerns:new Set(),price:null,maxprice:null,sale:false,instock:false};
+let sort='featured',shown=12,cols=4;
+const CATCOL={'Beauty Devices':'#7b6cf0','Toners':'#E0567B','Cleansers':'#2E9E6B','Essences':'#E0922F','Serums':'#C13E63','Sun Care':'#E0A11E','Masks':'#3f6fe0','Moisturisers':'#2bb3a3','Ampoules':'#9b6cf0'};
+/* Mirrors the admin "Shop Filters" settings — the storefront panel renders only what the backend enables. */
+const FILTER_CONFIG={
+  sticky:true,
+  showCounts:true,
+  order:['category','brand','price','concern','offers'],
+  groups:{category:true,brand:true,price:true,concern:true,offers:true},
+  categories:'all',   /* 'all' or a curated array e.g. ['Serums','Sun Care','Cleansers'] */
+  brands:'all',       /* 'all' or a curated array e.g. ['Anua','COSRX','Medicube'] */
+  concerns:['Hydration','Brightening','Acne','Soothing','Anti-aging','Pores','Sun protection']
+};
+const cart=[],wish=new Set();
+
+function match(p){
+  if(F.q){const q=F.q.toLowerCase();if(!(p.n.toLowerCase().includes(q)||init(p.b).toLowerCase().includes(q)||p.c.toLowerCase().includes(q)||(p.cn||[]).join(' ').toLowerCase().includes(q)))return false;}
+  if(F.cats.size&&!F.cats.has(p.c))return false;
+  if(F.brands.size&&!F.brands.has(p.b))return false;
+  if(F.concerns.size&&!(p.cn||[]).some(c=>F.concerns.has(c)))return false;
+  if(F.price){const pr=PRICES.find(x=>x[0]===F.price);if(pr&&!pr[2](p))return false;}
+  if(F.maxprice!=null&&cur(p)>F.maxprice)return false;
+  if(F.sale&&!p.s)return false;
+  if(F.instock&&p.st===0)return false;
+  return true;
+}
+function sorted(list){const a=[...list];
+  if(sort==='plow')a.sort((x,y)=>cur(x)-cur(y));
+  else if(sort==='phigh')a.sort((x,y)=>cur(y)-cur(x));
+  else if(sort==='rating')a.sort((x,y)=>y.r-x.r);
+  else if(sort==='name')a.sort((x,y)=>x.n.localeCompare(y.n));
+  return a;
+}
+function renderFilters(){
+  const cfg=FILTER_CONFIG;
+  const fc=(title,body)=>`<div class="fgroup"><h4>${title}</h4>${body}</div>`;
+  const optList=(items,setName)=>items.map(it=>{const v=it[0],lbl=it[1],ct=it[2];const on=F[setName].has(v);
+    return `<div class="fopt${on?' on':''}" data-set="${setName}" data-v="${v}"><span class="cb">${ck}</span> ${lbl}${cfg.showCounts?`<span class="ct">${ct}</span>`:''}</div>`;}).join('');
+  const catList=cfg.categories==='all'?CATS:CATS.filter(c=>cfg.categories.includes(c));
+  const brandList=cfg.brands==='all'?BRANDS:BRANDS.filter(b=>cfg.brands.includes(b));
+  const B={
+    category:()=>fc('Category',catList.map(c=>{const on=F.cats.has(c);return `<div class="fopt${on?' on':''}" data-set="cats" data-v="${c}"><span class="cb">${ck}</span> <span class="catdot" style="background:${CATCOL[c]||'#E0567B'}"></span> ${c}${cfg.showCounts?`<span class="ct">${P.filter(p=>p.c===c).length}</span>`:''}</div>`;}).join('')),
+    brand:()=>fc('Brand',optList(brandList.map(b=>[b,init(b),P.filter(p=>p.b===b).length]),'brands')),
+    price:()=>fc('Price',`<div class="pchips">${PRICES.map(pr=>`<button class="pchip${F.price===pr[0]?' on':''}" data-price="${pr[0]}">${pr[1]}</button>`).join('')}</div>`),
+    concern:()=>fc('Skin concern',`<div class="pchips">${cfg.concerns.map(c=>`<button class="pchip${F.concerns.has(c)?' on':''}" data-set="concerns" data-v="${c}">${c}</button>`).join('')}</div>`),
+    offers:()=>fc('Offers',`<div class="ftog">On sale only<span class="tog${F.sale?' on':''}" data-t="sale"></span></div><div class="ftog">In stock only<span class="tog${F.instock?' on':''}" data-t="instock"></span></div>`)
+  };
+  $('#filters').innerHTML=cfg.order.filter(g=>cfg.groups[g]).map(g=>B[g]()).join('');
+  // wiring
+  $$('#filters .fopt').forEach(o=>o.onclick=()=>{const set=F[o.dataset.set];set.has(o.dataset.v)?set.delete(o.dataset.v):set.add(o.dataset.v);apply();});
+  $$('#filters .pchip[data-price]').forEach(c=>c.onclick=()=>{F.price=F.price===c.dataset.price?null:c.dataset.price;apply();});
+  $$('#filters .pchip[data-set]').forEach(c=>c.onclick=()=>{const set=F[c.dataset.set];set.has(c.dataset.v)?set.delete(c.dataset.v):set.add(c.dataset.v);apply();});
+  $$('#filters .tog').forEach(t=>t.onclick=()=>{F[t.dataset.t]=!F[t.dataset.t];apply();});
+}
+function renderChips(){
+  const chips=[];
+  F.cats.forEach(v=>chips.push(['cats',v,v]));
+  F.brands.forEach(v=>chips.push(['brands',v,init(v)]));
+  F.concerns.forEach(v=>chips.push(['concerns',v,v]));
+  if(F.price)chips.push(['price',F.price,PRICES.find(x=>x[0]===F.price)[1]]);
+  if(F.sale)chips.push(['sale',true,'On sale']);
+  if(F.maxprice!=null)chips.push(['maxprice',null,'Under AED '+F.maxprice]);
+  if(F.instock)chips.push(['instock',true,'In stock']);
+  const box=$('#achips');
+  if(!chips.length){box.innerHTML='';return;}
+  box.innerHTML=chips.map(c=>`<span class="achip">${c[2]}<button data-k="${c[0]}" data-v="${c[1]}">✕</button></span>`).join('')+`<button class="achip clear" id="clearAll">Clear all</button>`;
+  $$('#achips .achip button[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='price')F.price=null;else if(k==='maxprice')F.maxprice=null;else if(k==='sale'||k==='instock')F[k]=false;else F[k].delete(b.dataset.v);apply();});
+  $('#clearAll').onclick=()=>{F.cats.clear();F.brands.clear();F.concerns.clear();F.price=null;F.maxprice=null;F.sale=false;F.instock=false;F.q='';$('#search').value='';apply();};
+}
+function card(p,i){
+  const out=p.st===0;
+  const ph=p.img?`background:#fff url('${p.img}') center/contain no-repeat`:`background:${grad(p.c)}`;
+  return `<div class="pc">
+    <div class="ph" style="${ph}" data-pdp="${i}">
+      ${p.img?'':`<span class="binit">${init(p.b)}<br>${p.c}</span>`}
+      ${(p.lb||[]).map(l=>`<span class="lbl" style="${lpos(l.pos)};background:${l.c}">${l.t}</span>`).join('')}
+      <button class="heart${wish.has(i)?' on':''}" data-w="${i}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.5-1.5 3-3.4 3-5.5A4.5 4.5 0 0 0 12 5 4.5 4.5 0 0 0 2 8.5C2 12 5 14.5 12 21c7-6.5 7-7 7-7z"/></svg></button>
+      <span class="qv" data-q="${i}">Quick view</span>
+    </div>
+    <div class="cbody">
+      <div class="cbrand">${init(p.b)}</div>
+      <a class="cname" href="kbb-product.html?slug=${encodeURIComponent(slugOf(p))}">${p.n}</a>
+      ${p.rv>0?`<div class="crate">${stars(p.r)} <span>${p.r} · ${p.rv>999?(p.rv/1000).toFixed(1)+'k':p.rv}</span></div>`:''}
+      <div class="cprice">${p.vr?'<span class="fromlbl">from </span>':''}${p.s?`${money(p.s)} <s>${money(p.p)}</s> <span class="off">-${Math.round((1-p.s/p.p)*100)}%</span>`:money(p.p)}</div>
+      ${p.vr?`<a class="addbtn choose" href="kbb-product.html?slug=${encodeURIComponent(slugOf(p))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg> Choose ${(p.vr)} option${p.vr>1?'s':''}</a>`:
+      `<button class="addbtn${out?' out':''}" ${out?'disabled':`data-a="${i}"`}>${out?'Sold out':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg> Add to cart`}</button>`}
+    </div>
+  </div>`;
+}
+function renderGrid(){
+  const list=sorted(P.map((p,i)=>({p,i})).filter(x=>match(x.p)));
+  const g=$('#grid');g.dataset.cols=cols;
+  $('#count').innerHTML=`<b>${list.length}</b> product${list.length===1?'':'s'}`;
+  if(!list.length){g.innerHTML=`<div class="empty" style="grid-column:1/-1"><b>No products match those filters</b>Try removing a filter or clearing all.</div>`;$('#loadmore').style.display='none';return;}
+  g.innerHTML=list.slice(0,shown).map(x=>card(x.p,x.i)).join('');
+  $('#loadmore').style.display=list.length>shown?'block':'none';
+  $$('#grid .qv[data-q]').forEach(e=>e.onclick=ev=>{ev.stopPropagation();openQuick(+e.dataset.q);});
+  $$('#grid .ph[data-pdp]').forEach(e=>e.onclick=()=>location.href='kbb-product.html?slug='+encodeURIComponent(slugOf(P[+e.dataset.pdp])));
+  $$('#grid .heart').forEach(e=>e.onclick=ev=>{ev.stopPropagation();toggleWish(+e.dataset.w);});
+  $$('#grid .addbtn[data-a]').forEach(e=>e.onclick=ev=>{ev.stopPropagation();addCart(+e.dataset.a);});
+}
+function apply(){shown=12;renderFilters();renderChips();renderGrid();}
+
+/* cart */
+function addCart(i){const it=cart.find(c=>c.i===i);if(it)it.q++;else cart.push({i,q:1});updateCounts();renderCart();openCart();toast('Added to cart');}
+function setQty(i,d){const it=cart.find(c=>c.i===i);if(!it)return;it.q+=d;if(it.q<=0)cart.splice(cart.indexOf(it),1);updateCounts();renderCart();}
+function renderCart(){
+  const body=$('#cartBody'),foot=$('#cartFoot');
+  if(!cart.length){body.innerHTML=`<div class="empty"><b>Your cart is empty</b>Add a few favourites to get started.</div>`;foot.style.display='none';$('#cartHdr').textContent='';return;}
+  $('#cartHdr').innerHTML=`<b>${cart.reduce((a,c)=>a+c.q,0)}</b> items`;
+  const sub=cart.reduce((a,c)=>a+cur(P[c.i])*c.q,0);
+  const free=100,pct=Math.min(sub/free*100,100);
+  body.innerHTML=`<div class="fship">${sub>=free?'🎉 You’ve unlocked <b>free UAE delivery!</b>':`You’re <b>${money(free-sub)}</b> away from free UAE delivery`}<div class="fbar"><i style="width:${pct}%"></i></div></div>`+
+    cart.map(c=>{const p=P[c.i];return `<div class="ci"><div class="cth" style="background:${grad(p.c)}">${init(p.b)}</div><div class="cinfo"><div class="cb2">${init(p.b)}</div><div class="cn2">${p.n}</div><div class="cp2">${money(cur(p))}</div><div class="qty"><button onclick="setQty(${c.i},-1)">−</button><span>${c.q}</span><button onclick="setQty(${c.i},1)">+</button></div></div></div>`;}).join('');
+  foot.style.display='block';
+  foot.innerHTML=`<div class="sumrow"><span>Subtotal</span><span>${money(sub)}</span></div><div class="sumrow"><span>Delivery</span><span>${sub>=free?'Free':money(15)}</span></div><div class="sumrow tot"><span>Total</span><span>${money(sub>=free?sub:sub+15)}</span></div><button class="cobtn" onclick="location.href='kbb-checkout.html'">Checkout</button><div class="paybadges"><span>Tabby</span><span>Tamara</span><span>Card</span><span>COD</span></div></div>`;
+}
+function updateCounts(){const n=cart.reduce((a,c)=>a+c.q,0);const ct=$('#cartCt');ct.textContent=n;ct.style.display=n?'grid':'none';const w=$('#wishCt');w.textContent=wish.size;w.style.display=wish.size?'grid':'none';}
+
+/* wishlist */
+function toggleWish(i){wish.has(i)?wish.delete(i):wish.add(i);updateCounts();renderGrid();renderWish();toast(wish.has(i)?'Saved to wishlist':'Removed from wishlist');}
+function renderWish(){
+  const body=$('#wishBody');
+  if(!wish.size){body.innerHTML=`<div class="empty"><b>Your wishlist is empty</b>Tap the heart on any product to save it.</div>`;return;}
+  body.innerHTML=[...wish].map(i=>{const p=P[i];return `<div class="ci"><div class="cth" style="background:${grad(p.c)}">${init(p.b)}</div><div class="cinfo"><div class="cb2">${init(p.b)}</div><div class="cn2">${p.n}</div><div class="cp2">${money(cur(p))}</div><button class="addbtn" style="height:34px;margin-top:7px" onclick="addCart(${i})">Add to cart</button></div></div>`;}).join('');
+}
+
+/* quick view */
+function openQuick(i){
+  const p=P[i];const out=p.st===0;
+  $('#qvm').innerHTML=`
+    <div class="qvimg" style="${p.img?`background:#fff url('${p.img}') center/contain no-repeat`:`background:${grad(p.c)}`}">${p.img?'':`<span class="binit" style="font-size:15px">${init(p.b)}<br>${p.c}</span>`}${(p.lb||[]).map(l=>`<span class="lbl" style="${lpos(l.pos)};background:${l.c}">${l.t}</span>`).join('')}</div>
+    <div class="qvinfo"><button class="qvx" onclick="$('#qvbg').classList.remove('on')">✕</button>
+      <div class="cbrand">${init(p.b)}</div>
+      <h3>${p.n}</h3>
+      ${p.rv>0?`<div class="crate">${stars(p.r)} <span>${p.r} · ${p.rv} reviews</span></div>`:''}
+      <div class="qvprice">${p.s?`${money(p.s)} <s>${money(p.p)}</s>`:money(p.p)}</div>
+      <div class="qvdesc">A ${p.c.toLowerCase().replace(/s$/,'')} from ${init(p.b)} — clinically loved, lightweight and made for the UAE climate. Authentic, with fast local delivery.</div>
+      <div class="qvtags">${(p.cn||[]).map(c=>`<span class="qvtag">${c}</span>`).join('')}</div>
+      <button class="cobtn" ${out?'disabled style="background:var(--cream);color:var(--muted)"':`onclick="addCart(${i});$('#qvbg').classList.remove('on')"`}>${out?'Sold out':'Add to cart · '+money(cur(p))}</button>
+      <button class="btn-ghost" onclick="toggleWish(${i})">${wish.has(i)?'♥ Saved':'♡ Save to wishlist'}</button>
+      <a href="kbb-product.html?slug=${encodeURIComponent(slugOf(p))}" style="display:block;text-align:center;margin-top:12px;font-size:12.5px;font-weight:600;color:var(--pink-deep);text-decoration:none">View full product page →</a>
+    </div>`;
+  $('#qvbg').classList.add('on');
+}
+
+/* drawers */
+function openCart(){closeAll(true);$('#scrim').classList.add('on');$('#cartDw').classList.add('on');}
+function openWish(){closeAll(true);renderWish();$('#scrim').classList.add('on');$('#wishDw').classList.add('on');}
+function closeAll(keepScrim){$('#cartDw').classList.remove('on');$('#wishDw').classList.remove('on');document.body.classList.remove('filters-open');if(!keepScrim)$('#scrim').classList.remove('on');}
+function toggleFilters(open){document.body.classList.toggle('filters-open',open);$('#scrim').classList.toggle('on',open);}
+function hideFiltersPanel(){document.body.classList.add('filters-hidden');}
+function showFiltersPanel(){document.body.classList.remove('filters-hidden');}
+
+let tt;
+function toast(m){const t=$('#toast');t.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5L20 7"/></svg>${m}`;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1900);}
+
+/* events */
+/* ===================== instant search ===================== */
+const SCFG={recent:true,popular:true,popularTerms:['Medicube','AGE-R','PDRN','LED Mask','StylPro','Booster Set'],categories:true,trending:true,trendingCount:3,trendingSource:'reviews',suggestions:true,prices:true,maxResults:6};
+let sItems=[],sSel=-1,sTimer=null,sRecent=[];
+const sPanel=()=>$('#searchPanel');
+const sNorm=s=>(s||'').toLowerCase();
+const sEsc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function sHL(text,q){if(!q)return sEsc(text);const i=sNorm(text).indexOf(sNorm(q));if(i<0)return sEsc(text);return sEsc(text.slice(0,i))+'<mark>'+sEsc(text.slice(i,i+q.length))+'</mark>'+sEsc(text.slice(i+q.length));}
+const sThumb=p=>p.img?`background:#fff url('${p.img}') center/contain no-repeat`:`background:${grad(p.c)}`;
+const sPrice=p=>p.s?`<s>${money(p.p)}</s><span class="now">${money(p.s)}</span>`:money(p.p);
+
+function sSearch(q){const n=sNorm(q);
+  return P.map((p,i)=>{const name=sNorm(p.n),brand=sNorm(init(p.b)),cat=sNorm(p.c);let sc=0;
+    if(name.startsWith(n))sc=100;else if(name.includes(' '+n))sc=82;else if(name.includes(n))sc=64;
+    else if(brand.includes(n))sc=50;else if(cat.includes(n))sc=32;
+    else if((p.cn||[]).some(c=>sNorm(c).includes(n)))sc=22;
+    else if((p.lb||[]).some(l=>sNorm(l.t).includes(n)))sc=12;
+    return {p,i,sc};}).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc||(b.p.rv||0)-(a.p.rv||0));
+}
+function sSug(q){const n=sNorm(q);
+  return{brands:[...new Set(P.map(p=>init(p.b)))].filter(b=>sNorm(b).includes(n)).slice(0,3),
+         cats:[...new Set(P.map(p=>p.c))].filter(c=>sNorm(c).includes(n)).slice(0,3)};
+}
+const sRow=(p,i,q)=>`<div class="s-item" data-pdp="${i}"><div class="s-thumb" style="${sThumb(p)}"></div><div class="s-meta"><div class="s-name">${sHL(p.n,q)}</div><div class="s-brand">${sEsc(init(p.b))}${p.c?' · '+sEsc(p.c):''}</div></div>${SCFG.prices?`<div class="s-price">${sPrice(p)}</div>`:''}</div>`;
+
+function sTrending(){
+  let a;
+  if(SCFG.trendingSource==='featured')a=P.filter(p=>p.featured).concat(P);
+  else if(SCFG.trendingSource==='sale')a=P.filter(p=>p.s).concat(P);
+  else a=P.slice().sort((x,y)=>(y.rv||0)-(x.rv||0)||(y.s?1:0)-(x.s?1:0));
+  const seen=new Set();return a.filter(p=>!seen.has(p.slug||p.n)&&seen.add(p.slug||p.n)).slice(0,SCFG.trendingCount);
+}
+function sRenderRecommend(){
+  const cats=[...new Set(P.map(p=>p.c))].slice(0,8);
+  let h='';
+  if(SCFG.recent&&sRecent.length)h+=`<div class="s-head">Recent <span id="sClrRec" style="cursor:pointer;color:var(--pink-deep);font-weight:700;letter-spacing:0;text-transform:none">Clear</span></div><div class="s-chips">`+sRecent.map(t=>`<span class="s-chip" data-run="${encodeURIComponent(t)}">${sEsc(t)}</span>`).join('')+`</div>`;
+  if(SCFG.popular&&SCFG.popularTerms.length)h+=`<div class="s-head">Popular searches</div><div class="s-chips">`+SCFG.popularTerms.map(t=>`<span class="s-chip" data-run="${encodeURIComponent(t)}">${sEsc(t)}</span>`).join('')+`</div>`;
+  if(SCFG.categories)h+=`<div class="s-head">Shop by category</div><div class="s-chips">`+cats.map(c=>`<span class="s-chip" data-cat="${encodeURIComponent(c)}">${sEsc(c)}</span>`).join('')+`</div>`;
+  if(SCFG.trending){const tr=sTrending();if(tr.length)h+=`<div class="s-head">Trending now</div>`+tr.map(p=>sRow(p,P.indexOf(p),'')).join('');}
+  sPanel().innerHTML=h||`<div class="s-empty">Start typing to search products.</div>`;sBind('');
+}
+function sRenderResults(q){
+  const res=sSearch(q);
+  const sug=SCFG.suggestions?sSug(q):{brands:[],cats:[]};
+  if(!res.length&&!sug.brands.length&&!sug.cats.length){
+    sPanel().innerHTML=`<div class="s-empty"><b style="color:var(--ink-2)">No matches for “${sEsc(q)}”</b><br>Try a brand, product, or category.</div>`;sItems=[];sSel=-1;return;}
+  let h='';
+  if(sug.brands.length||sug.cats.length){h+=`<div class="s-head">Suggestions</div>`;
+    sug.brands.forEach(b=>h+=`<div class="s-sug" data-brand="${encodeURIComponent(b)}"><span class="ic">◆</span><span>${sHL(b,q)}</span><span class="tag">Brand</span></div>`);
+    sug.cats.forEach(c=>h+=`<div class="s-sug" data-cat="${encodeURIComponent(c)}"><span class="ic">▤</span><span>${sHL(c,q)}</span><span class="tag">Category</span></div>`);}
+  h+=`<div class="s-head">Products <span style="color:var(--muted);letter-spacing:0">${res.length}</span></div>`;
+  h+=res.slice(0,SCFG.maxResults).map(x=>sRow(x.p,x.i,q)).join('');
+  h+=`<div class="s-all" id="sAll">See all ${res.length} result${res.length===1?'':'s'} for “${sEsc(q)}” →</div>`;
+  sPanel().innerHTML=h;sBind(q);
+}
+function sBind(q){
+  sItems=[...sPanel().querySelectorAll('.s-item,.s-sug')];sSel=-1;
+  sPanel().querySelectorAll('.s-item[data-pdp]').forEach(e=>e.onclick=()=>{sCommit(q);location.href='kbb-product.html?slug='+encodeURIComponent(slugOf(P[+e.dataset.pdp]));});
+  sPanel().querySelectorAll('[data-brand]').forEach(e=>e.onclick=()=>{F.brands.clear();F.brands.add(decodeURIComponent(e.dataset.brand));F.q='';$('#search').value='';sClose();$('#sclear').style.display='none';apply();});
+  sPanel().querySelectorAll('[data-cat]').forEach(e=>e.onclick=()=>{F.cats.clear();F.cats.add(decodeURIComponent(e.dataset.cat));F.q='';$('#search').value='';sClose();$('#sclear').style.display='none';apply();});
+  sPanel().querySelectorAll('[data-run]').forEach(e=>e.onclick=()=>{const t=decodeURIComponent(e.dataset.run);$('#search').value=t;$('#sclear').style.display='block';sRenderResults(t);sOpen();$('#search').focus();});
+  const all=$('#sAll');if(all)all.onclick=()=>sFull(q);
+  const clr=$('#sClrRec');if(clr)clr.onclick=()=>{sRecent=[];sRenderRecommend();};
+}
+const sOpen=()=>sPanel().classList.add('on');
+const sClose=()=>{sPanel().classList.remove('on');$('#searchWrap').classList.remove('expanded');sSel=-1;};
+function sCommit(q){q=(q||'').trim();if(q)sRecent=[q,...sRecent.filter(x=>x.toLowerCase()!==q.toLowerCase())].slice(0,5);}
+function sFull(q){sCommit(q);F.q=q;sClose();$('#search').blur();apply();const g=$('#grid');if(g)window.scrollTo({top:g.getBoundingClientRect().top+window.scrollY-90,behavior:'smooth'});}
+function sRun(q){$('#sclear').style.display=q?'block':'none';q.trim()?sRenderResults(q):sRenderRecommend();sOpen();}
+function sMove(d){if(!sItems.length)return;if(sSel>=0)sItems[sSel].classList.remove('sel');sSel=(sSel+d+sItems.length)%sItems.length;sItems[sSel].classList.add('sel');sItems[sSel].scrollIntoView({block:'nearest'});}
+
+const sInput=$('#search');
+sInput.addEventListener('input',e=>{const q=e.target.value;clearTimeout(sTimer);sTimer=setTimeout(()=>sRun(q),90);});
+let sLock=false;
+sInput.addEventListener('focus',()=>{sRun(sInput.value);if(window.matchMedia('(max-width:760px)').matches){sLock=true;requestAnimationFrame(()=>$('#searchWrap').classList.add('expanded'));setTimeout(()=>{sLock=false;},300);}});
+$('#scancel').onclick=()=>{sInput.value='';F.q='';$('#sclear').style.display='none';sClose();sInput.blur();apply();};
+sInput.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'){e.preventDefault();sMove(1);}
+  else if(e.key==='ArrowUp'){e.preventDefault();sMove(-1);}
+  else if(e.key==='Enter'){if(sSel>=0&&sItems[sSel])sItems[sSel].click();else if(sInput.value.trim())sFull(sInput.value.trim());}
+  else if(e.key==='Escape'){sClose();sInput.blur();}
+});
+$('#sclear').onclick=()=>{sInput.value='';F.q='';$('#sclear').style.display='none';sRenderRecommend();sOpen();sInput.focus();apply();};
+document.addEventListener('click',e=>{if(sLock)return;if(!$('#searchWrap').contains(e.target))sClose();});
+$('#sort').onchange=e=>{sort=e.target.value;renderGrid();};
+$('#loadmore').onclick=()=>{shown+=8;renderGrid();};
+$('#cartBtn').onclick=openCart;
+$('#wishBtn').onclick=openWish;
+$('#scrim').onclick=()=>closeAll();
+$('#qvbg').onclick=e=>{if(e.target===$('#qvbg'))$('#qvbg').classList.remove('on');};
+$$('#colsel button').forEach(b=>b.onclick=()=>{cols=+b.dataset.c;$$('#colsel button').forEach(x=>x.classList.toggle('on',x===b));$('#grid').dataset.cols=cols;});
+
+function readURLFilters(){
+  const p=new URLSearchParams(location.search);
+  const q=p.get('q'); if(q){F.q=q;const s=$('#search');if(s)s.value=q;}
+  p.getAll('concern').forEach(c=>F.concerns.add(c));
+  p.getAll('cat').forEach(c=>F.cats.add(c));
+  p.getAll('category').forEach(c=>F.cats.add(c));
+  p.getAll('brand').forEach(b=>F.brands.add(b));
+  if(p.get('sale')==='1')F.sale=true;
+  const mp=p.get('maxprice');if(mp&&!isNaN(+mp))F.maxprice=+mp;
+}
+$('#fcol').classList.toggle('no-sticky',!FILTER_CONFIG.sticky);
+readURLFilters();
+apply();updateCounts();renderCart();
+if(F.q){const sc=$('#sclear');if(sc)sc.style.display='block';}
+
+/* load storefront search settings (admin → Site Search) */
+(async()=>{
+  try{
+    const r=await fetch('http://localhost:3000/api/settings');if(!r.ok)return;
+    const s=await r.json();
+    if(s.search_config){Object.assign(SCFG,JSON.parse(s.search_config));if(sPanel().classList.contains('on'))sRun($('#search').value);}
+  }catch(e){/* offline — keep defaults */}
+})();
+
+/* hydrate the catalog from the backend; falls back to the built-in list if offline */
+(async()=>{
+  try{
+    const r=await fetch('http://localhost:3000/api/products');
+    if(!r.ok)return;
+    const data=await r.json();
+    if(!Array.isArray(data)||!data.length)return;
+    const mapped=data.map(d=>({
+      n:d.name,b:d.brand,c:d.category,p:d.price_aed,
+      s:(d.sale_aed!=null?d.sale_aed:null),
+      st:(d.in_stock?(d.stock!=null?d.stock:99):0),
+      r:d.rating,rv:d.reviews,cn:d.concerns||[],lb:d.labels||[],
+      img:d.image||'',imgs:d.images||[],featured:d.featured,slug:d.slug,
+      vr:(d.variants&&d.variants.length)||0
+    }));
+    P.length=0;P.push(...mapped);
+    CATS.length=0;CATS.push(...new Set(P.map(p=>p.c)));
+    BRANDS.length=0;BRANDS.push(...new Set(P.map(p=>p.b)));
+    apply();updateCounts();
+    if(sPanel().classList.contains('on'))sRun($('#search').value);
+  }catch(e){/* offline — keep the built-in catalog */}
+})();
+</script>
+
+<script>
+/* SEO/analytics: inject Google site-verification, GA4 and Meta Pixel from saved Settings */
+(async()=>{
+  try{
+    const r=await fetch('http://localhost:3000/api/settings'); if(!r.ok) return;
+    const s=await r.json();
+    try{
+      const seo=s.seo_json?JSON.parse(s.seo_json):{};
+      const p=location.pathname;
+      const key=/kbb-home/.test(p)?'home':/kbb-shop/.test(p)?'shop':/kbb-skin-quiz/.test(p)?'quiz':'';
+      const m=key?(seo[key]||seo.default):null;
+      if(m&&m.title)document.title=m.title;
+      if(m&&m.description){let md=document.head.querySelector('meta[name="description"]');if(!md){md=document.createElement('meta');md.name='description';document.head.appendChild(md);}md.setAttribute('content',m.description);}
+    }catch(e){}
+    if(s.google_site_verification){const m=document.createElement('meta');m.name='google-site-verification';m.content=s.google_site_verification;document.head.appendChild(m);}
+    if(s.ga4_id&&/^G-[A-Z0-9]+$/i.test(s.ga4_id)){
+      const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(s.ga4_id);document.head.appendChild(g);
+      window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config',s.ga4_id);
+    }
+    if(s.meta_pixel&&/^\d{6,}$/.test(s.meta_pixel)){
+      !function(f,b,e,v,n,t,x){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;x=b.getElementsByTagName(e)[0];x.parentNode.insertBefore(t,x)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      window.fbq('init',s.meta_pixel);window.fbq('track','PageView');
+    }
+  }catch(e){/* offline — no analytics */}
+})();
+</script>
+
+</body>
+</html>

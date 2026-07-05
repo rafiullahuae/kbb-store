@@ -1,0 +1,17 @@
+{
+  "name": "kbb-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "K-Beauty Bliss store API — orders, customers, payments, settings",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.22.2"
+  }
+}

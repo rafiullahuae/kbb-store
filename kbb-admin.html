@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en" data-env="live">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-Beauty Bliss — Admin · Phase 0 Foundation</title>
+<style>
+:root{
+  --bg:#f6f7fb;--surface:#fff;--surface-2:#f2f4fb;--surface-3:#eef1f9;--border:#e6e9f2;--border-2:#eef0f6;
+  --ink:#101729;--ink-2:#3c465c;--ink-soft:#626c80;--ink-faint:#97a0b2;
+  --accent:#15a85a;--accent-strong:#0f8f4b;--accent-soft:#e7f7ee;--accent-ink:#0b6e3a;
+  --green:#15a85a;--amber:#e0922f;--red:#e3493f;--blue:#3f6fe0;--violet:#7b6cf0;
+  --amber-soft:#fdf2e2;--red-soft:#fdeceb;--blue-soft:#eaf0fd;--violet-soft:#efedfd;
+  --m1:16,168,90;--m2:20,190,180;--m3:99,128,255;
+  --r:18px;--r-sm:12px;--r-xs:9px;
+  --sh-s:0 1px 2px rgba(16,24,40,.05);
+  --sh:0 1px 2px rgba(16,24,40,.05),0 14px 32px -16px rgba(16,24,40,.16);
+  --sh-l:0 24px 60px -22px rgba(16,24,40,.30);
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+/* ===== admin console themes ===== */
+:root[data-theme="indigo"]{--accent:#4f63e0;--accent-strong:#3a4cc4;--accent-soft:#ebedfd;--accent-ink:#2c3aa0;--m1:99,128,255;--m2:120,110,240;--m3:60,150,255}
+:root[data-theme="rose"]{--accent:#e0567b;--accent-strong:#c13e63;--accent-soft:#fce6ee;--accent-ink:#a82f53;--m1:224,86,123;--m2:240,136,78;--m3:160,108,240}
+:root[data-theme="slate"]{--accent:#4b5a72;--accent-strong:#374255;--accent-soft:#eef1f6;--accent-ink:#2f3a4c;--m1:99,116,140;--m2:120,140,170;--m3:90,110,150}
+:root[data-theme="midnight"]{
+  --bg:#0c1120;--surface:#141a2b;--surface-2:#1b2235;--surface-3:#232c42;--border:#28324b;--border-2:#1f2840;
+  --ink:#eef1f9;--ink-2:#c6cee0;--ink-soft:#9aa5bd;--ink-faint:#6f7b96;
+  --accent:#22c06c;--accent-strong:#16a85a;--accent-soft:#10301f;--accent-ink:#7fe3a8;
+  --green:#22c06c;--amber:#e9a64a;--red:#ef5e54;--blue:#5b82ef;--violet:#937ff5;
+  --amber-soft:#33260f;--red-soft:#341a18;--blue-soft:#16213f;--violet-soft:#211c40;
+  --sh-s:0 1px 2px rgba(0,0,0,.35);--sh:0 1px 2px rgba(0,0,0,.35),0 14px 32px -16px rgba(0,0,0,.55);--sh-l:0 24px 60px -22px rgba(0,0,0,.6)
+}
+:root[data-theme="midnight"] body{background:radial-gradient(120% 80% at 50% -10%,#121a2e 0%,#0c1120 55%,#080c17 100%)}
+:root[data-theme="midnight"] .side{background:rgba(16,21,36,.74)}
+:root[data-theme="midnight"] .top{background:rgba(16,21,36,.6)}
+:root[data-theme="midnight"] .toast{background:#1f2740}
+:root[data-theme="midnight"] .iconbtn,:root[data-theme="midnight"] .userchip,:root[data-theme="midnight"] .btn.ghost,:root[data-theme="midnight"] .flag,:root[data-theme="midnight"] .envtog button.on{background:var(--surface)}
+:root[data-theme="midnight"] .tog{background:#3a4566}
+:root[data-theme="midnight"] .pill.amber{color:#f0b86a}
+:root[data-theme="midnight"] .pill.red{color:#f59289}
+:root[data-theme="midnight"] .pill.blue{color:#93acf5}
+:root[data-theme="midnight"] .sev.err{color:#f59289}
+:root[data-theme="midnight"] .sev.warn{color:#f0b86a}
+:root[data-theme="midnight"] .banner{color:#93acf5}
+:root[data-theme="midnight"] .envcard.live{background:linear-gradient(180deg,#11251a,#141a2b);border-color:#1f5538}
+:root[data-theme="midnight"] .envcard.sand{background:linear-gradient(180deg,#2a2113,#141a2b);border-color:#5a4420}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:var(--sans);color:var(--ink);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(120% 80% at 50% -10%,#fff 0%,var(--bg) 55%,#eef1f9 100%);overflow:hidden}
+.mesh{position:fixed;inset:-20%;z-index:-1;pointer-events:none;filter:blur(70px) saturate(120%);opacity:.7}
+.mesh::before,.mesh::after{content:"";position:absolute;inset:0}
+.mesh::before{background:
+  radial-gradient(34% 34% at 12% 14%,rgba(var(--m1),.26),transparent 70%),
+  radial-gradient(30% 30% at 88% 8%,rgba(var(--m2),.22),transparent 70%)}
+.mesh::after{background:
+  radial-gradient(34% 38% at 78% 92%,rgba(var(--m3),.18),transparent 70%),
+  radial-gradient(28% 28% at 30% 86%,rgba(var(--m1),.16),transparent 70%)}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+svg{display:block}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#d6dbe7;border-radius:99px;border:3px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-thumb:hover{background:#c3cad9;background-clip:content-box}
+
+/* ---------- layout ---------- */
+.app{display:grid;grid-template-columns:248px 1fr;height:100vh}
+.side{background:rgba(255,255,255,.72);backdrop-filter:blur(14px);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;min-height:0}
+.brand{display:flex;align-items:center;gap:11px;padding:18px 18px 14px}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-strong));
+  color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;box-shadow:0 6px 14px -5px rgba(21,168,90,.6)}
+.brand b{font-size:14.5px;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.brand small{display:block;font-size:10.5px;color:var(--ink-soft);font-weight:500}
+.nav{flex:1;overflow-y:auto;padding:6px 12px 18px}
+.nav-sec{margin-top:14px}
+.nav-sec h6{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);
+  padding:0 10px 6px}
+/* collapsible module groups: closed by default, open on hover, pinned open when active */
+.nav-group{margin-top:4px}
+.nav-gh{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font-size:13px;font-weight:600;color:var(--ink-2);width:100%;text-align:left;cursor:pointer;transition:.14s var(--ease)}
+.nav-gh:hover{background:var(--surface-2);color:var(--ink)}
+.nav-gh .gh-name{flex:1}
+.nav-gh .chev{width:13px;height:13px;color:var(--ink-soft);transition:transform .22s var(--ease);flex-shrink:0}
+.nav-gh .gh-badge{font-size:10px;font-weight:700;background:var(--accent);color:#fff;border-radius:99px;padding:1px 7px;min-width:18px;text-align:center}
+.nav-sub{overflow:hidden;max-height:0;transition:max-height .26s var(--ease)}
+.nav-group:hover .nav-sub,.nav-group.open .nav-sub{max-height:560px}
+.nav-group:hover .chev,.nav-group.open .chev{transform:rotate(90deg)}
+.nav-group.open .nav-gh{color:var(--ink)}
+.nav-group.open .gh-badge,.nav-group:hover .gh-badge{display:none}
+.nav-sub .nav-item{padding-left:14px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font-size:13.5px;
+  font-weight:500;color:var(--ink-2);transition:.14s var(--ease);width:100%;text-align:left;position:relative}
+.nav-item svg{width:18px;height:18px;flex-shrink:0;color:var(--ink-soft);transition:.14s}
+.nav-item:hover{background:var(--surface-2);color:var(--ink)}
+.nav-item.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.nav-item.on svg{color:var(--accent)}
+.nav-item .tag{margin-left:auto;font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:99px;background:var(--surface-3);color:var(--ink-soft)}
+.nav-item.locked{opacity:.62}
+.nav-item .cnt{margin-left:auto;font-size:10.5px;font-weight:700;background:var(--accent);color:#fff;border-radius:99px;padding:1px 7px;min-width:18px;text-align:center}
+.side-foot{padding:12px 16px;border-top:1px solid var(--border);font-size:11px;color:var(--ink-faint)}
+
+.main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.top{display:flex;align-items:center;gap:14px;padding:14px 24px;border-bottom:1px solid var(--border);
+  background:rgba(255,255,255,.6);backdrop-filter:blur(10px)}
+.top h1{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.top .crumb{font-size:11.5px;color:var(--ink-soft);font-weight:500;margin-bottom:1px}
+.top .sp{flex:1}
+.envtog{display:flex;background:var(--surface-2);border:1px solid var(--border);border-radius:99px;padding:3px;gap:2px}
+.envtog button{font-size:12px;font-weight:600;color:var(--ink-soft);padding:6px 13px;border-radius:99px;display:flex;align-items:center;gap:6px;transition:.16s}
+.envtog button .d{width:7px;height:7px;border-radius:50%;background:currentColor}
+.envtog button.on[data-e="live"]{background:#fff;color:var(--accent-ink);box-shadow:var(--sh-s)}
+.envtog button.on[data-e="sandbox"]{background:#fff;color:var(--amber);box-shadow:var(--sh-s)}
+.iconbtn{width:38px;height:38px;border-radius:11px;border:1px solid var(--border);background:#fff;display:grid;place-items:center;color:var(--ink-soft);transition:.15s;position:relative}
+.iconbtn:hover{color:var(--ink);border-color:#d6dbe7}
+.iconbtn svg{width:18px;height:18px}
+.iconbtn .dot{position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:50%;background:var(--red);border:2px solid #fff}
+.userchip{display:flex;align-items:center;gap:9px;padding:5px 7px 5px 5px;border:1px solid var(--border);border-radius:99px;background:#fff}
+.avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#7b6cf0,#3f6fe0);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+.userchip b{font-size:12.5px;font-weight:600}
+.userchip small{font-size:10.5px;color:var(--ink-soft);display:block;line-height:1}
+
+.envbar{display:none;align-items:center;gap:9px;padding:8px 24px;background:var(--amber-soft);border-bottom:1px solid #f3dcb6;font-size:12.5px;color:#8a5a14;font-weight:500}
+body[data-env="sandbox"] .envbar{display:flex}
+.envbar svg{width:15px;height:15px}
+
+.content{flex:1;overflow-y:auto;padding:24px;min-height:0}
+.view{display:none;animation:fade .3s var(--ease)}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- components ---------- */
+.row{display:flex;align-items:center;gap:12px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wrap{max-width:1180px}
+.page-head{margin-bottom:18px}
+.page-head h2{font-size:20px;font-weight:700;letter-spacing:-.015em}
+.page-head p{font-size:13px;color:var(--ink-soft);margin-top:3px;max-width:680px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh-s)}
+.card.pad{padding:20px}
+.sec-title{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-faint);margin:26px 0 12px}
+.sec-title:first-child{margin-top:0}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:linear-gradient(120deg,var(--accent),var(--accent-strong));
+  color:#fff;font-weight:600;font-size:13px;padding:10px 16px;border-radius:11px;transition:.16s var(--ease);box-shadow:0 6px 14px -6px rgba(21,168,90,.55)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 22px -8px rgba(21,168,90,.55)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none;filter:grayscale(.3)}
+.btn svg{width:16px;height:16px}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--border);box-shadow:none}
+.btn.ghost:hover{border-color:#d2d8e6;background:var(--surface-2)}
+.btn.sm{padding:7px 12px;font-size:12px;border-radius:9px}
+.btn.danger{background:linear-gradient(120deg,#ef5a50,var(--red));box-shadow:0 6px 14px -6px rgba(227,73,63,.5)}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px 17px;box-shadow:var(--sh-s);position:relative;overflow:hidden}
+.kpi .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;margin-bottom:12px}
+.kpi .ic svg{width:18px;height:18px}
+.kpi .lbl{font-size:12px;color:var(--ink-soft);font-weight:500}
+.kpi .val{font-size:23px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+.kpi .sub{font-size:11px;color:var(--ink-faint);margin-top:4px}
+
+.grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+.grid2b{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px}
+.pill .d{width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.green{background:var(--accent-soft);color:var(--accent-ink)}
+.pill.amber{background:var(--amber-soft);color:#9a6512}
+.pill.red{background:var(--red-soft);color:#b8362d}
+.pill.blue{background:var(--blue-soft);color:#2f53b0}
+.pill.grey{background:var(--surface-3);color:var(--ink-soft)}
+
+/* toggle */
+.tog{width:40px;height:23px;border-radius:99px;background:#d4dae6;position:relative;transition:.2s var(--ease);flex-shrink:0}
+.tog::after{content:"";position:absolute;top:2.5px;left:2.5px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:.2s var(--ease)}
+.tog.on{background:var(--accent)}
+.tog.on::after{transform:translateX(17px)}
+.tog.lock{opacity:.55;cursor:not-allowed}
+
+/* module list */
+.mod-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mod{display:flex;align-items:flex-start;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);padding:14px;transition:.15s}
+.mod:hover{border-color:#d8dde9;box-shadow:var(--sh-s)}
+.mod .mic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex-shrink:0;background:var(--surface-2);color:var(--ink-2)}
+.mod .mic svg{width:18px;height:18px}
+.mod .mname{font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:7px}
+.mod .mdesc{font-size:11.5px;color:var(--ink-soft);margin-top:2px;line-height:1.4}
+.mod .mmeta{display:flex;align-items:center;gap:8px;margin-top:9px}
+.mod .ver{font-size:10.5px;color:var(--ink-faint);font-family:var(--mono)}
+.mod-r{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+
+/* health */
+.health{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.hrow{display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--surface)}
+.hrow .hd{width:9px;height:9px;border-radius:50%;flex-shrink:0;position:relative}
+.hrow .hd::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:currentColor;opacity:.18}
+.hd.green{background:var(--green);color:var(--green)}
+.hd.amber{background:var(--amber);color:var(--amber)}
+.hd.red{background:var(--red);color:var(--red)}
+.hrow b{font-size:12.5px;font-weight:600}
+.hrow small{font-size:11px;color:var(--ink-soft);margin-left:auto}
+
+/* error rows */
+.errs{display:flex;flex-direction:column;gap:9px}
+.err{display:flex;align-items:flex-start;gap:12px;padding:13px;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--surface);transition:.15s}
+.err:hover{border-color:#dbe0ec}
+.sev{font-size:9.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:7px;flex-shrink:0;margin-top:1px}
+.sev.crit{background:var(--red);color:#fff}
+.sev.err{background:var(--red-soft);color:#b8362d}
+.sev.warn{background:var(--amber-soft);color:#9a6512}
+.err .etitle{font-size:13px;font-weight:600;font-family:var(--mono)}
+.err .emeta{font-size:11px;color:var(--ink-soft);margin-top:3px;display:flex;gap:10px;flex-wrap:wrap}
+.err .emeta span{display:inline-flex;gap:4px;align-items:center}
+
+/* checks */
+.checks{display:flex;flex-direction:column;gap:2px}
+.check{display:flex;align-items:center;gap:11px;padding:11px 4px}
+.check + .check{border-top:1px solid var(--border-2)}
+.check .ci{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+.check .ci svg{width:13px;height:13px;color:#fff}
+.ci.green{background:var(--green)}.ci.amber{background:var(--amber)}.ci.run{background:var(--surface-3)}
+.check b{font-size:13px;font-weight:600}
+.check small{font-size:11.5px;color:var(--ink-soft);margin-left:auto}
+
+/* env cards */
+.envcards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+.envcard{border:1px solid var(--border);border-radius:var(--r);padding:18px;background:var(--surface);position:relative}
+.envcard.live{border-color:#bfe6cf;background:linear-gradient(180deg,#f4fcf7,#fff)}
+.envcard.sand{border-color:#f3dcb6;background:linear-gradient(180deg,#fdf8ef,#fff)}
+.envcard .et{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:7px}
+.envcard.live .et{color:var(--accent-ink)}.envcard.sand .et{color:#9a6512}
+.envcard .ev{font-size:13px;color:var(--ink-2);margin-top:10px}
+.envcard .ev b{font-family:var(--mono);color:var(--ink)}
+
+.diff{display:flex;gap:18px;flex-wrap:wrap;padding:13px 15px;background:var(--surface-2);border-radius:var(--r-sm);font-size:12px;color:var(--ink-2);margin:14px 0}
+.diff b{color:var(--ink)}
+.diff .plus{color:var(--accent-strong);font-weight:700}
+
+/* placeholder */
+.ph{text-align:center;padding:60px 20px;max-width:520px;margin:0 auto}
+.ph .pic{width:60px;height:60px;border-radius:16px;background:var(--surface-2);display:grid;place-items:center;margin:0 auto 16px;color:var(--ink-soft)}
+.ph .pic svg{width:28px;height:28px}
+.ph h3{font-size:17px;font-weight:700}
+.ph p{font-size:13px;color:var(--ink-soft);margin:7px 0 18px}
+
+/* theme tokens preview */
+.swatches{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.sw{width:46px;height:46px;border-radius:10px;border:1px solid rgba(0,0,0,.06);position:relative}
+.sw span{position:absolute;bottom:-17px;left:0;right:0;text-align:center;font-size:9px;color:var(--ink-faint)}
+.tcards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tcard{border:1px solid var(--border);border-radius:var(--r-sm);padding:15px;transition:.15s;cursor:pointer;background:var(--surface)}
+.tcard:hover{border-color:var(--accent);box-shadow:var(--sh-s);transform:translateY(-1px)}
+.tcard .ti{width:34px;height:34px;border-radius:9px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;margin-bottom:10px}
+.tcard .ti svg{width:18px;height:18px}
+.tcard b{font-size:13px;font-weight:600}
+.tcard p{font-size:11px;color:var(--ink-soft);margin-top:3px;line-height:1.4}
+
+.banner{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:var(--r-sm);background:var(--blue-soft);border:1px solid #d4e0fb;font-size:12.5px;color:#2f53b0;margin-bottom:18px}
+.banner svg{width:18px;height:18px;flex-shrink:0}
+
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:11px;font-weight:600;color:var(--ink-soft);padding:10px 12px;border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:.04em}
+td{padding:12px;border-bottom:1px solid var(--border-2);font-size:13px}
+tr:last-child td{border-bottom:0}
+
+/* modal */
+.modal-bg{position:fixed;inset:0;background:rgba(16,23,41,.5);backdrop-filter:blur(4px);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-bg.on{display:flex;animation:fade .2s}
+.modal{background:#fff;border-radius:var(--r);box-shadow:var(--sh-l);max-width:560px;width:100%;max-height:88vh;overflow:auto;animation:pop .25s var(--ease)}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
+.modal-h{display:flex;align-items:center;gap:11px;padding:18px 20px;border-bottom:1px solid var(--border)}
+.modal-h b{font-size:15px;font-weight:700}
+.modal-h .x{margin-left:auto;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--ink-soft)}
+.modal-h .x:hover{background:var(--surface-2)}
+.modal-b{padding:20px}
+.report{background:#0f1729;color:#cdd6e8;border-radius:var(--r-sm);padding:15px;font-family:var(--mono);font-size:11.5px;line-height:1.7;white-space:pre-wrap;max-height:340px;overflow:auto}
+.report .k{color:#7fd1a0}.report .v{color:#e8c98c}.report .c{color:#6b7794}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-size:13px;font-weight:500;padding:12px 20px;border-radius:99px;box-shadow:var(--sh-l);opacity:0;pointer-events:none;transition:.3s var(--ease);z-index:120;display:flex;align-items:center;gap:9px}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast svg{width:16px;height:16px;color:#5fe39b}
+
+.flag{position:fixed;top:12px;right:14px;z-index:90;font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--accent-ink);background:#fff;border:1px solid var(--accent-soft);padding:4px 11px;border-radius:99px;box-shadow:var(--sh-s)}
+.themewrap{position:relative}
+.pop{position:absolute;top:46px;right:0;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--sh-l);padding:8px;width:212px;z-index:70;display:none;animation:fade .15s var(--ease)}
+.pop.open{display:block}
+.pop h6{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);padding:5px 8px 7px}
+.popitem{display:flex;align-items:center;gap:10px;padding:8px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:500;color:var(--ink-2);width:100%;text-align:left;transition:.12s}
+.popitem:hover{background:var(--surface-2)}
+.popitem.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.popsw{width:22px;height:22px;border-radius:7px;border:1px solid rgba(0,0,0,.1);flex-shrink:0}
+.popitem .ck{margin-left:auto;color:var(--accent);opacity:0}
+.popitem.on .ck{opacity:1}
+.popitem .ck svg{width:15px;height:15px}
+.side-pin{padding:8px 12px;border-top:1px solid var(--border)}
+.theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:1080px){.theme-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.theme-grid{grid-template-columns:1fr}}
+.theme-card{border:1.5px solid var(--border);border-radius:14px;padding:10px;cursor:pointer;transition:.15s var(--ease);background:var(--surface)}
+.theme-card:hover{border-color:var(--accent);box-shadow:var(--sh-s);transform:translateY(-1px)}
+.theme-card.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.theme-card .tcb{display:flex;align-items:center;gap:8px;margin-top:10px}
+.theme-card b{font-size:13px;font-weight:600}
+.theme-card .ck2{margin-left:auto;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--border);display:grid;place-items:center;color:#fff}
+.theme-card.on .ck2{background:var(--accent);border-color:var(--accent)}
+.theme-card .ck2 svg{width:11px;height:11px;opacity:0}
+.theme-card.on .ck2 svg{opacity:1}
+.tpv{height:74px;border:1px solid;border-radius:9px;display:flex;overflow:hidden}
+.tpv-side{width:34%;border-right:1px solid;padding:7px;display:flex;flex-direction:column;gap:5px}
+.tpv-logo{width:14px;height:14px;border-radius:4px}
+.tpv-line{height:5px;border-radius:3px}
+.tpv-main{flex:1;padding:8px;display:flex;flex-direction:column;gap:6px}
+.tpv-bar{height:8px;width:55%;border-radius:3px}
+.tpv-card2{flex:1;border:1px solid;border-radius:5px}
+.pref{display:flex;align-items:center;gap:14px;padding:14px 2px}
+.pref+.pref{border-top:1px solid var(--border-2)}
+.pref .pl{flex:1}
+.pref .pl b{font-size:13px;font-weight:600;display:block}
+.pref .pl small{font-size:11.5px;color:var(--ink-soft)}
+.seg{display:flex;background:var(--surface-2);border:1px solid var(--border);border-radius:9px;padding:3px;gap:2px}
+.seg button{font-size:12px;font-weight:600;color:var(--ink-soft);padding:6px 12px;border-radius:7px;transition:.14s}
+.seg button.on{background:var(--surface);color:var(--accent-ink);box-shadow:var(--sh-s)}
+select.inp{border:1px solid var(--border);border-radius:9px;padding:8px 11px;font-size:13px;font-family:inherit;background:var(--surface);color:var(--ink);cursor:pointer}
+/* ---- catalog + importer ---- */
+.subtabs{display:flex;gap:2px;border-bottom:1px solid var(--border);margin-bottom:18px;overflow-x:auto}
+.subtab{font-size:13px;font-weight:600;color:var(--ink-soft);padding:11px 14px;border-bottom:2px solid transparent;white-space:nowrap;transition:.14s}
+.subtab:hover{color:var(--ink)}
+.subtab.on{color:var(--accent-ink);border-color:var(--accent)}
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.search{flex:1;min-width:200px;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px 12px}
+.search input{border:0;outline:0;background:none;flex:1;font-size:13px;font-family:inherit;color:var(--ink)}
+.search svg{width:16px;height:16px;color:var(--ink-soft)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:600;color:var(--ink-soft);padding:7px 12px;border-radius:99px;border:1px solid var(--border);background:var(--surface);transition:.14s}
+.chip:hover{border-color:#d2d8e6}
+.chip.on{background:var(--accent-soft);color:var(--accent-ink);border-color:transparent}
+.cbx{width:18px;height:18px;border:1.5px solid var(--border);border-radius:5px;display:grid;place-items:center;cursor:pointer;background:var(--surface);flex-shrink:0}
+.cbx.on{background:var(--accent);border-color:var(--accent)}
+.cbx svg{width:12px;height:12px;color:#fff;opacity:0}.cbx.on svg{opacity:1}
+.bulkbar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--accent-soft);border:1px solid var(--border);border-radius:11px;margin-bottom:12px;font-size:13px;font-weight:600;color:var(--accent-ink)}
+.pthumb{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:11px;flex-shrink:0;color:#fff}
+.pname{font-size:13px;font-weight:600;line-height:1.2}
+.pbrand{font-size:11px;color:var(--ink-soft)}
+.price b{font-weight:700}.price s{color:var(--ink-faint);font-size:11px;margin-left:5px}
+.pager{display:flex;align-items:center;justify-content:space-between;padding:13px 4px 2px;font-size:12.5px;color:var(--ink-soft)}
+.pagebtns{display:flex;gap:5px}
+.pagebtns button{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--surface);font-size:12px;font-weight:600;color:var(--ink-2)}
+.pagebtns button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+/* drawer */
+.drawer-bg{position:fixed;inset:0;background:rgba(16,23,41,.45);backdrop-filter:blur(3px);z-index:100;display:none}
+.drawer-bg.on{display:block;animation:fade .2s}
+.drawer{position:fixed;top:0;right:0;height:100%;width:560px;max-width:95vw;background:var(--surface);box-shadow:var(--sh-l);z-index:101;transform:translateX(100%);transition:.3s var(--ease);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer-h{display:flex;align-items:center;gap:11px;padding:17px 20px;border-bottom:1px solid var(--border)}
+.drawer-h b{font-size:15px;font-weight:700}
+.drawer-h .x{margin-left:auto;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--ink-soft)}
+.drawer-h .x:hover{background:var(--surface-2)}
+.drawer-b{flex:1;overflow-y:auto;padding:20px}
+.drawer-f{padding:14px 20px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end}
+.fld{margin-bottom:15px}
+.fld>label{display:block;font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:6px}
+.fld input,.fld textarea,.fld select{width:100%;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:13px;font-family:inherit;background:var(--surface);color:var(--ink)}
+.fld input:focus,.fld textarea:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.fld textarea{resize:vertical;min-height:78px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.imgdrop{border:1.5px dashed var(--border);border-radius:12px;padding:22px;text-align:center;color:var(--ink-soft);font-size:12.5px}
+.imgrow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.imgrow .ph2{width:54px;height:54px;border-radius:9px;background:var(--surface-2);display:grid;place-items:center;color:var(--ink-faint);font-size:10px}
+.tagchips{display:flex;gap:6px;flex-wrap:wrap}
+.tagchip{font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:99px;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--border)}
+.tagchip.on{background:var(--accent-soft);color:var(--accent-ink);border-color:transparent}
+.dsec{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-faint);margin:20px 0 11px}
+.dsec:first-child{margin-top:0}
+/* wizard */
+.wiz{display:grid;grid-template-columns:230px 1fr;gap:22px}
+@media(max-width:880px){.wiz{grid-template-columns:1fr}}
+.steps{display:flex;flex-direction:column;gap:4px}
+.stp{display:flex;align-items:center;gap:11px;padding:11px;border-radius:10px;font-size:13px;font-weight:600;color:var(--ink-soft)}
+.stp .sn{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--border);display:grid;place-items:center;font-size:12px;flex-shrink:0}
+.stp.on{background:var(--surface);box-shadow:var(--sh-s);color:var(--ink)}
+.stp.on .sn{background:var(--accent);border-color:var(--accent);color:#fff}
+.stp.done .sn{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.stp.done .sn svg{width:13px;height:13px}
+.optcard{display:flex;align-items:flex-start;gap:12px;border:1.5px solid var(--border);border-radius:12px;padding:14px;cursor:pointer;transition:.15s;background:var(--surface)}
+.optcard:hover{border-color:var(--accent)}
+.optcard.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.optcard .oi{width:34px;height:34px;border-radius:9px;background:var(--surface-2);display:grid;place-items:center;color:var(--ink-2);flex-shrink:0}
+.optcard b{font-size:13px;font-weight:600}.optcard p{font-size:11.5px;color:var(--ink-soft);margin-top:2px}
+.pbar{height:8px;background:var(--surface-3);border-radius:99px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-strong));border-radius:99px;transition:.5s var(--ease)}
+.rlist{display:flex;flex-direction:column;gap:8px}
+.ritem{display:flex;align-items:center;gap:12px;border:1px solid var(--border);border-radius:11px;padding:10px 13px;background:var(--surface)}
+.ritem .ord{font-size:12px;font-weight:700;color:var(--ink-faint);width:20px;text-align:center}
+.ritem .mv{display:flex;flex-direction:column;gap:2px;margin-left:auto}
+.ritem .mv button{width:24px;height:18px;border-radius:5px;border:1px solid var(--border);display:grid;place-items:center;color:var(--ink-soft);background:var(--surface)}
+.ritem .mv button:hover{color:var(--accent-ink);border-color:var(--accent)}
+.ritem .mv svg{width:12px;height:12px}
+/* ---- full product editor (WooCommerce-parity) ---- */
+.btn.block{width:100%}
+.pe-top{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.pe-grid{display:grid;grid-template-columns:1fr 322px;gap:18px;align-items:start}
+@media(max-width:1000px){.pe-grid{grid-template-columns:1fr}}
+.pe-main,.pe-side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.pe-title{width:100%;border:1px solid var(--border);border-radius:12px;padding:14px 16px;font-size:18px;font-weight:700;font-family:inherit;background:var(--surface);color:var(--ink)}
+.pe-title:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.pe-perma{font-size:11.5px;color:var(--ink-soft);margin:8px 0 0}
+.pe-perma span{color:var(--accent-ink)}
+.pe-perma .lk{font-size:11.5px;color:var(--accent-ink);font-weight:600;margin-left:6px;background:none}
+.pe-card .pe-h{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:12px}
+.rte{border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.rte-bar{display:flex;flex-wrap:wrap;gap:2px;padding:6px;background:var(--surface-2);border-bottom:1px solid var(--border)}
+.rte-bar button{font-size:11.5px;font-weight:600;color:var(--ink-2);padding:5px 8px;border-radius:6px;background:none}
+.rte-bar button:hover{background:var(--surface)}
+.rte-area{width:100%;border:0;outline:0;padding:12px;font-size:13px;font-family:inherit;min-height:120px;resize:vertical;background:var(--surface);color:var(--ink)}
+.pe-pdhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 16px;border-bottom:1px solid var(--border);background:var(--surface-2)}
+.pe-pdhead b{font-size:13px}
+.pdchk{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:500;color:var(--ink-2);cursor:pointer}
+.pd-wrap{display:grid;grid-template-columns:172px 1fr}
+@media(max-width:640px){.pd-wrap{grid-template-columns:1fr}}
+.pd-tabs{display:flex;flex-direction:column;border-right:1px solid var(--border);padding:8px;gap:2px}
+@media(max-width:640px){.pd-tabs{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--border)}}
+.pd-tab{text-align:left;font-size:12.5px;font-weight:600;color:var(--ink-soft);padding:9px 11px;border-radius:8px;background:none}
+.pd-tab:hover{color:var(--ink)}
+.pd-tab.on{background:var(--accent-soft);color:var(--accent-ink)}
+.pd-body{padding:16px;min-width:0}
+.pubrow{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;padding:7px 0;border-bottom:1px solid var(--border-2)}
+.pubrow span{color:var(--ink-soft)}
+.catlist{display:flex;flex-direction:column;gap:9px;max-height:210px;overflow:auto}
+.catopt{display:flex;align-items:center;gap:9px;font-size:13px;cursor:pointer}
+.seo-snip{border:1px solid var(--border);border-radius:10px;padding:13px;background:var(--surface-2)}
+.seo-snip .u{font-size:11.5px;color:var(--accent-ink)}
+.seo-snip .t{color:#2456d6;font-size:15px;margin:3px 0;font-weight:500}
+.seo-snip .d{font-size:12px;color:var(--ink-2);line-height:1.4}
+/* metabox look */
+.pe-box{padding:0;overflow:hidden}
+.pe-bh{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);cursor:pointer;border-bottom:1px solid var(--border);user-select:none}
+.pe-box.col .pe-bh{border-bottom:0}
+.pe-bh .chev{width:15px;height:15px;transition:.2s;color:var(--ink-faint)}
+.pe-box.col .pe-bh .chev{transform:rotate(-90deg)}
+.pe-bb{padding:16px}
+.pe-box.col .pe-bb{display:none}
+.htabs{display:flex;gap:3px;flex-wrap:wrap;border-bottom:1px solid var(--border);margin-bottom:16px}
+.htab{font-size:12px;font-weight:600;color:var(--ink-soft);padding:9px 11px;border-bottom:2px solid transparent;white-space:nowrap;background:none}
+.htab:hover{color:var(--ink)}
+.htab.on{color:var(--accent-ink);border-color:var(--accent)}
+.minitabs{display:flex;gap:14px;font-size:11.5px;margin-bottom:11px;border-bottom:1px solid var(--border-2);padding-bottom:8px}
+.minitabs button{font-weight:600;color:var(--ink-soft);background:none}
+.minitabs button.on{color:var(--accent-ink)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gal .g{aspect-ratio:1;border-radius:8px;background:var(--surface-2);display:grid;place-items:center;color:var(--ink-faint);font-size:9.5px;border:1px solid var(--border)}
+.gal .g.add{border:1.5px dashed var(--border);background:none;color:var(--accent-ink);font-weight:600;cursor:pointer}
+.pe-link{color:var(--accent-ink);font-weight:600;font-size:11.5px;background:none}
+.wcount{font-size:11px;color:var(--ink-soft);padding:7px 12px;border-top:1px solid var(--border);background:var(--surface-2);display:flex;justify-content:space-between;align-items:center}
+.featimg{border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.featimg .ph{aspect-ratio:4/3;background:linear-gradient(135deg,var(--accent-soft),#eaf0ff);display:grid;place-items:center;color:var(--accent-ink);font-weight:700;font-size:12px}
+.featimg .cap{padding:9px 11px;display:flex;justify-content:space-between;font-size:11px}
+.pe-builder{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#7b5cf0,#9b6cf0);color:#fff;border-radius:9px;padding:9px 14px;font-size:12.5px;font-weight:600;margin-top:10px}
+.rte-sub{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--border);background:var(--surface)}
+.rte-sub .vc{margin-left:auto;display:flex;border:1px solid var(--border);border-radius:7px;overflow:hidden}
+.rte-sub .vc button{font-size:11px;font-weight:600;padding:5px 11px;background:var(--surface);color:var(--ink-soft)}
+.rte-sub .vc button.on{background:var(--accent-soft);color:var(--accent-ink)}
+.rte-sub .am{font-size:11px;font-weight:600;color:var(--ink-2);padding:5px 9px;border:1px solid var(--border);border-radius:7px;background:var(--surface)}
+/* ---- product labels + meta ---- */
+.posgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:108px}
+.posgrid button{aspect-ratio:1;border:1px solid var(--border);border-radius:6px;background:var(--surface);display:grid;place-items:center;cursor:pointer}
+.posgrid button .dot{width:7px;height:7px;border-radius:50%;background:var(--border)}
+.posgrid button.on{border-color:var(--accent);background:var(--accent-soft)}
+.posgrid button.on .dot{background:var(--accent)}
+.thumbprev{position:relative;width:160px;aspect-ratio:1;border-radius:14px;background:linear-gradient(135deg,#fde7ef,#eef1ff);border:1px solid var(--border);overflow:hidden;display:grid;place-items:center;color:var(--ink-faint);font-weight:700;font-size:12px}
+.onlabel{position:absolute;display:inline-flex;align-items:center;gap:4px;font-weight:800;color:#fff;border-radius:7px;box-shadow:0 4px 12px rgba(0,0,0,.18);white-space:nowrap;line-height:1}
+.lbl-card-thumb{width:46px;height:46px;border-radius:11px;display:grid;place-items:center;font-size:15px;font-weight:800;color:#fff;flex-shrink:0}
+.metarow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.metarow{grid-template-columns:1fr}}
+/* ---- shop filters control ---- */
+.sfrow{display:flex;align-items:center;gap:13px;padding:14px 0;border-bottom:1px solid var(--border-2)}
+.sfrow:last-child{border-bottom:0}
+.sfgrip{color:var(--ink-faint);cursor:grab;flex-shrink:0}
+.sfmv{display:flex;flex-direction:column;gap:2px;flex-shrink:0}
+.sfmv button{width:22px;height:17px;border-radius:5px;border:1px solid var(--border);display:grid;place-items:center;color:var(--ink-soft);background:var(--surface)}
+.sfmv button:hover{color:var(--accent-ink);border-color:var(--accent)}
+.sfmv svg{width:11px;height:11px}
+.sfseg{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;flex-shrink:0}
+.sfseg button{font-size:11.5px;font-weight:600;padding:6px 11px;color:var(--ink-soft);background:var(--surface)}
+.sfseg button.on{background:var(--accent-soft);color:var(--accent-ink)}
+.sfseg button+button{border-left:1px solid var(--border)}
+.sfchecks{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px;padding-left:35px}
+.sfprev .fg{padding:11px 0;border-bottom:1px solid var(--border-2)}
+.sfprev .fg:last-child{border-bottom:0}
+.sfprev .fgt{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#A82F53;margin-bottom:8px}
+/* screen options + bulk inventory */
+.so-cols{display:flex;flex-wrap:wrap;gap:10px 18px}
+.so-col{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2);cursor:pointer}
+.invbulk{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+tr.invdirty{background:var(--accent-soft)}
+.invsave{position:sticky;bottom:0;display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px 16px;background:var(--surface);border:1px solid var(--accent);border-radius:12px;box-shadow:0 -8px 22px rgba(16,23,41,.10);font-size:13px;font-weight:600;z-index:5}
+
+@media(max-width:1080px){.kpis{grid-template-columns:1fr 1fr}.mod-grid,.grid2,.grid2b,.tcards,.envcards,.health{grid-template-columns:1fr}}
+@media(max-width:880px){.app{grid-template-columns:1fr}.side{position:fixed;z-index:80;width:248px;height:100%;transform:translateX(-100%);transition:.25s var(--ease)}.side.open{transform:none}.menubtn{display:grid!important}}
+.menubtn{display:none}
+</style>
+</head>
+<body data-env="live">
+<div class="mesh"></div>
+<div class="flag">PHASE 0 · FOUNDATION PREVIEW</div>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="side" id="side">
+    <div class="brand">
+      <div class="logo">K</div>
+      <div><b>K-Beauty Bliss</b><small>Admin Console</small></div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-pin"><button class="nav-item" data-go="console"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h8M16 6h4M4 12h4M12 12h8M4 18h10M18 18h2"/><circle cx="14" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg><span>Console</span></button></div>
+    <div class="side-foot">v0.1.0 · Foundation<br>Aurora admin · KBB platform</div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="top">
+      <button class="iconbtn menubtn" onclick="document.getElementById('side').classList.toggle('open')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+      <div><div class="crumb" id="crumb">Platform</div><h1 id="ptitle">Dashboard</h1></div>
+      <div class="sp"></div>
+      <div class="envtog" id="envtog">
+        <button data-e="live" class="on"><span class="d"></span>Live</button>
+        <button data-e="sandbox"><span class="d"></span>Sandbox</button>
+      </div>
+      <div class="themewrap">
+        <button class="iconbtn" id="themeBtn" title="Console theme" onclick="go('console')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22a10 10 0 1 1 9-14c0 3-3 3-5 3s-3 2-2 4 1 3-2 3z"/><circle cx="8.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10.5" r="1"/></svg></button>
+      </div>
+      <button class="iconbtn" onclick="go('debug')" title="Alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="dot"></span></button>
+      <div class="userchip"><div class="avatar">R</div><div><b>Rafi</b><small>Owner</small></div></div>
+    </div>
+    <div class="envbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h16.9a2 2 0 0 0 1.8-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg> You're viewing <b>&nbsp;Sandbox&nbsp;</b> — changes here are isolated from the live store until you deploy.</div>
+
+    <div class="content" id="content"></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div>
+<div class="drawer-bg" id="drawerBg"></div>
+<div class="drawer" id="drawer"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const ic=(p)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">${p}</svg>`;
+const I={
+  dash:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+  modules:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 13v8M13 17h8"/>',
+  theme:'<circle cx="13.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="10.5" r="2.5"/><circle cx="8.5" cy="7.5" r="2.5"/><path d="M12 22a10 10 0 1 1 9-14c0 3-3 3-5 3s-3 2-2 4 1 3-2 3z"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M17 11a3 3 0 0 0 0-6M19.5 20a5.5 5.5 0 0 0-3-5"/>',
+  settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7.7 1.6 1.6 0 0 0-1.6 1.3H12a2 2 0 0 1-2-2 1.6 1.6 0 0 0-2.7-1.1 1.6 1.6 0 0 1-1.8.3 2 2 0 1 1-2.8-2.8 1.6 1.6 0 0 0 .7-2.7 1.6 1.6 0 0 0-1.3-1.6V12a2 2 0 0 1 2-2 1.6 1.6 0 0 0 1.1-2.7 1.6 1.6 0 0 1 .3-1.8 2 2 0 1 1 2.8-2.8 1.6 1.6 0 0 0 2.7.7H12a2 2 0 0 1 2 2 1.6 1.6 0 0 0 2.7 1.1 1.6 1.6 0 0 1 1.8-.3 2 2 0 1 1 2.8 2.8 1.6 1.6 0 0 0-.7 2.7 1.6 1.6 0 0 0 1.3 1.6V12a2 2 0 0 1-2 2 1.6 1.6 0 0 0-1.3.9z"/>',
+  debug:'<rect x="5" y="8" width="14" height="12" rx="6"/><path d="M9 8V6a3 3 0 0 1 6 0v2M3 13h2M19 13h2M4 18l2-1M20 18l-2-1M4 8l2 1M20 8l-2 1"/>',
+  sandbox:'<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/>',
+  catalog:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
+  orders:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/>',
+  cust:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  mkt:'<path d="M3 11v2a1 1 0 0 0 1 1h2l4 4V6L6 10H4a1 1 0 0 0-1 1zM15 8a4 4 0 0 1 0 8M19 5a8 8 0 0 1 0 14"/>',
+  content:'<path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  rocket:'<path d="M5 13c-1.5 1.5-2 5-2 5s3.5-.5 5-2M9 15l-3-3M15 9l3-3M14.5 4.5C18 3 21 3 21 3s0 3-1.5 6.5C18 13 14 16 12 17l-5-5c1-2 4-6 7.5-7.5z"/><circle cx="14.5" cy="9.5" r="1.2"/>',
+  bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/>',
+  shield:'<path d="M12 2 4 5v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V5z"/><path d="M9 12l2 2 4-4"/>',
+  cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>',
+  revenue:'<path d="M3 17l5-5 4 4 8-8M21 8h-4M21 8v4"/>',
+  copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+};
+
+/* ---------- nav ---------- */
+const NAV=[
+  {sec:'Overview',items:[['dash','Dashboard',I.dash]]},
+  {sec:'Platform',items:[['modules','Modules',I.modules,'24'],['theme','K-Beauty Bliss Theme',I.theme],['users','Users & Roles',I.users],['settings','Settings',I.settings]]},
+  {sec:'Safety',items:[['debug','Debug & Monitor',I.debug,'live'],['sandbox','Sandbox & Deploy',I.sandbox]]},
+  {sec:'Store',items:[['catalog','Catalog',I.catalog],['import','Import / Export',I.sandbox],['orders','Orders',I.orders],['payments','Payments','<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>'],['analytics','Analytics','<path d="M3 3v18h18"/><path d="M7 14l3-4 4 3 5-7"/>'],['search','Site Search','<circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/>'],['seo','SEO & Meta','<path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="16" r="3"/><path d="m22 20-1.5-1.5"/>'],['blog','Blog','<path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>'],['pages','Pages','<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/>'],['posts','Posts','<path d="M4 4h11l5 5v11H4z"/><path d="M14 4v5h5"/><path d="M8 13h6"/>'],['htmlblocks','HTML Blocks','<path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/>'],['media','Media Library','<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L6 21"/>'],['store-settings','Business Details',I.settings],['customers','Customers',I.cust],['quiz-leads','Quiz Leads','<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/>'],['p-mkt','Growth & Marketing',I.mkt,'lock'],['p-content','Content & Pages',I.content,'lock']]},
+  {sec:'Growth',items:[['labels','Product Labels','<path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L3 11V3h8l9.59 9.59a2 2 0 0 1 0 2.82z"/><circle cx="7.5" cy="7.5" r="1.3"/>'],['meta','Meta & Facebook','<circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>']]},
+  {sec:'Reviews',items:[['rev-all','All Reviews','<path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 21l1.1-6.5L2.6 9.8l6.5-.9z"/>','3'],['rev-add','Bulk Add','<path d="M12 5v14M5 12h14"/>'],['rev-likes','Bulk Likes','<path d="M7 11v9H4v-9z"/><path d="M7 11l4-7a2 2 0 0 1 2 2v3h5a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 16.8 20H7"/>'],['rev-assign','Assign / Duplicate',I.copy],['rev-io','Export / Import','<path d="M8 7h11l-3-3M16 17H5l3 3"/>'],['rev-badge','Badge Themes','<path d="M12 2l4 4-4 4-4-4z"/><path d="M4 12l8 8 8-8"/>'],['rev-capsule','Rating Capsule','<path d="M12 21s-7-4.5-9.5-9A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9.5 5c-2.5 4.5-9.5 9-9.5 9z"/>'],['rev-settings','Review Settings',I.settings]]},
+  {sec:'Storefront',items:[['shopfilters','Shop Filters','<path d="M4 5h16l-6 7v5l-4 2v-7z"/>']]}
+];
+function navItemHTML([id,name,icon,tag]){
+  let extra='';if(tag==='lock')extra=`<span class="tag">soon</span>`;else if(tag==='live')extra=`<span class="cnt">3</span>`;else if(tag)extra=`<span class="tag">${tag}</span>`;
+  return `<button class="nav-item${tag==='lock'?' locked':''}" data-go="${id}">${ic(icon)}<span>${name}</span>${extra}</button>`;
+}
+function buildNav(){
+  $('#nav').innerHTML=NAV.map(g=>{
+    if(g.items.length===1) return navItemHTML(g.items[0]); // single item → plain top-level link
+    const sum=g.items.reduce((s,it)=>s+(/^\d+$/.test(it[3]||'')?parseInt(it[3]):0),0);
+    const badge=sum>0?`<span class="gh-badge">${sum}</span>`:'';
+    const chev='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 6 6 6-6 6"/></svg>';
+    return `<div class="nav-group" data-sec="${g.sec}"><button class="nav-gh"><span class="gh-name">${g.sec}</span>${badge}${chev}</button><div class="nav-sub">${g.items.map(navItemHTML).join('')}</div></div>`;
+  }).join('');
+  $$('#nav .nav-item').forEach(b=>b.onclick=()=>go(b.dataset.go));
+  $$('#nav .nav-gh').forEach(h=>h.onclick=()=>h.closest('.nav-group').classList.toggle('open'));
+  syncNavOpen(cur);
+}
+function syncNavOpen(id){
+  $$('#nav .nav-group').forEach(g=>{
+    const has=[...g.querySelectorAll('.nav-item')].some(b=>b.dataset.go===id);
+    g.classList.toggle('open',has);
+  });
+}
+
+const TITLES={dash:['Overview','Dashboard'],modules:['Platform','Modules'],theme:['Platform','K-Beauty Bliss Theme'],users:['Platform','Users & Roles'],settings:['Platform','Settings'],debug:['Safety','Debug & Monitor'],sandbox:['Safety','Sandbox & Deploy'],console:['Console','Console settings'],catalog:['Store','Catalog'],import:['Store','Import / Export'],labels:['Growth','Product Labels'],meta:['Growth','Meta & Facebook'],shopfilters:['Storefront','Shop Filters'],'rev-all':['Reviews','All Reviews'],'rev-add':['Reviews','Bulk Add'],'rev-likes':['Reviews','Bulk Likes'],'rev-assign':['Reviews','Assign / Duplicate'],'rev-io':['Reviews','Export / Import'],'rev-badge':['Reviews','Badge Themes'],'rev-capsule':['Reviews','Rating Capsule'],'rev-settings':['Reviews','Review Settings'],orders:['Store','Orders'],'store-settings':['Store','Business Details'],customers:['Store','Customers'],payments:['Store','Payments'],analytics:['Store','Analytics'],search:['Store','Site Search'],'quiz-leads':['Store','Quiz Leads'],'seo':['Store','SEO & Meta'],'blog':['Content','Blog'],'pages':['Content','Pages'],'posts':['Content','Posts'],'htmlblocks':['Content','HTML Blocks'],'media':['Content','Media Library']};
+let cur='dash';
+function go(id){
+  if(FRAME_SRC[id])return renderFrame(id);
+  if(id.startsWith('p-'))return renderPlaceholder(id);
+  if(id.startsWith('rev-'))return renderReviewFrame(id);
+  cur=id;
+  if(id==='catalog'){catTab='products';catSel.clear();}
+  if(id==='import')impStep=1;
+  $$('.side .nav-item').forEach(b=>b.classList.toggle('on',b.dataset.go===id));syncNavOpen(id);
+  const t=TITLES[id]||['Platform',id];$('#crumb').textContent=t[0];$('#ptitle').textContent=t[1];
+  $('#content').innerHTML='';
+  ({dash:renderDash,modules:renderModules,theme:renderTheme,users:renderUsers,settings:renderSettings,debug:renderDebug,sandbox:renderSandbox,console:renderConsole,catalog:renderCatalog,import:renderImport,labels:renderLabels,meta:renderMeta,shopfilters:renderShopFilters}[id]||renderDash)();
+  $('#content').scrollTop=0;$('#side').classList.remove('open');
+}
+
+/* ---------- Dashboard ---------- */
+function renderDash(){
+  $('#content').innerHTML=`<div class="wrap">
+    <div class="banner">${ic('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>')}<div>This is the <b>foundation</b>. Real numbers appear once your WooCommerce data is imported in <b>Phase 1</b> — the layout, modules, and safety tools below are live and clickable now.</div></div>
+    <div class="kpis">
+      ${kpi(I.revenue,'#15a85a','var(--accent-soft)','Revenue (30d)','AED —','Awaiting import')}
+      ${kpi(I.orders,'#3f6fe0','var(--blue-soft)','Orders','—','2,419 to import')}
+      ${kpi(I.cust,'#7b6cf0','var(--violet-soft)','Customers','—','with logins preserved')}
+      ${kpi(I.revenue,'#e0922f','var(--amber-soft)','Conversion','—','tracked after launch')}
+    </div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="card pad">
+        <div class="between"><b style="font-size:14px">System health</b><span class="pill green"><span class="d"></span>All core OK</span></div>
+        <div class="health" style="margin-top:14px">
+          ${hrow('green','App server','operational')}
+          ${hrow('green','Database (SQLite)','WAL · healthy')}
+          ${hrow('green','Storefront API','operational')}
+          ${hrow('amber','Payments','not configured')}
+          ${hrow('amber','Email / SMTP','not configured')}
+          ${hrow('green','Sandbox','in sync')}
+        </div>
+        <button class="btn ghost sm" style="margin-top:14px" onclick="go('debug')">Open Debug & Monitor →</button>
+      </div>
+      <div class="card pad">
+        <b style="font-size:14px">Build progress</b>
+        <div style="margin-top:14px;display:flex;flex-direction:column;gap:13px">
+          ${prog('Phase 0 · Foundation',100,'In preview')}
+          ${prog('Phase 1 · Catalog + Import',0,'Next')}
+          ${prog('Phase 2 · Storefront',0,'')}
+          ${prog('Phase 3 · Selling + Payments',0,'')}
+        </div>
+      </div>
+    </div>
+    <div class="card pad" style="margin-top:16px">
+      <div class="between"><b style="font-size:14px">Recent activity</b><span class="pill grey">live feed</span></div>
+      <div style="margin-top:8px">
+        ${act('green','Foundation initialised','Core, Modules Manager, Theme engine created','just now')}
+        ${act('blue','Debug & Monitor enabled','Watching app, database, storefront','just now')}
+        ${act('amber','Sandbox ready','Pre-flight checks armed for first deploy','just now')}
+      </div>
+    </div>
+  </div>`;
+}
+const kpi=(icon,col,bg,lbl,val,sub)=>`<div class="kpi"><div class="ic" style="background:${bg};color:${col}">${ic(icon)}</div><div class="lbl">${lbl}</div><div class="val">${val}</div><div class="sub">${sub}</div></div>`;
+const hrow=(s,n,m)=>`<div class="hrow"><span class="hd ${s}"></span><b>${n}</b><small>${m}</small></div>`;
+const prog=(n,pct,tag)=>`<div><div class="between" style="margin-bottom:6px"><span style="font-size:12.5px;font-weight:600">${n}</span>${tag?`<span class="pill ${pct===100?'green':'grey'}">${tag}</span>`:''}</div><div style="height:7px;background:var(--surface-3);border-radius:99px;overflow:hidden"><div style="height:100%;width:${pct}%;background:linear-gradient(90deg,var(--accent),var(--accent-strong));border-radius:99px;transition:.6s"></div></div></div>`;
+const act=(c,t,d,w)=>`<div class="row" style="padding:11px 0;border-bottom:1px solid var(--border-2)"><span class="hd ${c==='blue'?'green':c}" style="background:var(--${c==='blue'?'blue':c});width:8px;height:8px;border-radius:50%;flex-shrink:0"></span><div><div style="font-size:13px;font-weight:600">${t}</div><div style="font-size:11.5px;color:var(--ink-soft)">${d}</div></div><small style="margin-left:auto;font-size:11px;color:var(--ink-faint)">${w}</small></div>`;
+
+/* ---------- Modules Manager ---------- */
+const MODULES=[
+  {g:'Core platform',locked:true,items:[
+    ['Dashboard','KPIs & overview',I.dash],['Modules Manager','Install / enable / disable modules',I.modules],
+    ['Users & Roles','Staff accounts, roles, permissions',I.users],['Settings','Global configuration',I.settings],
+    ['Media','Media library',I.content],['K-Beauty Bliss Theme','All design, layout & storefront settings',I.theme],
+    ['Debug & Monitor','Error capture, health, AI reports',I.debug],['Sandbox & Deploy','Safe staging & deploys',I.sandbox]]},
+  {g:'Catalog',built:true,items:[['Catalog','Products, categories, tags, brands, attributes',I.catalog],['Inventory','Stock & low-stock alerts',I.catalog],['Catalog Order','Reorder products in any category',I.catalog]]},
+  {g:'Growth',built:true,items:[['Product Labels','Image/text badges on thumbnails — seasonal offers, assign by product or category','<path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L3 11V3h8l9.59 9.59a2 2 0 0 1 0 2.82z"/><circle cx="7.5" cy="7.5" r="1.3"/>'],['Meta & Facebook','Pixel, Conversions API & product catalog feed','<circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>']]},
+  {g:'Selling',phase:'P3',items:[['Orders','Orders, statuses, refunds',I.orders],['Invoices','Invoice & packing PDFs',I.orders],['Checkout','Checkout flow & fields',I.orders],['Shipping','Per-country rates, on/off',I.orders],['Tax','VAT & tax rates',I.cash],['Payments','Stripe · Tabby · Tamara · COD',I.cash]]},
+  {g:'Customers',phase:'P3',items:[['Customers','Accounts, addresses, logins',I.cust],['Reviews','Ratings, photos, moderation',I.cust]]},
+  {g:'Growth & Experience',phase:'P2–P4',items:[
+    ['Bundles & Routine Builder','Build Your Own Routine, kits',I.mkt],['Shoppable Video / UGC','Video gallery, shop-the-look',I.mkt],
+    ['Loyalty & Rewards','Points, tiers, referrals',I.mkt],['Gift Cards & Store Credit','Digital cards + credit',I.cash],
+    ['Subscriptions','Subscribe & save',I.mkt],['Returns / RMA','Self-service returns + tracking',I.orders],
+    ['Localization & Currency','Arabic / English (RTL), AED/SAR/KWD',I.mkt],['WhatsApp Commerce','Order / cart / stock messages',I.mkt],
+    ['Coupons & Marketing','Coupons, campaigns',I.mkt],['Cart Recovery','Abandoned-cart flows',I.mkt],
+    ['SEO','Meta, schema, sitemaps, redirects',I.mkt],['Email / SMTP','Transactional + delivery log',I.mkt],
+    ['PWA','Installable app, push, offline',I.modules],['Ad & Catalog Feeds','Meta / Google / TikTok',I.mkt],
+    ['Recommendations','FBT, complete-the-routine',I.mkt],['Affiliate / Influencer','Codes & commissions',I.mkt],
+    ['Ingredient Glossary','Ingredient pages + filter',I.catalog],['Stock & Price Alerts','Back-in-stock, price-drop',I.bell],
+    ['Skin Quiz','Quiz + lead capture',I.mkt],['Advanced Search','Typo-tolerant, synonyms',I.catalog]]},
+  {g:'Content',phase:'P5',items:[['KBB Page Builder','Elementor-class builder',I.content],['HTML Blocks','Reusable blocks',I.content],['Blog','Posts & comments',I.content],['Forms','Form builder + submissions',I.content]]},
+  {g:'System',phase:'P6',items:[['Reports & Analytics','Sales & traffic',I.revenue],['Security','IP rules, login protection, 2FA',I.shield],['Import / Export','Migration engine',I.sandbox],['Custom Fields','Extra fields',I.settings],['Cosmetics','Occasion themes + bar',I.theme],['Consent & Privacy','PDPL + cookie consent',I.shield],['Accessibility','WCAG helpers',I.shield],['Bulk Catalog Editing','Large-catalog edits',I.catalog],['AI Agent','On-site assistant',I.bell]]}
+];
+let modState={};
+function renderModules(){
+  let n=0;MODULES.forEach(g=>g.items.forEach(()=>n++));
+  $('#content').innerHTML=`<div class="wrap">
+    <div class="between" style="margin-bottom:16px">
+      <div><div class="page-head" style="margin:0"><h2>Modules</h2><p>Everything is a module — turn it off, on, or install new ones later, just like plugins. Core modules stay on. ${n} modules mapped.</p></div></div>
+      <button class="btn" onclick="toast('Module marketplace — coming with the platform')">${ic('<path d="M12 5v14M5 12h14"/>')} Add module</button>
+    </div>
+    ${MODULES.map((grp,gi)=>`
+      <div class="sec-title">${grp.g}${grp.locked?' · always on':grp.built?' · installed':grp.phase?` · planned ${grp.phase}`:''}</div>
+      <div class="mod-grid">
+        ${grp.items.map((m,mi)=>{const key=gi+'-'+mi;const on=grp.locked?true:grp.built?(modState[key]??true):(modState[key]??false);modState[key]=on;
+          return `<div class="mod">
+            <div class="mic">${ic(m[2])}</div>
+            <div style="min-width:0"><div class="mname">${m[0]}${grp.locked?'<span class="pill green" style="font-size:9px;padding:2px 7px">Core</span>':''}</div>
+              <div class="mdesc">${m[1]}</div>
+              <div class="mmeta"><span class="ver">v${grp.locked||grp.built?'0.1.0':'—'}</span><span class="pill ${grp.locked||on?'green':'grey'}">${grp.locked?'Active':on?'Active':'Planned'}</span></div>
+            </div>
+            <div class="mod-r"><div class="tog${on?' on':''}${grp.locked?' lock':''}" data-key="${key}"></div></div>
+          </div>`;}).join('')}
+      </div>`).join('')}
+  </div>`;
+  $$('#content .tog:not(.lock)').forEach(t=>t.onclick=()=>{
+    const k=t.dataset.key,now=!t.classList.contains('on');
+    t.classList.toggle('on',now);modState[k]=now;
+    const card=t.closest('.mod');$('.pill',$('.mmeta',card))?.replaceWith(Object.assign(document.createElement('span'),{className:'pill '+(now?'green':'grey'),textContent:now?'Active':'Planned'}));
+    toast(now?'Module enabled (preview)':'Module disabled (preview)');
+  });
+}
+
+/* ---------- Theme ---------- */
+function renderTheme(){
+  $('#content').innerHTML=`<div class="wrap">
+    <div class="page-head"><h2>K-Beauty Bliss Theme</h2><p>One place for all design, layout and storefront settings. The storefront keeps its rose identity; this is the engine that controls it.</p></div>
+    <div class="card pad" style="margin-bottom:18px">
+      <div class="between"><b style="font-size:14px">Brand tokens</b><span class="pill grey">storefront palette</span></div>
+      <div class="swatches" style="margin-top:14px">
+        ${['#E0567B|Rose','#C13E63|Deep','#A82F53|Ink rose','#FFF0F4|Soft','#FCE0E8|Blush','#BE8E2E|Gold','#2A2228|Ink'].map(s=>{const[c,n]=s.split('|');return `<div class="sw" style="background:${c}"><span>${n}</span></div>`}).join('')}
+      </div>
+      <div style="height:14px"></div>
+    </div>
+    <div class="sec-title">Theme areas</div>
+    <div class="tcards">
+      ${[['Header & Mega Menu','Logo, nav, visual mega-menu builder','<path d="M3 5h18M3 5v4h18V5M7 13h10M7 17h6"/>'],
+        ['Homepage','Sections, hero, rails, promos','<rect x="3" y="3" width="18" height="7" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/>'],
+        ['Product Page','Gallery, swatches, sticky add-to-cart','<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h4"/>'],
+        ['Shop & Filters','AJAX grid, off-canvas filters, search','<path d="M3 5h18M6 12h12M10 19h4"/>'],
+        ['Cart & Checkout','Cart panel, progress checkout','<circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M2 3h3l2.5 13h10L20 7H6"/>'],
+        ['Typography','Fonts, scale, weights','<path d="M4 7V5h16v2M9 19h6M12 5v14"/>'],
+        ['Colours','Link & accent palette, tokens','<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>'],
+        ['Performance','Load only what is used','<path d="M5 13c-1.5 1.5-2 5-2 5s3.5-.5 5-2M14.5 4.5C18 3 21 3 21 3s0 3-1.5 6.5C18 13 14 16 12 17l-5-5c1-2 4-6 7.5-7.5z"/>']
+      ].map(t=>`<div class="tcard" onclick="toast('${t[0]} — builder opens in Phase 2')"><div class="ti">${ic(t[2])}</div><b>${t[0]}</b><p>${t[1]}</p></div>`).join('')}
+    </div>
+  </div>`;
+}
+
+/* ---------- Users ---------- */
+function renderUsers(){
+  $('#content').innerHTML=`<div class="wrap">
+    <div class="between" style="margin-bottom:16px"><div class="page-head" style="margin:0"><h2>Users & Roles</h2><p>Staff accounts and what each can do. Customer accounts (with imported logins) live in the Customers module.</p></div><button class="btn" onclick="toast('Invite flow — Phase 0 build')">${ic('<path d="M12 5v14M5 12h14"/>')} Invite user</button></div>
+    <div class="card"><table>
+      <thead><tr><th>User</th><th>Role</th><th>2FA</th><th>Status</th></tr></thead>
+      <tbody>
+        ${urow('Rafi','RA','Owner','green','On','green','Active')}
+        ${urow('Store Manager','SM','Manager','amber','Off','green','Active')}
+        ${urow('Support Agent','SA','Support','amber','Off','grey','Invited')}
+      </tbody></table></div>
+    <div class="sec-title">Roles</div>
+    <div class="mod-grid">
+      ${['Owner|Full access to everything','Manager|Catalog, orders, customers, marketing','Support|Orders & customers (read + reply)','Content Editor|Pages, blog, media'].map(r=>{const[n,d]=r.split('|');return `<div class="mod"><div class="mic">${ic(I.shield)}</div><div><div class="mname">${n}</div><div class="mdesc">${d}</div></div></div>`}).join('')}
+    </div>
+  </div>`;
+}
+const urow=(n,av,role,r2,f,sc,st)=>`<tr><td><div class="row"><div class="avatar" style="width:30px;height:30px">${av}</div><b>${n}</b></div></td><td>${role}</td><td><span class="pill ${r2}">${f}</span></td><td><span class="pill ${sc}">${st}</span></td></tr>`;
+
+/* ---------- Settings ---------- */
+function renderSettings(){
+  $('#content').innerHTML=`<div class="wrap">
+    <div class="page-head"><h2>Settings</h2><p>Global configuration. Each module also keeps its own settings — this is the platform-level base.</p></div>
+    <div class="tcards">
+      ${[['Store details','Name, logo, contact, address','<path d="M3 9l9-6 9 6v11a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>'],
+        ['Regional','Country, currency, units, timezone','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/>'],
+        ['Localisation','Languages, RTL, translations','<path d="M4 5h7M9 3v2c0 4-2 7-5 8M5 9c0 3 3 5 6 6M13 19l4-9 4 9M14.5 16h5"/>'],
+        ['Notifications','Admin alerts & channels','<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>'],
+        ['Security','Sessions, passwords, login rules','<path d="M12 2 4 5v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V5z"/>'],
+        ['API & Keys','Encrypted credentials store','<path d="M21 2l-2 2m-7 7a5 5 0 1 1-7 7 5 5 0 0 1 7-7zM15 7l4 4"/>']
+      ].map(t=>`<div class="tcard" onclick="toast('${t[0]} settings — Phase 0 build')"><div class="ti">${ic(t[2])}</div><b>${t[0]}</b><p>${t[1]}</p></div>`).join('')}
+    </div>
+  </div>`;
+}
+
+/* ---------- Debug & Monitor ---------- */
+function renderDebug(){
+  go._cur='debug';
+  $('#content').innerHTML=`<div class="wrap">
+    <div class="page-head"><h2>Debug & Monitor</h2><p>The site's eyes. Catches errors across the whole stack and can hand you a report written for Claude — so a breakage becomes an instant fix.</p></div>
+    <div class="card pad" style="margin-bottom:16px">
+      <div class="between"><b style="font-size:14px">Service health</b><span class="pill amber"><span class="d"></span>2 need setup</span></div>
+      <div class="health" style="margin-top:14px">
+        ${hrow('green','App server','120ms avg')}${hrow('green','Database','WAL · 4ms reads')}
+        ${hrow('green','Storefront API','operational')}${hrow('amber','Stripe','keys not added')}
+        ${hrow('amber','Tabby / Tamara','not configured')}${hrow('amber','Email / SMTP','not configured')}
+      </div>
+    </div>
+    <div class="between" style="margin-bottom:12px"><b style="font-size:14px">Error console</b><div class="row"><span class="pill grey">grouped</span><span class="pill red">3 open</span></div></div>
+    <div class="errs">
+      ${err('warn','PaymentGateway: Stripe keys missing','Payments','sandbox',2,'5m ago')}
+      ${err('err','Image 404 on import preview','Catalog','sandbox',1,'12m ago')}
+      ${err('warn','SMTP not configured — email queued','Email/SMTP','sandbox',5,'18m ago')}
+    </div>
+    <div class="card pad" style="margin-top:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <div style="flex:1;min-width:240px"><b style="font-size:13.5px">Found a bug on live?</b><div style="font-size:12px;color:var(--ink-soft);margin-top:3px">Generate a complete, secret-redacted diagnostic written for Claude, then send it over for an immediate fix.</div></div>
+      <button class="btn" onclick="reportModal()">${ic(I.copy)} Copy report for Claude</button>
+    </div>
+  </div>`;
+}
+const err=(sev,title,mod,env,cnt,when)=>`<div class="err"><span class="sev ${sev}">${sev==='crit'?'critical':sev}</span><div style="flex:1;min-width:0"><div class="etitle">${title}</div><div class="emeta"><span>${ic('<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>')} ${mod}</span><span>env: ${env}</span><span>×${cnt}</span><span>${when}</span></div></div><button class="btn ghost sm" onclick="reportModal()">Report</button></div>`;
+
+function reportModal(){
+  openModal(`<div class="modal-h">${ic(I.copy)}<b>Diagnostic report for Claude</b><button class="x" onclick="closeModal()">${ic('<path d="M18 6 6 18M6 6l12 12"/>')}</button></div>
+  <div class="modal-b">
+    <p style="font-size:12.5px;color:var(--ink-soft);margin-bottom:12px">Secrets are redacted automatically. Copy this and send it to Claude for an immediate fix.</p>
+    <div class="report"><span class="c">// KBB diagnostic · auto-generated</span>
+<span class="k">error</span>: <span class="v">"PaymentGateway: Stripe secret key missing"</span>
+<span class="k">severity</span>: <span class="v">"warning"</span>
+<span class="k">module</span>: <span class="v">"payments"</span>
+<span class="k">route</span>: <span class="v">"POST /api/payments/intent"</span>
+<span class="k">environment</span>: <span class="v">"sandbox"</span>
+<span class="k">version</span>: <span class="v">"0.1.0"</span>
+<span class="k">file</span>: <span class="v">"modules/payments/api.js:48"</span>
+<span class="k">breadcrumb</span>: [<span class="v">"checkout.start"</span>, <span class="v">"payment.select:stripe"</span>, <span class="v">"intent.create"</span>]
+<span class="k">request</span>: { amount: 549.78, currency: <span class="v">"AED"</span>, key: <span class="c">"[redacted]"</span> }
+<span class="k">stack</span>: <span class="c">at createIntent (api.js:48) › at route (api.js:12)</span>
+<span class="k">suggestion</span>: <span class="v">"add Stripe secret key in Payments settings"</span></div>
+    <div class="row" style="margin-top:16px;justify-content:flex-end;gap:9px">
+      <button class="btn ghost" onclick="closeModal()">Close</button>
+      <button class="btn" onclick="closeModal();toast('Report copied — paste it to Claude')">${ic(I.copy)} Copy report</button>
+    </div>
+  </div>`);
+}
+
+/* ---------- Sandbox & Deploy ---------- */
+let deployed=false;
+function renderSandbox(){
+  $('#content').innerHTML=`<div class="wrap">
+    <div class="page-head"><h2>Sandbox & Deploy</h2><p>Nothing risky touches the live store. Changes land in Sandbox, get checked, and only deploy when everything is green — with one-click rollback.</p></div>
+    <div class="envcards">
+      <div class="envcard live"><div class="et">${ic('<circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/>')} Live</div>
+        <div class="ev">Version <b id="liveVer">${deployed?'0.1.0':'0.0.0'}</b></div>
+        <div class="ev">Last deploy: <b>${deployed?'just now':'—'}</b></div>
+        <div class="ev" style="margin-top:8px"><span class="pill green"><span class="d"></span>Stable</span></div>
+      </div>
+      <div class="envcard sand"><div class="et">${ic(I.sandbox)} Sandbox</div>
+        <div class="ev">Change set: <b>Phase 0 · Foundation</b></div>
+        <div class="ev">Clone of live data: <b>yes</b></div>
+        <div class="ev" style="margin-top:8px"><span class="pill amber"><span class="d"></span>${deployed?'Clean':'Ready to deploy'}</span></div>
+      </div>
+    </div>
+    <div class="card pad">
+      <div class="between"><b style="font-size:14px">Pre-flight checks</b><span class="pill green" id="checkSum"><span class="d"></span>5 / 5 passed</span></div>
+      <div class="checks" style="margin-top:8px">
+        ${chk('green','Syntax & JS validation','no errors')}
+        ${chk('green','Conflict scan','no table / route / style clashes')}
+        ${chk('green','Migration dry-run','8 tables · non-destructive')}
+        ${chk('green','Smoke tests','admin, dashboard, nav OK')}
+        ${chk('green','Debug scan','0 critical errors')}
+      </div>
+      <div class="diff">${ic('<path d="M6 3v12M6 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9v6a6 6 0 0 1-6 6"/>')}&nbsp;<span><b class="plus">+8</b> tables</span><span><b class="plus">+34</b> files</span><span><b>8</b> core modules</span><span><b>0</b> conflicts</span></div>
+      <div class="row" style="justify-content:flex-end;gap:10px;margin-top:4px">
+        <button class="btn ghost" onclick="toast('Showing full diff — Phase 0 build')">View full diff</button>
+        <button class="btn danger" ${deployed?'':'disabled'} onclick="rollback()">${ic('<path d="M3 7v6h6M3 13a9 9 0 1 0 3-7"/>')} Rollback</button>
+        <button class="btn" ${deployed?'disabled':''} id="deployBtn" onclick="deploy()">${ic(I.rocket||I.check)} Deploy to Live</button>
+      </div>
+    </div>
+    <div class="banner" style="margin:18px 0 0;background:var(--accent-soft);border-color:#bfe6cf;color:var(--accent-ink)">${ic('<path d="M12 2 4 5v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V5z"/><path d="M9 12l2 2 4-4"/>')}<div>Every deploy auto-backs-up the live database first and keeps the previous version for instant rollback.</div></div>
+  </div>`;
+}
+const chk=(s,n,m)=>`<div class="check"><div class="ci ${s}">${ic(I.check)}</div><b>${n}</b><small>${m}</small></div>`;
+function deploy(){
+  const b=$('#deployBtn');b.disabled=true;b.innerHTML=ic('<circle cx="12" cy="12" r="9"/>')+' Deploying…';
+  setTimeout(()=>{deployed=true;toast('Deployed to Live ✓ · backup saved');renderSandbox();},1100);
+}
+function rollback(){deployed=false;toast('Rolled back to previous version');renderSandbox();}
+
+/* ---------- placeholder (future modules) ---------- */
+function renderPlaceholder(id){
+  const map={'p-catalog':['Catalog','products, categories, brands, attributes','P1'],'p-orders':['Orders','orders, refunds, invoices','P3'],'p-cust':['Customers','accounts, addresses, reviews','P3'],'p-mkt':['Growth & Marketing','coupons, loyalty, routines, video, WhatsApp','P2–P4'],'p-content':['Content & Pages','page builder, blog, forms','P5']};
+  const m=map[id];$('#crumb').textContent='Store';$('#ptitle').textContent=m[0];
+  $$('.side .nav-item').forEach(b=>b.classList.toggle('on',b.dataset.go===id));syncNavOpen(id);
+  $('#content').innerHTML=`<div class="wrap"><div class="ph">
+    <div class="pic">${ic(I.modules)}</div>
+    <h3>${m[0]} isn't installed yet</h3>
+    <p>This area is part of the plan and arrives in <b>Phase ${m[2]}</b> (${m[1]}). Every feature is a module you install and toggle from the Modules screen — that's the pluggable foundation we just built.</p>
+    <button class="btn" onclick="go('modules')">Open Modules →</button>
+  </div></div>`;
+  $('#content').scrollTop=0;$('#side').classList.remove('open');
+}
+
+/* ---------- Store screens that load as standalone files (iframe) ---------- */
+const FRAME_SRC={'orders':'kbb-admin-orders.html','payments':'kbb-admin-payments.html','analytics':'kbb-admin-analytics.html','store-settings':'kbb-admin-settings.html','customers':'kbb-admin-customers.html','search':'kbb-admin-search.html','quiz-leads':'kbb-admin-quiz-leads.html','seo':'kbb-admin-seo.html','blog':'kbb-admin-blog.html','pages':'kbb-admin-pages.html','posts':'kbb-admin-blog.html','htmlblocks':'kbb-admin-blocks.html','media':'kbb-admin-media.html'};
+function renderFrame(id,query){
+  cur=id;
+  const t=TITLES[id]||['Store',id];$('#crumb').textContent=t[0];$('#ptitle').textContent=t[1];
+  $$('.side .nav-item').forEach(b=>b.classList.toggle('on',b.dataset.go===id));syncNavOpen(id);
+  $('#content').innerHTML=`<iframe src="${FRAME_SRC[id]}${query?('?'+query):''}" title="${t[1]}" style="width:100%;height:calc(100vh - 116px);border:0;display:block;background:var(--bg)"></iframe>`;
+  $('#content').scrollTop=0;$('#side').classList.remove('open');
+}
+function goTab(id,tab){ if(FRAME_SRC[id])return renderFrame(id,'tab='+encodeURIComponent(tab)); return go(id); }
+window.goTab=goTab;
+
+/* ---------- Reviews module (screens load into the content area) ---------- */
+const REV_SRC={'rev-all':'kbb-admin-reviews.html','rev-add':'kbb-admin-bulkadd.html','rev-likes':'kbb-admin-bulklikes.html','rev-assign':'kbb-admin-assign.html','rev-io':'kbb-admin-exportimport.html','rev-badge':'kbb-admin-badgethemes.html','rev-capsule':'kbb-capsule-editor.html','rev-settings':'kbb-admin-reviews-settings.html'};
+function renderReviewFrame(id){
+  cur=id;
+  const t=TITLES[id]||['Reviews',id];$('#crumb').textContent=t[0];$('#ptitle').textContent=t[1];
+  $$('.side .nav-item').forEach(b=>b.classList.toggle('on',b.dataset.go===id));syncNavOpen(id);
+  $('#content').innerHTML=`<iframe src="${REV_SRC[id]}" title="${t[1]}" style="width:100%;height:calc(100vh - 116px);border:0;display:block;background:var(--bg)"></iframe>`;
+  $('#content').scrollTop=0;$('#side').classList.remove('open');
+}
+
+/* ===================== CATALOG ===================== */
+const CAT_PRODUCTS=[
+ ['Shark CryoGlow Under-Eye Cooling + LED Mask','Shark','SHK-CRYO','Beauty Devices',2450,null,8],
+ ['Heartleaf 77% Soothing Toner','Anua','ANU-77T','Toners',89,null,142],
+ ['Low pH Good Morning Gel Cleanser','COSRX','CSX-LPH','Cleansers',49,39,88],
+ ['Advanced Snail 96 Mucin Power Essence','COSRX','CSX-S96','Essences',79,null,24],
+ ['Glow Deep Serum Rice + Arbutin','Beauty of Joseon','BOJ-GLW','Serums',75,null,0],
+ ['Relief Sun Rice + Probiotics SPF50+','Beauty of Joseon','BOJ-SPF','Sun Care',65,55,210],
+ ['Dive-In Low Molecular HA Serum','Torriden','TOR-DHA','Serums',69,null,65],
+ ['PDRN Pink Collagen Capsule Cream','Medicube','MED-PDRN','Moisturisers',129,99,12],
+ ['No.5 Vitamin C Serum','Numbuzin','NMB-N5','Serums',99,null,47],
+ ['AHA-BHA-PHA 30 Days Miracle Serum','Some By Mi','SBM-30D','Serums',89,null,5],
+ ['Centella Ampoule','SKIN1004','SK1-CEN','Ampoules',79,null,91],
+ ['Heartleaf Quercetinol Cleansing Oil','Anua','ANU-OIL','Cleansers',79,null,33],
+ ['Collagen Night Wrapping Mask','Medicube','MED-NWM','Masks',99,null,18],
+ ['Water-Fit Sun Serum SPF50+','SKIN1004','SK1-SUN','Sun Care',72,null,60],
+ ['Hyaluronic Acid Watery Sun Gel','Isntree','ISN-SUN','Sun Care',79,null,0]
+];
+const CAT_DRAFT=new Set(['SK1-CEN','ISN-SUN']);
+const CAT_CATEGORIES=[['Beauty Devices',11],['Cleansers',38],['Toners',26],['Essences',19],['Serums',64],['Ampoules',12],['Moisturisers',41],['Sun Care',23],['Masks',31],['Eye Care',9],['Sets & Bundles',15]];
+const CAT_BRANDS=[['Anua',42],['COSRX',58],['Beauty of Joseon',37],['Medicube',29],['Torriden',18],['Numbuzin',21],['Some By Mi',24],['SKIN1004',16],['Isntree',14],['MEDIHEAL',26],['Round Lab',12],["Dr.Althea",9],['Shark',6]];
+const PE_CATS=['Beauty Devices','Hair Care Silk','Hair Tools','Medicube','Makeup','Best Sellers','Under AED 54','Cleansers','Toners','Serums','Sun Care','Masks','Uncategorized'];
+const CAT_ATTRS=[['Skin Type',['Dry','Oily','Combination','Sensitive','Normal']],['Concern',['Hydration','Brightening','Acne','Anti-aging','Soothing','Pores']],['Size',['30ml','50ml','100ml','150ml','200ml']],['Finish',['Dewy','Matte','Natural']]];
+const TCOL=['#15a85a','#3f6fe0','#7b6cf0','#e0922f','#e0567b','#2bb3a3','#c13e63','#4b5a72'];
+const tcol=s=>TCOL[[...s].reduce((a,c)=>a+c.charCodeAt(0),0)%TCOL.length];
+const initials=s=>s.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+const stockPill=n=>n===0?`<span class="pill red"><span class="d"></span>Out</span>`:n<=15?`<span class="pill amber"><span class="d"></span>Low · ${n}</span>`:`<span class="pill green"><span class="d"></span>${n}</span>`;
+
+let catTab='products',catFilter='all',catSel=new Set();
+let catSOopen=false,catPerPage=250;
+const COLDEF=[['image','Image'],['sku','SKU'],['stock','Stock'],['price','Price'],['categories','Categories'],['tags','Tags'],['featured','Featured'],['date','Date'],['stats','Stats'],['meta','Synced to Meta catalog'],['seo','SEO score'],['read','Readability score'],['seotitle','SEO Title'],['metadesc','Meta Desc.'],['keyphrase','Keyphrase'],['brands','Brands'],['outlinks','Outgoing internal links'],['inlinks','Received internal links']];
+const catCols={image:true,sku:false,stock:true,price:true,categories:true,tags:false,featured:true,date:true,stats:false,meta:true,seo:true,read:true,seotitle:false,metadesc:false,keyphrase:false,brands:true,outlinks:false,inlinks:false};
+const invDate=i=>'Jun '+(((i*5)%26)+2)+', 2026';
+const seoDot=l=>{const m={good:['green','Good'],ok:['amber','OK'],bad:['red','Poor']}[l];return `<span class="pill ${m[0]}"><span class="d"></span>${m[1]}</span>`;};
+function cellFor(k,p,idx){const[n,b,sku,cat,price,sale,stock]=p;
+  switch(k){
+   case 'sku':return `<td style="font-family:var(--mono);font-size:11px;color:var(--ink-soft)">${sku}</td>`;
+   case 'stock':return `<td>${stockPill(stock)}</td>`;
+   case 'price':return `<td class="price">${sale?`<b>AED ${sale}</b><s>AED ${price}</s>`:`<b>AED ${price}</b>`}</td>`;
+   case 'categories':return `<td>${cat}</td>`;
+   case 'tags':return `<td><span class="tagchip" style="font-size:10px">k-beauty</span></td>`;
+   case 'featured':return `<td style="font-size:15px;color:${idx%4===0?'#e0a11e':'var(--border)'}">${idx%4===0?'★':'☆'}</td>`;
+   case 'date':return `<td style="font-size:11.5px;color:var(--ink-soft)">${invDate(idx)}</td>`;
+   case 'stats':return `<td style="font-size:11.5px;color:var(--ink-soft)">${idx*137+420} views</td>`;
+   case 'meta':return `<td>${idx%5===0?'<span class="pill grey">Not synced</span>':'<span class="pill green"><span class="d"></span>Synced</span>'}</td>`;
+   case 'seo':return `<td>${seoDot(['good','ok','good','bad'][idx%4])}</td>`;
+   case 'read':return `<td>${seoDot(['good','good','ok'][idx%3])}</td>`;
+   case 'seotitle':return `<td style="font-size:11px;color:var(--ink-soft);max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${n} | KBB</td>`;
+   case 'metadesc':return `<td style="font-size:11px;color:var(--ink-soft);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Shop ${n} at K-Beauty Bliss…</td>`;
+   case 'keyphrase':return `<td style="font-size:11.5px;color:var(--ink-soft)">${b.toLowerCase()} ${cat.toLowerCase()}</td>`;
+   case 'brands':return `<td>${b}</td>`;
+   case 'outlinks':return `<td>${idx%3}</td>`;
+   case 'inlinks':return `<td>${(idx%4)+1}</td>`;
+   default:return '';
+  }
+}
+function catSOToggle(){catSOopen=!catSOopen;renderCatalog();}
+function catApplySO(){$$('#catBody .so-col .cbx[data-col]').forEach(c=>catCols[c.dataset.col]=c.classList.contains('on'));const v=parseInt($('#soPer').value,10);if(v>0)catPerPage=v;catSOopen=false;renderCatalog();toast('Columns & pagination applied');}
+function renderCatalog(){
+  const tabs=['products','categories','brands','attributes','inventory','reorder'];
+  const lbl={products:'Products',categories:'Categories',brands:'Brands',attributes:'Attributes',inventory:'Inventory',reorder:'Reorder'};
+  $('#content').innerHTML=`<div class="wrap">
+    <div class="between" style="margin-bottom:8px"><div class="page-head" style="margin:0"><h2>Catalog</h2><p>Your products and how they're organised. Reorder works inside any category.</p></div>
+      <div class="row" style="gap:8px">${catTab==='products'?`<button class="btn ghost" onclick="catSOToggle()">${ic('<path d="M4 6h16M7 12h10M10 18h4"/>')} Screen Options ${catSOopen?'▴':'▾'}</button><button class="btn" onclick="openProduct(-1)">${ic('<path d="M12 5v14M5 12h14"/>')} Add product</button>`:''}</div></div>
+    <div class="subtabs">${tabs.map(t=>`<button class="subtab${t===catTab?' on':''}" data-t="${t}">${lbl[t]}</button>`).join('')}</div>
+    <div id="catBody"></div></div>`;
+  $$('#content .subtab').forEach(b=>b.onclick=()=>{catTab=b.dataset.t;renderCatalog();});
+  ({products:catProducts,categories:catCategories,brands:catBrands,attributes:catAttributes,inventory:catInventory,reorder:catReorder}[catTab])();
+}
+function catProducts(){
+  const filt=p=>{const stock=p[6],draft=CAT_DRAFT.has(p[2]);if(catFilter==='pub')return!draft;if(catFilter==='draft')return draft;if(catFilter==='low')return stock>0&&stock<=15;if(catFilter==='out')return stock===0;return true;};
+  const list=CAT_PRODUCTS.filter(filt);const allOn=list.length&&list.every(p=>catSel.has(CAT_PRODUCTS.indexOf(p)));
+  const cols=COLDEF.filter(c=>c[0]!=='image'&&catCols[c[0]]);
+  const page=list.slice(0,catPerPage);
+  $('#catBody').innerHTML=`
+    ${catSOopen?`<div class="card pad" style="margin-bottom:14px">
+      <div class="pe-h" style="margin-bottom:11px">Columns</div>
+      <div class="so-cols">${COLDEF.map(c=>`<label class="so-col"><span class="cbx${catCols[c[0]]?' on':''}" data-col="${c[0]}">${ic(I.check)}</span> ${c[1]}</label>`).join('')}</div>
+      <div class="pe-h" style="margin:18px 0 9px">Pagination</div>
+      <div class="row" style="gap:10px;align-items:center"><span style="font-size:12.5px;color:var(--ink-2)">Number of items per page</span><input class="inp" id="soPer" style="width:88px" value="${catPerPage}"></div>
+      <button class="btn" style="margin-top:14px" onclick="catApplySO()">Apply</button>
+    </div>`:''}
+    <div class="toolbar"><div class="search">${ic('<circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/>')}<input placeholder="Search ${CAT_PRODUCTS.length} products by name, brand or SKU…"></div>
+      <select class="inp"><option>Sort: Newest</option><option>Name A–Z</option><option>Price high→low</option><option>Stock low→high</option></select></div>
+    <div class="chips" style="margin-bottom:14px">${[['all','All'],['pub','Published'],['draft','Draft'],['low','Low stock'],['out','Out of stock']].map(c=>`<button class="chip${catFilter===c[0]?' on':''}" data-f="${c[0]}">${c[1]}</button>`).join('')}</div>
+    <div id="bulkWrap"></div>
+    <div class="card" style="overflow:auto"><table>
+      <thead><tr><th style="width:30px"><span class="cbx${allOn?' on':''}" id="cbAll">${ic(I.check)}</span></th><th>Product</th>${cols.map(c=>`<th>${c[1]}</th>`).join('')}<th>Status</th><th></th></tr></thead>
+      <tbody>${page.map(p=>{const idx=CAT_PRODUCTS.indexOf(p);const[n,b,sku]=p;const draft=CAT_DRAFT.has(sku);
+        return `<tr><td><span class="cbx${catSel.has(idx)?' on':''}" data-sel="${idx}">${ic(I.check)}</span></td>
+        <td><div class="row">${catCols.image?`<span class="pthumb" style="background:${tcol(b)}">${initials(b)}</span>`:''}<div><div class="pname">${n}</div><div class="pbrand">${b}</div></div></div></td>
+        ${cols.map(c=>cellFor(c[0],p,idx)).join('')}
+        <td><span class="pill ${draft?'grey':'green'}">${draft?'Draft':'Published'}</span></td>
+        <td><button class="btn ghost sm" onclick="openProduct(${idx})">Edit</button></td></tr>`;}).join('')}</tbody>
+    </table></div>
+    <div class="pager"><span>Showing ${page.length} of ${list.length} · ${catPerPage}/page</span><div class="pagebtns"><button class="on">1</button><button>2</button><button>3</button><button>›</button></div></div>`;
+  if(catSOopen)$$('#catBody .so-col .cbx').forEach(c=>c.onclick=()=>c.classList.toggle('on'));
+  $$('#catBody .chip').forEach(c=>c.onclick=()=>{catFilter=c.dataset.f;catProducts();});
+  $$('#catBody .cbx[data-sel]').forEach(c=>c.onclick=()=>{const i=+c.dataset.sel;catSel.has(i)?catSel.delete(i):catSel.add(i);catProducts();});
+  $('#cbAll').onclick=()=>{if(allOn)catSel.clear();else list.forEach(p=>catSel.add(CAT_PRODUCTS.indexOf(p)));catProducts();};
+  const w=$('#bulkWrap');
+  if(catSel.size)w.innerHTML=`<div class="bulkbar"><span class="cbx on" onclick="clearSel()">${ic(I.check)}</span> ${catSel.size} selected <div style="flex:1"></div>
+    <button class="btn ghost sm" onclick="toast('Published ${catSel.size} (preview)')">Publish</button>
+    <button class="btn ghost sm" onclick="toast('Set to draft (preview)')">Draft</button>
+    <button class="btn ghost sm" onclick="toast('Bulk price edit (preview)')">Edit price</button>
+    <button class="btn ghost sm" onclick="toast('Deleted (preview)')">Delete</button></div>`;
+}
+function catCategories(){
+  $('#catBody').innerHTML=`<div class="between" style="margin-bottom:12px"><span class="pill grey">${CAT_CATEGORIES.length} categories</span><button class="btn sm" onclick="toast('Add category (preview)')">${ic('<path d="M12 5v14M5 12h14"/>')} Add category</button></div>
+  <div class="card"><table><thead><tr><th>Category</th><th>Products</th><th>Slug</th><th></th></tr></thead><tbody>
+  ${CAT_CATEGORIES.map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td style="font-family:var(--mono);font-size:11.5px;color:var(--ink-soft)">/${c[0].toLowerCase().replace(/[^a-z]+/g,'-')}</td><td><button class="btn ghost sm" onclick="toast('Edit category (preview)')">Edit</button></td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+function catBrands(){
+  $('#catBody').innerHTML=`<div class="between" style="margin-bottom:12px"><span class="pill grey">${CAT_BRANDS.length}+ brands</span><button class="btn sm" onclick="toast('Add brand (preview)')">${ic('<path d="M12 5v14M5 12h14"/>')} Add brand</button></div>
+  <div class="mod-grid">${CAT_BRANDS.map(b=>`<div class="mod"><span class="pthumb" style="background:${tcol(b[0])};width:40px;height:40px">${initials(b[0])}</span><div><div class="mname">${b[0]}</div><div class="mdesc">${b[1]} products</div></div><div class="mod-r"><button class="btn ghost sm" onclick="toast('Edit brand (preview)')">Edit</button></div></div>`).join('')}</div>`;
+}
+function catAttributes(){
+  $('#catBody').innerHTML=`<div class="between" style="margin-bottom:12px"><span class="pill grey">${CAT_ATTRS.length} attributes</span><button class="btn sm" onclick="toast('Add attribute (preview)')">${ic('<path d="M12 5v14M5 12h14"/>')} Add attribute</button></div>
+  ${CAT_ATTRS.map(a=>`<div class="card pad" style="margin-bottom:12px"><div class="between"><b style="font-size:13.5px">${a[0]}</b><button class="btn ghost sm" onclick="toast('Edit terms (preview)')">Edit terms</button></div><div class="tagchips" style="margin-top:11px">${a[1].map(t=>`<span class="tagchip">${t}</span>`).join('')}</div></div>`).join('')}`;
+}
+let invFilter='all',invSearch='',invDraft={};
+const invStatus=q=>q===0?'out':q<=15?'low':'in';
+const invDirty=()=>Object.keys(invDraft).filter(k=>invDraft[k]!==CAT_PRODUCTS[k][6]).length;
+function invList(){let l=CAT_PRODUCTS.map((p,i)=>i);
+  if(invSearch){const q=invSearch.toLowerCase();l=l.filter(i=>{const p=CAT_PRODUCTS[i];return p[0].toLowerCase().includes(q)||p[2].toLowerCase().includes(q)||p[1].toLowerCase().includes(q);});}
+  if(invFilter!=='all')l=l.filter(i=>invStatus(invDraft[i]??CAT_PRODUCTS[i][6])===invFilter);
+  return l;}
+function renderInvSaveBar(){const bar=$('#invSaveBar');if(!bar)return;const n=invDirty();
+  bar.innerHTML=n?`<div class="invsave"><span class="pill amber" style="font-size:11px"><span class="d"></span>${n}</span> unsaved change${n>1?'s':''} across the catalogue<div style="flex:1"></div><button class="btn ghost sm" onclick="invDiscard()">Discard</button><button class="btn" onclick="invSave()">${ic(I.check)} Save all changes</button></div>`:'';}
+function invBulk(mode){const raw=$('#invSetVal').value;const v=parseInt(raw,10);if(isNaN(v)){toast('Enter a quantity first');return;}
+  invList().slice(0,catPerPage).forEach(i=>{const base=invDraft[i]??CAT_PRODUCTS[i][6];invDraft[i]=mode==='set'?v:mode==='inc'?base+v:Math.max(0,base-v);});
+  catInventory();toast('Applied to visible rows');}
+function invSave(){Object.keys(invDraft).forEach(k=>{CAT_PRODUCTS[k][6]=invDraft[k];});const n=Object.keys(invDraft).length;invDraft={};catInventory();toast(`Saved ${n} product${n>1?'s':''} (preview)`);}
+function invDiscard(){invDraft={};catInventory();toast('Changes discarded');}
+function catInventory(){
+  const low=CAT_PRODUCTS.filter(p=>p[6]>0&&p[6]<=15).length,out=CAT_PRODUCTS.filter(p=>p[6]===0).length;
+  const list=invList(),page=list.slice(0,catPerPage);
+  $('#catBody').innerHTML=`<p style="font-size:12.5px;color:var(--ink-soft);margin-bottom:13px">Edit stock inline for any number of products, then commit everything with one <b>Save</b>. Built for large catalogues — search to narrow, bulk-set the visible rows, and only changed rows are sent to the server.</p>
+  <div class="toolbar"><div class="search">${ic('<circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/>')}<input id="invSearch" placeholder="Search by name, brand or SKU…" value="${invSearch}"></div>
+    <div class="invbulk"><input class="inp" id="invSetVal" style="width:72px" placeholder="qty"><button class="btn ghost sm" onclick="invBulk('set')">Set visible</button><button class="btn ghost sm" onclick="invBulk('inc')">+ Add</button><button class="btn ghost sm" onclick="invBulk('dec')">− Sub</button></div></div>
+  <div class="chips" style="margin-bottom:14px">${[['all','All'],['in','In stock'],['low','Low'],['out','Out']].map(c=>`<button class="chip${invFilter===c[0]?' on':''}" data-if="${c[0]}">${c[1]}</button>`).join('')}<span class="pill amber" style="margin-left:6px"><span class="d"></span>${low} low</span><span class="pill red"><span class="d"></span>${out} out</span></div>
+  <div class="card" style="overflow:auto"><table><thead><tr><th>Product</th><th>SKU</th><th>Category</th><th>Current</th><th>New stock</th><th>Status</th></tr></thead><tbody>
+  ${page.map(i=>{const p=CAT_PRODUCTS[i];const val=invDraft[i]??p[6];const dirty=invDraft[i]!==undefined&&invDraft[i]!==p[6];
+    return `<tr class="${dirty?'invdirty':''}"><td><div class="row"><span class="pthumb" style="background:${tcol(p[1])};width:30px;height:30px;font-size:10px">${initials(p[1])}</span><b style="font-size:12.5px">${p[0]}</b></div></td>
+    <td style="font-family:var(--mono);font-size:11px;color:var(--ink-soft)">${p[2]}</td><td>${p[3]}</td>
+    <td style="color:var(--ink-soft)">${p[6]}</td>
+    <td><input class="inp invq" data-i="${i}" style="width:84px;padding:6px 9px" value="${val}" inputmode="numeric"></td>
+    <td class="invstat">${stockPill(val)}</td></tr>`;}).join('')}
+  </tbody></table></div>
+  <div class="pager"><span>Showing ${page.length} of ${list.length}${list.length>catPerPage?` · ${catPerPage}/page`:''}</span><button class="btn ghost sm" onclick="toast('Export stock CSV (preview)')">Export CSV</button></div>
+  <div id="invSaveBar"></div>`;
+  const s=$('#invSearch');s.oninput=e=>{const pos=e.target.selectionStart;invSearch=e.target.value;catInventory();const n=$('#invSearch');if(n){n.focus();n.setSelectionRange(pos,pos);}};
+  $$('#catBody .chip[data-if]').forEach(c=>c.onclick=()=>{invFilter=c.dataset.if;catInventory();});
+  $$('#catBody .invq').forEach(inp=>inp.oninput=()=>{const i=+inp.dataset.i;const v=inp.value===''?0:Math.max(0,parseInt(inp.value,10)||0);invDraft[i]=v;const tr=inp.closest('tr');tr.classList.toggle('invdirty',v!==CAT_PRODUCTS[i][6]);tr.querySelector('.invstat').innerHTML=stockPill(v);renderInvSaveBar();});
+  renderInvSaveBar();
+}
+let reorderCat='Serums',reorderList=null;
+function catReorder(){
+  const cats=[...new Set(CAT_PRODUCTS.map(p=>p[3]))];
+  if(!reorderList)reorderList=CAT_PRODUCTS.filter(p=>p[3]===reorderCat).map(p=>p[0]);
+  $('#catBody').innerHTML=`<div class="toolbar"><div class="row"><span style="font-size:13px;font-weight:600">Category</span><select class="inp" id="reCat">${cats.map(c=>`<option${c===reorderCat?' selected':''}>${c}</option>`).join('')}</select></div><div style="flex:1"></div><button class="btn sm" onclick="toast('Order saved (preview)')">Save order</button></div>
+  <p style="font-size:12.5px;color:var(--ink-soft);margin-bottom:12px">Drag the handle or use the arrows to set how products appear in <b>${reorderCat}</b> on the storefront.</p>
+  <div class="rlist" id="rlist">${reorderList.map((nm,i)=>{const p=CAT_PRODUCTS.find(x=>x[0]===nm);return `<div class="ritem" draggable="true" data-i="${i}"><span class="grip">${ic('<circle cx="9" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="18" r="1"/>')}</span><span class="ord">${i+1}</span><span class="pthumb" style="background:${tcol(p[1])};width:32px;height:32px;font-size:10px">${initials(p[1])}</span><div><div class="pname" style="font-size:12.5px">${nm}</div><div class="pbrand">${p[1]}</div></div><div class="mv"><button data-mv="up" data-i="${i}">${ic('<path d="m6 15 6-6 6 6"/>')}</button><button data-mv="down" data-i="${i}">${ic('<path d="m6 9 6 6 6-6"/>')}</button></div></div>`;}).join('')}</div>`;
+  $('#reCat').onchange=e=>{reorderCat=e.target.value;reorderList=null;catReorder();};
+  $$('#rlist .mv button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,j=b.dataset.mv==='up'?i-1:i+1;if(j<0||j>=reorderList.length)return;[reorderList[i],reorderList[j]]=[reorderList[j],reorderList[i]];catReorder();});
+  let dragI=null;$$('#rlist .ritem').forEach(it=>{it.ondragstart=()=>dragI=+it.dataset.i;it.ondragover=e=>e.preventDefault();it.ondrop=()=>{const to=+it.dataset.i;if(dragI===null||dragI===to)return;const m=reorderList.splice(dragI,1)[0];reorderList.splice(to,0,m);dragI=null;catReorder();};});
+}
+let pdTab='general',reyTab='misc',yoastTab='seo',pageTab='general',peCtx={};
+const ICO={img:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',ring:'<circle cx="12" cy="12" r="9"/>'};
+const peBox=(title,body,open=true)=>`<div class="card pe-box${open?'':' col'}"><div class="pe-bh" onclick="this.parentElement.classList.toggle('col')">${title}<span class="chev">${ic('<path d="m6 9 6 6 6-6"/>')}</span></div><div class="pe-bb">${body}</div></div>`;
+function wireCbx(s){$$(s+' .cbx:not([data-sel])').forEach(c=>c.onclick=()=>c.classList.toggle('on'));}
+function wireChips(s){$$(s+' .tagchip').forEach(c=>c.onclick=()=>c.classList.toggle('on'));}
+function wireMini(s){$$(s+' .minitabs').forEach(g=>$$('button',g).forEach(btn=>btn.onclick=()=>{$$('button',g).forEach(x=>x.classList.remove('on'));btn.classList.add('on');}));}
+function descSample(n,b,cat){return `Introducing ${n}. ${b} brings clinically-tested Korean skincare technology, lightweight and formulated for the UAE climate.\n\nHow to Use\nStart with clean, dry skin. Apply an even layer and follow with the rest of your routine. Use morning and night for best results.\n\nGet the Perfect Fit\nResults may vary by skin type. Patch test before first use.`;}
+
+function peProductData(){
+  return `<div class="card pe-box">
+    <div class="pe-pdhead"><b>Product data —</b><select class="inp"><option>Simple product</option><option>Variable product</option><option>Grouped product</option><option>External / Affiliate</option></select>
+      <label class="pdchk"><span class="cbx">${ic(I.check)}</span> Virtual</label><label class="pdchk"><span class="cbx">${ic(I.check)}</span> Downloadable</label></div>
+    <div class="pd-wrap"><div class="pd-tabs">${[['general','General'],['inventory','Inventory'],['shipping','Shipping'],['linked','Linked Products'],['attributes','Attributes'],['variations','Variations'],['advanced','Advanced'],['labels','Advanced label'],['facebook','Facebook']].map(t=>`<button class="pd-tab${t[0]===pdTab?' on':''}" data-pd="${t[0]}">${t[1]}</button>`).join('')}</div>
+      <div class="pd-body" id="pdBody"></div></div></div>`;
+}
+function renderPDBody(){
+  const b=$('#pdBody');if(!b)return;const{price,sale,sku,stock}=peCtx;let h='';
+  if(pdTab==='general'){
+    h=`<div class="g2"><div class="fld"><label>Regular price (AED)</label><input value="${price}"></div><div class="fld"><label>Sale price (AED)</label><input value="${sale||''}" placeholder="optional"></div></div>
+    <div class="fld"><button class="lk" style="font-size:12px;color:var(--accent-ink);font-weight:600;background:none" onclick="toast('Schedule sale dates (preview)')">Schedule sale dates</button></div>
+    <div class="g2"><div class="fld"><label>Tax status</label><select><option>Taxable</option><option>Shipping only</option><option>None</option></select></div><div class="fld"><label>Tax class</label><select><option>Standard (5% VAT)</option><option>Zero rate</option></select></div></div>`;
+  } else if(pdTab==='inventory'){
+    h=`<div class="g2"><div class="fld"><label>SKU</label><input value="${sku}"></div><div class="fld"><label>Stock status</label><select><option${stock>0?' selected':''}>In stock</option><option${stock===0?' selected':''}>Out of stock</option><option>On backorder</option></select></div></div>
+    <div class="fld"><label class="row" style="gap:8px;font-weight:600;font-size:12.5px;cursor:pointer"><span class="cbx on">${ic(I.check)}</span> Manage stock at product level</label></div>
+    <div class="g2"><div class="fld"><label>Stock quantity</label><input value="${stock}"></div><div class="fld"><label>Low-stock threshold</label><input value="15"></div></div>
+    <div class="g2"><div class="fld"><label>Backorders</label><select><option>Do not allow</option><option>Allow</option><option>Allow, notify</option></select></div><div class="fld"><label>Restrictions</label><label class="row" style="gap:8px;font-size:12.5px;cursor:pointer;padding-top:9px"><span class="cbx">${ic(I.check)}</span> Sold individually</label></div></div>`;
+  } else if(pdTab==='shipping'){
+    h=`<div class="fld"><label>Weight (kg)</label><input placeholder="0.0"></div><div class="g2" style="grid-template-columns:1fr 1fr 1fr"><div class="fld"><label>Length</label><input></div><div class="fld"><label>Width</label><input></div><div class="fld"><label>Height</label><input></div></div><div class="fld" style="margin:0"><label>Shipping class</label><select><option>No class</option><option>Bulky</option><option>Fragile</option></select></div>`;
+  } else if(pdTab==='linked'){
+    h=`<div class="fld"><label>Upsells</label><input placeholder="Search products to upsell…"></div><div class="fld"><label>Cross-sells</label><input placeholder="Search products to cross-sell…"></div><p style="font-size:11.5px;color:var(--ink-soft)">Upsells show on the product page; cross-sells show in the cart.</p>`;
+  } else if(pdTab==='attributes'){
+    h=`<div style="display:flex;flex-direction:column;gap:10px">${CAT_ATTRS.slice(0,2).map(a=>`<div class="card" style="box-shadow:none;padding:12px"><div class="between"><b style="font-size:12.5px">${a[0]}</b><label class="row" style="gap:7px;font-size:11.5px;cursor:pointer"><span class="cbx on">${ic(I.check)}</span> Used for variations</label></div><div class="tagchips" style="margin-top:9px">${a[1].map(t=>`<span class="tagchip on">${t}</span>`).join('')}</div></div>`).join('')}</div><button class="btn ghost sm" style="margin-top:12px" onclick="toast('Add attribute (preview)')">+ Add attribute</button>`;
+  } else if(pdTab==='variations'){
+    h=`<p style="font-size:12.5px;color:var(--ink-soft);margin-bottom:12px">Generated from attributes marked “used for variations”.</p>${['30ml','50ml','100ml'].map((sz,i)=>`<div class="ritem" style="margin-bottom:8px"><b style="font-size:12px;width:54px">${sz}</b><div class="fld" style="margin:0;flex:1"><input value="${price?(+price+i*20):''}" placeholder="Price"></div><div class="fld" style="margin:0;width:84px"><input value="${stock}" placeholder="Stock"></div><button class="btn ghost sm" onclick="toast('Edit variation (preview)')">Edit</button></div>`).join('')}<button class="btn ghost sm" onclick="toast('Generate variations (preview)')">Generate variations</button>`;
+  } else if(pdTab==='labels'){
+    h=`<p style="font-size:12.5px;color:var(--ink-soft);margin-bottom:14px">Global labels that match this product appear automatically. Force-add, skip, or add a one-off label just for this product.</p>
+    <div class="dsec" style="margin-top:0">Auto-applied here</div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px">${[['Eid Mega Sale','#1b9e77','🌙'],['Up to 30% Off','#d6455a','%']].map(l=>`<div class="ritem"><span class="lbl-card-thumb" style="width:30px;height:30px;font-size:12px;background:${l[1]}">${l[2]}</span><b style="font-size:12.5px">${l[0]}</b><span class="pill grey" style="margin-left:8px">auto</span><div style="flex:1"></div><label class="row" style="gap:7px;font-size:11.5px;cursor:pointer"><span class="cbx">${ic(I.check)}</span> Skip for this product</label></div>`).join('')}</div>
+    <div class="dsec">Force-add a label</div>
+    <div class="tagchips" style="margin-bottom:16px">${LABELS.map(l=>`<span class="tagchip">${l.ic} ${l.name}</span>`).join('')}</div>
+    <button class="btn ghost sm" onclick="go('labels')">Manage all labels →</button>`;
+  } else if(pdTab==='facebook'){
+    h=`<label class="row" style="gap:8px;font-size:12.5px;cursor:pointer;margin-bottom:14px"><span class="cbx on">${ic(I.check)}</span> Sync this product to the Meta catalog</label>
+    <div class="fld"><label>Facebook title (override)</label><input placeholder="Defaults to product name"></div>
+    <div class="fld"><label>Facebook description (override)</label><textarea placeholder="Defaults to the short description…"></textarea></div>
+    <div class="fld"><label>Catalog image (override)</label><div class="imgdrop">${ic(ICO.img)}<div style="margin-top:6px">Defaults to the featured image</div></div></div>
+    <div class="g2"><div class="fld"><label>Google product category</label><input placeholder="e.g. Health & Beauty > Skin Care"></div><div class="fld"><label>Condition</label><select><option>New</option><option>Refurbished</option><option>Used</option></select></div></div>
+    <div class="g2"><div class="fld"><label>Brand</label><input value="${peCtx.b||''}"></div><div class="fld"><label>GTIN / MPN</label><input placeholder="barcode or MPN"></div></div>
+    <button class="pe-link" onclick="go('meta')">Open Meta &amp; Facebook settings →</button>`;
+  } else {
+    h=`<div class="fld"><label>Purchase note</label><textarea placeholder="Note emailed to the customer after purchase…"></textarea></div><div class="g2"><div class="fld"><label>Menu order</label><input value="0"></div><div class="fld"><label>Reviews</label><label class="row" style="gap:8px;font-size:12.5px;cursor:pointer;padding-top:9px"><span class="cbx on">${ic(I.check)}</span> Enable reviews</label></div></div>`;
+  }
+  b.innerHTML=h;wireCbx('#pdBody');wireChips('#pdBody');
+}
+/* ---- product editor: Custom Tabs manager (fills CUSTOM_TABS on the PDP) ---- */
+let PE_TABS=[
+ {id:1,title:'How to use',scope:'product',enabled:true,content:'<p>Apply as the last step of your morning routine over face and neck. Reapply every 2 hours of sun exposure.</p>'},
+ {id:2,title:'Shipping & returns',scope:'all',enabled:true,content:'<ul><li>Free UAE delivery over AED 100</li><li>Same-day dispatch before 4pm</li><li>Tabby, Tamara, card, Apple Pay or COD</li><li>14-day easy returns on unopened items</li></ul>'}
+];
+let peTabSeq=2, peTabEditing=null;
+function peEsc(s){return (s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function peTabsBody(){
+  const rows = PE_TABS.length ? PE_TABS.map((t,i)=>{
+    const ed = peTabEditing===t.id;
+    return `<div class="ritem" style="flex-wrap:wrap;${ed?'background:var(--surface-2)':''}">
+      <b style="font-size:12.5px;flex:1;min-width:120px">${peEsc(t.title)||'Untitled tab'}</b>
+      <span class="pill ${t.scope==='all'?'grey':'green'}">${t.scope==='all'?'All products':'This product'}</span>
+      <button class="btn ghost sm" ${i===0?'disabled':''} onclick="peTabMove(${t.id},-1)">↑</button>
+      <button class="btn ghost sm" ${i===PE_TABS.length-1?'disabled':''} onclick="peTabMove(${t.id},1)">↓</button>
+      <button class="btn ghost sm" onclick="peTabToggle(${t.id})">${t.enabled?'On':'Off'}</button>
+      <button class="btn ghost sm" onclick="peTabEdit(${t.id})">Edit</button>
+      <button class="btn ghost sm" style="color:#b32d2e" onclick="peTabDel(${t.id})">Delete</button>
+      ${ed?`<div style="flex-basis:100%;margin-top:10px">
+        <div class="g2"><div class="fld"><label>Tab title</label><input id="peTabTitle" value="${peEsc(t.title)}" placeholder="e.g. How to use"></div>
+        <div class="fld"><label>Show on</label><select id="peTabScope"><option value="product"${t.scope==='product'?' selected':''}>This product</option><option value="all"${t.scope==='all'?' selected':''}>All products (global)</option></select></div></div>
+        <div class="fld" style="margin:0"><label>Content <span style="font-weight:400;color:var(--ink-soft)">— basic HTML ok</span></label><textarea id="peTabContent" rows="4">${peEsc(t.content)}</textarea></div>
+        <div class="row" style="gap:8px;margin-top:10px"><button class="btn ghost sm" style="background:var(--accent);color:#fff;border-color:var(--accent)" onclick="peTabSaveRow(${t.id})">Save tab</button><button class="btn ghost sm" onclick="peTabCancel()">Cancel</button></div>
+      </div>`:''}
+    </div>`;
+  }).join('') : `<p style="font-size:12px;color:var(--ink-soft)">No custom tabs yet — add one below.</p>`;
+  return `<p style="font-size:12.5px;color:var(--ink-soft);margin-bottom:12px">Description &amp; Ingredients are built in. Custom tabs appear after them on the product page. Set each to this product, or all products.</p>
+   <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">${rows}</div>
+   <button class="btn ghost sm" onclick="peTabAdd()">+ Add a custom tab</button>`;
+}
+function peTabMove(id,d){const i=PE_TABS.findIndex(t=>t.id===id),j=i+d;if(j<0||j>=PE_TABS.length)return;const x=PE_TABS.splice(i,1)[0];PE_TABS.splice(j,0,x);renderReyBody();}
+function peTabToggle(id){const t=PE_TABS.find(t=>t.id===id);t.enabled=!t.enabled;renderReyBody();}
+function peTabEdit(id){peTabEditing=(peTabEditing===id?null:id);renderReyBody();}
+function peTabCancel(){peTabEditing=null;renderReyBody();}
+function peTabDel(id){if(!confirm('Delete this tab?'))return;PE_TABS=PE_TABS.filter(t=>t.id!==id);if(peTabEditing===id)peTabEditing=null;renderReyBody();toast('Tab deleted');}
+function peTabAdd(){const t={id:++peTabSeq,title:'New tab',scope:'product',enabled:true,content:'<p>Tab content…</p>'};PE_TABS.push(t);peTabEditing=t.id;renderReyBody();}
+function peTabSaveRow(id){const t=PE_TABS.find(t=>t.id===id);if(!t)return;t.title=($('#peTabTitle').value||'').trim()||'Untitled tab';t.scope=$('#peTabScope').value;t.content=$('#peTabContent').value;peTabEditing=null;renderReyBody();toast('Tab saved');}
+function reyPanel(){
+  const tabs=[['misc','Misc.'],['cart','Add to cart'],['delivery','Estimated Delivery'],['threed','360 Image'],['badge','Badge'],['qty','Quantity Min/Max'],['catalog','Catalog Display'],['video','Video'],['tabs','Custom Tabs/Blocks'],['global','Global Sections']];
+  return peBox('Product settings · KBB theme',`<div class="htabs">${tabs.map(t=>`<button class="htab${t[0]===reyTab?' on':''}" data-rey="${t[0]}">${t[1]}</button>`).join('')}</div><div id="reyBody"></div>`);
+}
+function renderReyBody(){
+  const b=$('#reyBody');if(!b)return;let h='';
+  if(reyTab==='misc'){
+    h=`<div class="fld"><label>Product Info Block/Tab</label><select><option>— Select —</option><option>Ingredients</option><option>How to use</option><option>Shipping &amp; returns</option></select><p style="font-size:11px;color:var(--ink-soft);margin-top:5px">Shown after the product summary. Pre-defined in Customizer › Product Page.</p></div>
+    <div class="fld"><label>Specifications Block/Tab</label><label class="row" style="gap:8px;font-size:12.5px;cursor:pointer"><span class="cbx on">${ic(I.check)}</span> Show specifications block</label></div>
+    <div class="fld"><label>Evergreen Sale</label><div class="g2" style="grid-template-columns:1fr 1fr 1fr"><input placeholder="Duration (days)"><input placeholder="Starting from"><input placeholder="Repeat count"></div><p style="font-size:11px;color:var(--ink-soft);margin-top:5px">Permanent sale badge / countdown, regardless of the scheduled sale.</p></div>
+    <div class="fld" style="margin:0"><label>“Buy Now” button</label><label class="row" style="gap:8px;font-size:12.5px;cursor:pointer"><span class="cbx">${ic(I.check)}</span> Show a Buy Now button for this product</label></div>`;
+  } else if(reyTab==='cart'){
+    h=`<div class="fld"><label>Add-to-cart action</label><select><option>Default</option><option>Open slide-out cart</option><option>Go to checkout</option><option>Stay on page (AJAX)</option></select></div><div class="fld" style="margin:0"><label class="row" style="gap:8px;font-size:12.5px;cursor:pointer"><span class="cbx on">${ic(I.check)}</span> Enable sticky add-to-cart bar</label></div>`;
+  } else if(reyTab==='delivery'){
+    h=`<div class="g2"><div class="fld"><label>Min. days</label><input value="1"></div><div class="fld"><label>Max. days</label><input value="3"></div></div><div class="fld" style="margin:0"><label>Delivery note</label><input placeholder="e.g. Order before 4pm for same-day dispatch"></div>`;
+  } else if(reyTab==='threed'){
+    h=`<div class="imgdrop">${ic(ICO.img)}<div style="margin-top:6px">Upload a 360° image sequence (.zip)</div></div>`;
+  } else if(reyTab==='badge'){
+    h=`<div class="fld"><label>Custom badge text</label><input placeholder="e.g. MedSpa at home"></div><div class="fld" style="margin:0"><label>Badge style</label><select><option>Solid accent</option><option>Outline</option><option>Gradient</option></select></div>`;
+  } else if(reyTab==='qty'){
+    h=`<div class="g2"><div class="fld"><label>Minimum qty</label><input value="1"></div><div class="fld"><label>Maximum qty</label><input placeholder="no limit"></div></div><div class="fld" style="margin:0"><label>Step</label><input value="1"></div>`;
+  } else if(reyTab==='catalog'){
+    h=`<div class="fld" style="margin-bottom:9px"><label class="row" style="gap:8px;font-size:12.5px;cursor:pointer"><span class="cbx on">${ic(I.check)}</span> Show in Quick View</label></div><div class="fld" style="margin-bottom:9px"><label class="row" style="gap:8px;font-size:12.5px;cursor:pointer"><span class="cbx on">${ic(I.check)}</span> Show swatches on catalog card</label></div><div class="fld" style="margin:0"><label class="row" style="gap:8px;font-size:12.5px;cursor:pointer"><span class="cbx">${ic(I.check)}</span> Hide from search</label></div>`;
+  } else if(reyTab==='video'){
+    h=`<div class="fld" style="margin:0"><label>Product video URL</label><input placeholder="YouTube, Vimeo or MP4 — plays on hover in catalog"></div>`;
+  } else if(reyTab==='tabs'){
+    h=peTabsBody();
+  } else {
+    h=`<div class="fld" style="margin:0"><label>Global section</label><select><option>None</option><option>K-Beauty trust badges</option><option>Ingredient glossary block</option><option>Reviews wall</option></select><p style="font-size:11px;color:var(--ink-soft);margin-top:5px">Insert a reusable section built in the KBB Page Builder.</p></div>`;
+  }
+  b.innerHTML=h;wireCbx('#reyBody');
+}
+function yoastPanel(){
+  const tabs=[['seo','SEO'],['read','Readability'],['schema','Schema'],['social','Social']];
+  return peBox('Yoast SEO',`<div class="htabs">${tabs.map(t=>`<button class="htab${t[0]===yoastTab?' on':''}" data-yo="${t[0]}">${t[1]}</button>`).join('')}</div><div id="yoastBody"></div>`);
+}
+function renderYoastBody(){
+  const b=$('#yoastBody');if(!b)return;const{n,b:brand,cat,slug}=peCtx;let h='';
+  if(yoastTab==='seo'){
+    h=`<div class="fld"><label>Focus keyphrase</label><input placeholder="e.g. ${(brand||'korean')} ${(cat||'skincare').toLowerCase()}"><button class="pe-link" style="margin-top:6px" onclick="toast('Get related keyphrases (preview)')">Get related keyphrases</button></div>
+    <div class="dsec" style="margin-top:2px">Search appearance</div>
+    <div class="minitabs"><button class="on">Mobile result</button><button>Desktop result</button></div>
+    <div class="seo-snip"><div class="u">kbeautybliss.com › product › ${slug}</div><div class="t">${n||'Product'} | K-Beauty Bliss | Korean Skincare</div><div class="d">Shop ${n||'this product'}${brand?' by '+brand:''} at K-Beauty Bliss — authentic Korean skincare, fast UAE delivery, pay with Tabby &amp; Tamara.</div></div>
+    <div class="fld" style="margin-top:13px"><label>SEO title</label><div class="tagchips" style="margin-bottom:7px">${['Title','Page','Separator','Site title'].map(v=>`<span class="tagchip">${v}</span>`).join('')}</div><input value="${n?n+' | K-Beauty Bliss':''}"></div>
+    <div class="fld"><label>Slug</label><input value="${slug}"></div>
+    <div class="fld" style="margin:0"><label>Meta description</label><textarea placeholder="Write the snippet Google shows…">${n?'Shop '+n+' at K-Beauty Bliss — authentic Korean skincare with fast UAE delivery.':''}</textarea></div>
+    <div class="checks" style="margin-top:14px"><div class="check"><div class="ci" style="background:#fdecd2;color:#b7791f">${ic(ICO.ring)}</div><b>SEO analysis</b><small>Add a focus keyphrase</small></div><div class="check"><div class="ci green">${ic(I.check)}</div><b>Readability</b><small>OK</small></div></div>`;
+  } else if(yoastTab==='read'){
+    h=`<div class="checks"><div class="check"><div class="ci green">${ic(I.check)}</div><b>Sentence length</b><small>OK</small></div><div class="check"><div class="ci green">${ic(I.check)}</div><b>Paragraph length</b><small>OK</small></div><div class="check"><div class="ci" style="background:#fdecd2;color:#b7791f">${ic(ICO.ring)}</div><b>Subheadings</b><small>Add a few more</small></div></div>`;
+  } else if(yoastTab==='schema'){
+    h=`<div class="g2"><div class="fld"><label>Page type</label><select><option>Item Page</option><option>Web Page</option></select></div><div class="fld"><label>Product schema</label><select><option>Product</option><option>None</option></select></div></div><p style="font-size:11.5px;color:var(--ink-soft);margin:0">Emits Product rich-result schema (price, availability, rating) for Google.</p>`;
+  } else {
+    h=`<div class="fld"><label>Facebook / OG title</label><input value="${n||''}"></div><div class="fld"><label>Description</label><textarea></textarea></div><div class="fld" style="margin:0"><label>Social share image</label><div class="imgdrop">${ic(ICO.img)}<div style="margin-top:6px">Upload a 1200×630 image</div></div></div>`;
+  }
+  b.innerHTML=h;wireCbx('#yoastBody');wireChips('#yoastBody');wireMini('#yoastBody');
+}
+function pagePanel(){
+  const tabs=[['general','General'],['header','Header'],['footer','Footer'],['layout','Page layout'],['advanced','Advanced']];
+  return peBox('Page Settings · KBB theme',`<div class="htabs">${tabs.map(t=>`<button class="htab${t[0]===pageTab?' on':''}" data-pg="${t[0]}">${t[1]}</button>`).join('')}</div><div id="pageBody"></div>`,false);
+}
+function renderPageBody(){
+  const b=$('#pageBody');if(!b)return;let h='';
+  if(pageTab==='general'){
+    h=`<div class="g2"><div class="fld"><label>Title Display</label><select><option>Inherit</option><option>Show</option><option>Hide</option></select></div><div class="fld"><label>Page Cover</label><select><option>Inherit</option><option>Enable</option><option>Disable</option></select></div></div><div class="fld" style="margin:0"><label>Body CSS Classes</label><input placeholder="extra classes for the body tag"></div>`;
+  } else if(pageTab==='header'){
+    h=`<div class="g2"><div class="fld"><label>Header</label><select><option>Inherit</option><option>Transparent</option><option>Hidden</option></select></div><div class="fld"><label>Sticky</label><select><option>Inherit</option><option>On</option><option>Off</option></select></div></div>`;
+  } else if(pageTab==='footer'){
+    h=`<div class="fld" style="margin:0"><label>Footer</label><select><option>Inherit</option><option>Show</option><option>Hide</option></select></div>`;
+  } else if(pageTab==='layout'){
+    h=`<div class="g2"><div class="fld"><label>Content width</label><select><option>Inherit</option><option>Full width</option><option>Boxed</option></select></div><div class="fld"><label>Sidebar</label><select><option>None</option><option>Left</option><option>Right</option></select></div></div>`;
+  } else {
+    h=`<div class="fld" style="margin:0"><label>Custom CSS (this product)</label><textarea placeholder="/* scoped to this product page */"></textarea></div>`;
+  }
+  b.innerHTML=h;
+}
+function openProduct(idx){
+  pdTab='general';reyTab='misc';yoastTab='seo';pageTab='general';
+  const p=idx>=0?CAT_PRODUCTS[idx]:null;const[n,b,sku,cat,price,sale,stock]=p||['','','','Beauty Devices','','',''];
+  const draft=p?CAT_DRAFT.has(sku):false;const slug=(n||'new-product').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
+  peCtx={n,b,sku,cat,price,sale,stock,slug,draft};
+  const cats=PE_CATS.includes(cat)?PE_CATS:[cat,...PE_CATS];
+  $('#crumb').textContent='Catalog';$('#ptitle').textContent=p?'Edit product':'New product';
+  $('#content').innerHTML=`<div class="wrap">
+    <div class="pe-top"><button class="btn ghost sm" onclick="go('catalog')">${ic('<path d="m15 18-6-6 6-6"/>')} Catalog</button><div style="flex:1"></div>
+      <span class="pill ${draft?'grey':'green'}">${draft?'Draft':'Published'}</span>
+      <button class="btn ghost sm" onclick="toast('Open preview (preview)')">View product</button>
+      <button class="btn" onclick="go('catalog');toast('${p?'Product updated (preview)':'Product created (preview)'}')">${p?'Update':'Publish'}</button></div>
+    <div class="pe-grid">
+      <div class="pe-main">
+        <div><input class="pe-title" value="${n}" placeholder="Product name"><div class="pe-perma">Permalink: <span>kbeautybliss.com/product/${slug}</span><button class="lk" onclick="toast('Edit slug (preview)')">Edit</button></div>
+          <button class="pe-builder" onclick="toast('Opens the KBB Page Builder (preview)')">${ic('<path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>')} Edit with Page Builder</button></div>
+        ${peBox('Product description',`<div class="rte"><div class="rte-sub"><button class="am" onclick="toast('Add Media (preview)')">＋ Add Media</button><button class="am" onclick="toast('Add Form (preview)')">＋ Form</button><div class="vc"><button class="on">Visual</button><button>Code</button></div></div><div class="rte-bar">${['Paragraph ▾','B','I','U','• List','1. List','❝','🔗','Align'].map(t=>`<button>${t}</button>`).join('')}</div><textarea class="rte-area" placeholder="Full product description…">${p?descSample(n,b,cat):''}</textarea><div class="wcount"><span>Word count: ${p?251:0}</span><span>Last edited Jun 23, 2026 at 3:33 pm</span></div></div>`)}
+        ${peProductData()}
+        ${peBox('Product short description',`<textarea class="rte-area" style="border:1px solid var(--border);border-radius:10px;min-height:74px" placeholder="Short summary shown near the title…">${p?'A MedSpa-inspired '+cat.toLowerCase().replace(/s$/,'')+' from '+b+' that combines clinically-tested technology to deliver visible results.':''}</textarea>`)}
+        ${reyPanel()}
+        ${yoastPanel()}
+        ${pagePanel()}
+        ${peBox('Revisions',`<div style="display:flex;flex-direction:column;gap:10px">${[['K Beauty Bliss','4 days ago · Jun 25, 2026','Autosave'],['Pak Web Idea','5 days ago · Jun 23, 2026','']].map(r=>`<div class="row" style="gap:10px;font-size:12.5px"><span class="pthumb" style="width:28px;height:28px;font-size:9px;background:${tcol(r[0])}">${initials(r[0])}</span><div><b>${r[0]}</b> <span style="color:var(--ink-soft)">${r[1]}</span> ${r[2]?`<span class="pill grey" style="font-size:9px;padding:1px 6px">${r[2]}</span>`:''}</div></div>`).join('')}</div>`,false)}
+      </div>
+      <div class="pe-side">
+        ${peBox('Publish',`<button class="btn ghost block" onclick="toast('Open preview (preview)')">Preview changes</button>
+          <div class="pubrow" style="margin-top:11px"><span>Status</span><b>${draft?'Draft':'Published'} <button class="pe-link" onclick="toast('Edit (preview)')">Edit</button></b></div>
+          <div class="pubrow"><span>Visibility</span><b>Public <button class="pe-link" onclick="toast('Edit (preview)')">Edit</button></b></div>
+          <div class="pubrow"><span>Revisions</span><b>2 <button class="pe-link" onclick="toast('Browse (preview)')">Browse</button></b></div>
+          <div class="pubrow"><span>Published</span><b>Jun 23, 2026</b></div>
+          <div class="pubrow"><span>SEO analysis</span><b style="color:var(--ink-soft);font-weight:600">Not available</b></div>
+          <div class="pubrow"><span>Readability</span><b style="color:var(--accent-strong)">OK</b></div>
+          <div class="pubrow" style="border:0"><span>Catalog visibility</span><b>Shop &amp; search</b></div>
+          <div class="row" style="gap:8px;margin-top:12px;align-items:center"><button class="pe-link" onclick="toast('Copied to new draft (preview)')">Copy to draft</button><div style="flex:1"></div><button class="btn" onclick="go('catalog');toast('Updated (preview)')">${p?'Update':'Publish'}</button></div>`)}
+        ${peBox('Product image',`<div class="featimg"><div class="ph">${p?initials(b||'KB'):'No image'}</div><div class="cap"><button class="pe-link" onclick="toast('Edit image (preview)')">Edit</button><button class="pe-link" style="color:#d6455a" onclick="toast('Removed (preview)')">Remove</button></div></div>`)}
+        ${peBox('Product gallery',`<div class="gal">${(p?[1,2,3,4,5]:[]).map(i=>`<div class="g">IMG ${i}</div>`).join('')}<div class="g add" onclick="toast('Add gallery images (preview)')">＋ Add</div></div>`)}
+        ${peBox('Product categories',`<div class="minitabs"><button class="on">All categories</button><button>Most Used</button></div><div class="catlist">${cats.map(c=>`<label class="catopt"><span class="cbx${c===cat?' on':''}">${ic(I.check)}</span> <span style="flex:1">${c}</span>${c===cat?'<span class="pill green" style="font-size:9px;padding:2px 7px">Primary</span>':''}</label>`).join('')}</div><button class="pe-link" style="margin-top:11px" onclick="toast('Add new category (preview)')">+ Add new category</button>`)}
+        ${peBox('Product tags',`<div class="row" style="gap:6px"><input class="inp" style="flex:1" placeholder="Add tag"><button class="btn ghost sm" onclick="toast('Tag added (preview)')">Add</button></div><div class="tagchips" style="margin-top:10px">${['k-beauty','bestseller','led-mask'].map(t=>`<span class="tagchip on">${t}</span>`).join('')}</div><button class="pe-link" style="margin-top:9px" onclick="toast('Most used tags (preview)')">Choose from most used</button>`)}
+        ${peBox('Post Attributes',`<div class="fld" style="margin:0"><label>Template</label><select><option>Default template</option><option>Full width</option><option>Landing</option></select></div>`,false)}
+        ${peBox('Brands',`<div class="minitabs"><button class="on">All Brands</button><button>Most Used</button></div><select class="inp" style="width:100%">${CAT_BRANDS.map(x=>`<option${x[0]===b?' selected':''}>${x[0]}</option>`).join('')}</select><button class="pe-link" style="margin-top:11px" onclick="toast('Add new brand (preview)')">+ Add New Brand</button>`)}
+        ${peBox('Product Subtitle · KBB',`<input class="inp" style="width:100%" placeholder="e.g. MedSpa-inspired cooling mask"><div class="fld" style="margin:12px 0 0"><label>Badge</label><select><option>None</option><option>Best seller</option><option>New</option><option>Sale</option></select></div>`,false)}
+      </div>
+    </div></div>`;
+  $$('#content .pd-tab').forEach(t=>t.onclick=()=>{pdTab=t.dataset.pd;renderPDBody();});
+  $$('#content .htab[data-rey]').forEach(t=>t.onclick=()=>{reyTab=t.dataset.rey;$$('#content .htab[data-rey]').forEach(x=>x.classList.toggle('on',x===t));renderReyBody();});
+  $$('#content .htab[data-yo]').forEach(t=>t.onclick=()=>{yoastTab=t.dataset.yo;$$('#content .htab[data-yo]').forEach(x=>x.classList.toggle('on',x===t));renderYoastBody();});
+  $$('#content .htab[data-pg]').forEach(t=>t.onclick=()=>{pageTab=t.dataset.pg;$$('#content .htab[data-pg]').forEach(x=>x.classList.toggle('on',x===t));renderPageBody();});
+  renderPDBody();renderReyBody();renderYoastBody();renderPageBody();
+  wireCbx('#content');wireChips('#content');wireMini('#content');
+  $('#content').scrollTop=0;
+}
+function closeDrawer(){$('#drawerBg').classList.remove('on');$('#drawer').classList.remove('on');}
+
+/* ===================== IMPORT / EXPORT ===================== */
+let impStep=1,impSource='woocsv',impData={products:true,taxos:true,orders:true,customers:true,users:true,reviews:true,coupons:true,seo:true};
+function renderImport(){
+  const steps=['Source','What to import','Field mapping','Validate in Sandbox','Import'];
+  $('#content').innerHTML=`<div class="wrap">
+    <div class="page-head"><h2>Import / Export</h2><p>Bring your WooCommerce store across — products, images, variations, pricing, SEO, orders, customers and logins. Nothing on the live site is touched.</p></div>
+    <div class="wiz"><div class="steps">${steps.map((s,i)=>`<div class="stp ${impStep===i+1?'on':impStep>i+1?'done':''}"><span class="sn">${impStep>i+1?ic(I.check):i+1}</span>${s}</div>`).join('')}</div>
+      <div class="card pad" id="impBody"></div></div></div>`;
+  impBody();
+}
+function impNav(){return `<div class="row" style="justify-content:space-between;margin-top:20px"><button class="btn ghost" ${impStep===1?'disabled':''} onclick="impBack()">Back</button><button class="btn" onclick="impNext()">${impStep===4?'Looks good — continue':'Continue'} →</button></div>`;}
+function impBody(){
+  const b=$('#impBody');
+  if(impStep===1){
+    b.innerHTML=`<b style="font-size:14px">Where is your data coming from?</b><p style="font-size:12.5px;color:var(--ink-soft);margin:5px 0 16px">Pick how you'll provide the export from kbeautybliss.com.</p>
+    <div style="display:flex;flex-direction:column;gap:10px">${[['woocsv','WooCommerce CSV','Products export from Woo → Products → Export'],['wpxml','WordPress XML','Tools → Export (posts, pages, media)'],['wcrest','WooCommerce REST API','Live pull via API keys — products, orders, customers'],['json','JSON file','Custom JSON in our import format']].map(o=>`<div class="optcard${impSource===o[0]?' on':''}" data-s="${o[0]}"><div class="oi">${ic(I.sandbox)}</div><div style="flex:1"><b>${o[1]}</b><p>${o[2]}</p></div><span class="cbx${impSource===o[0]?' on':''}">${ic(I.check)}</span></div>`).join('')}</div>${impNav()}`;
+    $$('#impBody .optcard').forEach(c=>c.onclick=()=>{impSource=c.dataset.s;impBody();});
+  } else if(impStep===2){
+    const items=[['products','Products','incl. images, variations, prices, SKUs'],['taxos','Categories, Tags, Brands, Attributes',''],['orders','Orders','2,419 incl. line items & statuses'],['customers','Customers','addresses & history'],['users','Users with logins','passwords preserved (phpass verify)'],['reviews','Reviews','45 reviews'],['coupons','Coupons',''],['seo','SEO meta','Yoast titles, descriptions, redirects']];
+    b.innerHTML=`<b style="font-size:14px">What should we bring across?</b><p style="font-size:12.5px;color:var(--ink-soft);margin:5px 0 16px">Everything's on by default — untick anything you don't need.</p>
+    <div style="display:flex;flex-direction:column;gap:8px">${items.map(it=>`<div class="optcard${impData[it[0]]?' on':''}" data-d="${it[0]}"><span class="cbx${impData[it[0]]?' on':''}">${ic(I.check)}</span><div><b>${it[1]}</b>${it[2]?`<p>${it[2]}</p>`:''}</div></div>`).join('')}</div>${impNav()}`;
+    $$('#impBody .optcard').forEach(c=>c.onclick=()=>{impData[c.dataset.d]=!impData[c.dataset.d];impBody();});
+  } else if(impStep===3){
+    const maps=[['Name','name'],['Regular price','price'],['Sale price','sale_price'],['SKU','sku'],['Categories','category'],['Images','images[]'],['Stock','stock_qty'],['Description','description'],['_yoast_wpseo_title','seo.title']];
+    b.innerHTML=`<b style="font-size:14px">Field mapping · Products</b><p style="font-size:12.5px;color:var(--ink-soft);margin:5px 0 16px">Matched automatically — adjust if your export uses different columns.</p>
+    <div class="card" style="box-shadow:none"><table><thead><tr><th>WooCommerce field</th><th></th><th>KBB field</th></tr></thead><tbody>${maps.map(m=>`<tr><td style="font-family:var(--mono);font-size:11.5px">${m[0]}</td><td style="color:var(--ink-faint)">${ic('<path d="M5 12h14M13 6l6 6-6 6"/>')}</td><td><span class="pill green">${m[1]}</span></td></tr>`).join('')}</tbody></table></div>${impNav()}`;
+  } else if(impStep===4){
+    b.innerHTML=`<b style="font-size:14px">Dry-run in Sandbox</b><p style="font-size:12.5px;color:var(--ink-soft);margin:5px 0 16px">We simulate the whole import against a sandbox copy of live — zero risk.</p>
+    <div class="checks">${[['Source parsed','642 products found'],['Images reachable','3,948 URLs OK · 2 flagged'],['No ID conflicts','matched on woo_id'],['Variations linked','1,180 variations'],['Logins verifiable','phpass hashes valid'],['Migration dry-run','non-destructive']].map(c=>`<div class="check"><div class="ci green">${ic(I.check)}</div><b>${c[0]}</b><small>${c[1]}</small></div>`).join('')}</div>
+    <div class="diff" style="margin-top:16px"><span><b class="plus">642</b> products</span><span><b class="plus">1,180</b> variations</span><span><b class="plus">3,948</b> images</span><span><b class="plus">48</b> categories</span><span><b class="plus">5,312</b> customers</span><span><b class="plus">2,419</b> orders</span><span><b>0</b> conflicts</span></div>${impNav()}`;
+  } else {
+    b.innerHTML=`<b style="font-size:14px">Import to live</b><p style="font-size:12.5px;color:var(--ink-soft);margin:5px 0 16px" id="impMsg">A backup of the live database is taken automatically before importing.</p>
+    <div style="display:flex;flex-direction:column;gap:13px">${[['Products','imp1'],['Images','imp2'],['Orders','imp3'],['Customers & logins','imp4'],['SEO meta','imp5']].map(x=>`<div><div class="between" style="margin-bottom:6px"><span style="font-size:12.5px;font-weight:600">${x[0]}</span><span style="font-size:11px;color:var(--ink-soft)" id="${x[1]}t">queued</span></div><div class="pbar"><i id="${x[1]}"></i></div></div>`).join('')}</div>
+    <div class="row" style="justify-content:flex-end;gap:10px;margin-top:18px"><button class="btn ghost" onclick="impGo(4)">Back</button><button class="btn" id="runImp" onclick="runImport()">${ic(I.rocket)} Start import</button></div>`;
+  }
+}
+function runImport(){
+  $('#runImp').disabled=true;$('#runImp').innerHTML='Importing…';
+  const bars=['imp1','imp2','imp3','imp4','imp5'];let k=0;
+  const step=()=>{if(k>=bars.length){$('#impMsg').innerHTML='<b style="color:var(--accent-strong)">Import complete ✓</b> — your catalogue is now in the app.';toast('Import complete ✓');return;}
+    const id=bars[k];$('#'+id).style.width='100%';$('#'+id+'t').textContent='done';k++;setTimeout(step,640);};
+  setTimeout(step,400);
+}
+window.openProduct=openProduct;window.closeDrawer=closeDrawer;window.runImport=runImport;
+window.clearSel=()=>{catSel.clear();catProducts();};
+window.impNext=()=>{impStep++;renderImport();};window.impBack=()=>{impStep--;renderImport();};window.impGo=n=>{impStep=n;renderImport();};
+
+/* ===================== PRODUCT LABELS ===================== */
+const OCCASIONS=[['none','None'],['eid','Eid'],['ramadan','Ramadan'],['xmas','Christmas'],['ny','New Year'],['bf','Black Friday'],['summer','Summer Sale']];
+const LABELS=[
+ {name:'Eid Mega Sale',type:'image',occ:'eid',pos:'tl',size:'M',apply:'On-sale products',excl:'—',status:'Active',color:'#1b9e77',ic:'🌙'},
+ {name:'Up to 30% Off',type:'text',occ:'none',pos:'tr',size:'S',apply:'Categories: Serums, Sun Care',excl:'2 products',status:'Active',color:'#d6455a',ic:'%'},
+ {name:'Christmas Gift',type:'image',occ:'xmas',pos:'bl',size:'M',apply:'Category: Sets & Bundles',excl:'—',status:'Scheduled · Dec 1–26',color:'#c13e63',ic:'🎁'},
+ {name:'Bestseller',type:'text',occ:'none',pos:'tr',size:'S',apply:'Best Sellers category',excl:'—',status:'Active',color:'#0f8f4b',ic:'★'}
+];
+const POSN={tl:'Top-left',tc:'Top',tr:'Top-right',ml:'Left',mc:'Center',mr:'Right',bl:'Bottom-left',bc:'Bottom',br:'Bottom-right'};
+const posName=p=>POSN[p]||p;
+const occName=o=>(OCCASIONS.find(x=>x[0]===o)||[,'None'])[1];
+function posStyle(pos){const m='9px';return ({tl:`top:${m};left:${m}`,tc:`top:${m};left:50%;transform:translateX(-50%)`,tr:`top:${m};right:${m}`,ml:`top:50%;left:${m};transform:translateY(-50%)`,mc:`top:50%;left:50%;transform:translate(-50%,-50%)`,mr:`top:50%;right:${m};transform:translateY(-50%)`,bl:`bottom:${m};left:${m}`,bc:`bottom:${m};left:50%;transform:translateX(-50%)`,br:`bottom:${m};right:${m}`}[pos])||`top:${m};left:${m}`;}
+function sizeStyle(s){return s==='L'?'font-size:12px;padding:6px 11px':s==='M'?'font-size:11px;padding:5px 9px':'font-size:10px;padding:4px 8px';}
+function renderLabels(){
+  $('#content').innerHTML=`<div class="wrap">
+    <div class="between"><div class="page-head" style="margin:0"><h2>Product Labels</h2><p>Image or text badges on product thumbnails — built for Eid, Christmas and seasonal offers. Assign by product or category, schedule them, and stack several per thumbnail.</p></div><button class="btn" onclick="openLabel(-1)">${ic('<path d="M12 5v14M5 12h14"/>')} New label</button></div>
+    <div class="card pad" style="margin:16px 0"><div class="pe-h" style="margin-bottom:14px">Live preview on thumbnails</div>
+      <div style="display:flex;gap:18px;flex-wrap:wrap">${[['Glow Serum',[LABELS[0],LABELS[1]]],['Gift Set',[LABELS[2]]],['Snail Essence',[LABELS[3],LABELS[1]]]].map(c=>`<div class="thumbprev">${c[0]}${c[1].map(l=>`<span class="onlabel" style="${posStyle(l.pos)};${sizeStyle(l.size)};background:${l.color}">${l.ic} ${l.name}</span>`).join('')}</div>`).join('')}</div>
+      <p style="font-size:11.5px;color:var(--ink-soft);margin-top:12px">This is how labels render on the storefront catalog and product cards.</p></div>
+    <div class="card"><table><thead><tr><th>Label</th><th>Type</th><th>Occasion</th><th>Applies to</th><th>Position</th><th>Status</th><th></th></tr></thead><tbody>
+    ${LABELS.map((l,i)=>`<tr><td><div class="row"><span class="lbl-card-thumb" style="width:38px;height:38px;font-size:13px;background:${l.color}">${l.ic}</span><b style="font-size:12.5px">${l.name}</b></div></td><td><span class="pill grey">${l.type}</span></td><td>${occName(l.occ)}</td><td style="font-size:11.5px;color:var(--ink-soft)">${l.apply}${l.excl!=='—'?` · excl ${l.excl}`:''}</td><td style="font-size:11.5px">${posName(l.pos)} · ${l.size}</td><td><span class="pill ${l.status.startsWith('Active')?'green':'amber'}"><span class="d"></span>${l.status}</span></td><td><button class="btn ghost sm" onclick="openLabel(${i})">Edit</button></td></tr>`).join('')}
+    </tbody></table></div></div>`;
+}
+let lblPos='tl',lblSize='M';
+function openLabel(i){
+  const l=i>=0?LABELS[i]:{name:'',type:'image',occ:'none',pos:'tl',size:'M',color:'#15a85a',ic:'🏷️'};
+  lblPos=l.pos;lblSize=l.size;window.lblColor=l.color;window.lblIc=l.ic;
+  $('#drawer').innerHTML=`<div class="drawer-h"><span class="lbl-card-thumb" style="width:34px;height:34px;font-size:13px;background:${l.color}">${l.ic}</span><b>${i>=0?'Edit label':'New label'}</b><button class="x" onclick="closeDrawer()">${ic('<path d="M18 6 6 18M6 6l12 12"/>')}</button></div>
+    <div class="drawer-b">
+      <div class="dsec">Label</div>
+      <div class="fld"><label>Label name</label><input id="lblName" value="${l.name}" placeholder="e.g. Eid Mega Sale" oninput="lblSync()"></div>
+      <div class="fld"><label>Type</label><div class="tagchips"><span class="tagchip${l.type==='image'?' on':''}">Image / icon</span><span class="tagchip${l.type==='text'?' on':''}">Text badge</span></div></div>
+      <div class="fld"><label>Upload image / icon</label><div class="imgdrop">${ic(ICO.img)}<div style="margin-top:6px">PNG with transparency recommended (e.g. an Eid crescent or gift icon)</div></div></div>
+      <div class="dsec">Occasion & schedule</div>
+      <div class="fld"><label>Occasion preset</label><select>${OCCASIONS.map(o=>`<option${o[0]===l.occ?' selected':''}>${o[1]}</option>`).join('')}</select></div>
+      <div class="g2"><div class="fld"><label>Show from</label><input type="date"></div><div class="fld"><label>Show until</label><input type="date"></div></div>
+      <p style="font-size:11px;color:var(--ink-soft);margin-top:-6px">Leave dates empty to show always. With dates the label auto-appears and disappears.</p>
+      <div class="dsec">Placement</div>
+      <div class="row" style="gap:20px;align-items:flex-start">
+        <div><label style="font-size:12px;font-weight:600;color:var(--ink-2);display:block;margin-bottom:7px">Position</label><div class="posgrid" id="posGrid">${['tl','tc','tr','ml','mc','mr','bl','bc','br'].map(p=>`<button data-p="${p}" class="${p===lblPos?'on':''}"><span class="dot"></span></button>`).join('')}</div></div>
+        <div style="flex:1"><label style="font-size:12px;font-weight:600;color:var(--ink-2);display:block;margin-bottom:7px">Size</label><div class="tagchips" id="sizePick">${['S','M','L'].map(s=>`<span class="tagchip${s===lblSize?' on':''}" data-s="${s}">${s}</span>`).join('')}</div>
+          <label style="font-size:12px;font-weight:600;color:var(--ink-2);display:block;margin:14px 0 7px">Live preview</label>
+          <div class="thumbprev" style="width:132px">Product<span class="onlabel" id="lblChip" style="${posStyle(lblPos)};${sizeStyle(lblSize)};background:${l.color}">${l.ic} ${l.name||'Label'}</span></div></div>
+      </div>
+      <div class="dsec">Assignment</div>
+      <div class="fld"><label>Apply to</label><select><option>All products</option><option>Specific categories</option><option>Specific products</option><option>On-sale products only</option><option>Price range</option><option>Has a tag</option></select></div>
+      <div class="fld"><label>Categories to include</label><div class="tagchips">${PE_CATS.slice(0,7).map(c=>`<span class="tagchip">${c}</span>`).join('')}</div></div>
+      <div class="fld"><label>Exclude categories</label><div class="tagchips">${['Clearance','Uncategorized'].map(c=>`<span class="tagchip">${c}</span>`).join('')}</div></div>
+      <div class="fld"><label>Exclude specific products</label><input placeholder="Search products to skip…"></div>
+      <div class="dsec">Stacking</div>
+      <div class="g2"><div class="fld"><label>Priority</label><input value="10"></div><div class="fld"><label>Max labels / thumbnail</label><select><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div></div>
+      <div class="fld" style="margin:0"><label>Link (optional)</label><input placeholder="e.g. /offers/eid — clicking the label opens this"></div>
+    </div>
+    <div class="drawer-f"><button class="btn ghost" onclick="closeDrawer()">Cancel</button><button class="btn" onclick="closeDrawer();toast('${i>=0?'Label saved (preview)':'Label created (preview)'}')">${i>=0?'Save label':'Create label'}</button></div>`;
+  $('#drawerBg').classList.add('on');$('#drawer').classList.add('on');
+  $$('#posGrid button').forEach(btn=>btn.onclick=()=>{lblPos=btn.dataset.p;$$('#posGrid button').forEach(x=>x.classList.toggle('on',x===btn));lblSync();});
+  $$('#sizePick .tagchip').forEach(btn=>btn.onclick=()=>{lblSize=btn.dataset.s;$$('#sizePick .tagchip').forEach(x=>x.classList.toggle('on',x===btn));lblSync();});
+  $$('#drawer .tagchip:not([data-s])').forEach(c=>c.onclick=()=>c.classList.toggle('on'));
+}
+function lblSync(){const chip=$('#lblChip');if(!chip)return;const el=$('#lblName');const nm=(el&&el.value)||'Label';chip.style.cssText=posStyle(lblPos)+';'+sizeStyle(lblSize)+';background:'+(window.lblColor||'#15a85a');chip.textContent=(window.lblIc||'🏷️')+' '+nm;}
+
+/* ===================== META & FACEBOOK ===================== */
+function renderMeta(){
+  $('#content').innerHTML=`<div class="wrap"><div class="page-head"><h2>Meta &amp; Facebook</h2><p>Pixel tracking, Conversions API and your product catalog feed for Facebook &amp; Instagram Shops and ads.</p></div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card pad"><div class="between"><div class="row"><span class="lbl-card-thumb" style="background:#1877f2">f</span><div><b style="font-size:13.5px">Meta connection</b><div style="font-size:11.5px;color:var(--ink-soft)">Not connected — link your Business account to enable Pixel, CAPI and Catalog.</div></div></div><button class="btn" onclick="toast('Connect Meta (preview)')">Connect Facebook</button></div></div>
+      <div class="metarow">
+        ${peCard('Meta Pixel',`<div class="fld"><label>Pixel ID</label><input placeholder="e.g. 1234567890"></div><div class="fld" style="margin:0"><label>Events tracked</label><div class="tagchips">${['PageView','ViewContent','AddToCart','InitiateCheckout','Purchase'].map(e=>`<span class="tagchip on">${e}</span>`).join('')}</div></div>`)}
+        ${peCard('Conversions API · server-side',`<div class="fld"><label>Access token</label><input type="password" value="••••••••••••"></div><div class="fld"><label>Test event code</label><input placeholder="TEST12345"></div><label class="row" style="gap:8px;font-size:12.5px;cursor:pointer"><span class="cbx on">${ic(I.check)}</span> Send server events with deduplication</label>`)}
+      </div>
+      ${peCard('Catalog / Product feed',`<div class="g2"><div class="fld"><label>Catalog ID</label><input placeholder="e.g. 9876543210"></div><div class="fld"><label>Auto-sync</label><label class="row" style="gap:8px;font-size:12.5px;cursor:pointer;padding-top:9px"><span class="cbx on">${ic(I.check)}</span> Keep catalog in sync automatically</label></div></div><div class="fld"><label>Feed URL</label><div class="row" style="gap:8px"><input style="flex:1" readonly value="https://kbeautybliss.com/feed/meta-catalog.xml"><button class="btn ghost sm" onclick="toast('Copied')">Copy</button></div></div><div class="pubrow"><span>Last synced</span><b>—</b></div><div class="pubrow"><span>Products in feed</span><b>642</b></div><div class="pubrow" style="border:0"><span>Status</span><b style="color:var(--accent-strong)">Ready</b></div><button class="btn" style="margin-top:12px" onclick="toast('Sync started (preview)')">${ic(I.rocket)} Sync catalog now</button>`)}
+      ${peCard('Catalog field mapping',`<div class="card" style="box-shadow:none"><table><thead><tr><th>Meta field</th><th></th><th>KBB field</th></tr></thead><tbody>${[['id','sku'],['title','name'],['description','short_description'],['availability','stock_status'],['condition','new'],['price','price'],['sale_price','sale_price'],['brand','brand'],['google_product_category','category_map'],['image_link','featured_image']].map(m=>`<tr><td style="font-family:var(--mono);font-size:11.5px">${m[0]}</td><td style="color:var(--ink-faint)">${ic('<path d="M5 12h14M13 6l6 6-6 6"/>')}</td><td><span class="pill green">${m[1]}</span></td></tr>`).join('')}</tbody></table></div>`)}
+      ${peCard('Sync rules',`<label class="row" style="gap:8px;font-size:12.5px;cursor:pointer;margin-bottom:10px"><span class="cbx on">${ic(I.check)}</span> Exclude out-of-stock products</label><label class="row" style="gap:8px;font-size:12.5px;cursor:pointer;margin-bottom:10px"><span class="cbx on">${ic(I.check)}</span> Exclude drafts &amp; hidden products</label><label class="row" style="gap:8px;font-size:12.5px;cursor:pointer"><span class="cbx">${ic(I.check)}</span> Send sale price only during scheduled sales</label>`)}
+    </div></div>`;
+  wireCbx('#content');wireChips('#content');
+}
+window.openLabel=openLabel;window.lblSync=lblSync;
+
+/* ===================== SHOP FILTERS (storefront panel control) ===================== */
+const SF_LABELS={category:'Category',brand:'Brand',price:'Price',concern:'Skin concern',offers:'Offers'};
+const SF_MANUAL={category:true,brand:true,concern:true,price:false,offers:false};
+const SF_CONCERNS=['Hydration','Brightening','Acne','Soothing','Anti-aging','Pores','Sun protection'];
+const SF_ITEMS={category:()=>CAT_CATEGORIES.map(c=>c[0]),brand:()=>CAT_BRANDS.map(b=>b[0]),concern:()=>SF_CONCERNS};
+let SFCFG={order:['category','brand','price','concern','offers'],on:{category:true,brand:true,price:true,concern:true,offers:true},mode:{category:'all',brand:'all',concern:'all'},picks:{category:new Set(),brand:new Set(),concern:new Set()},sticky:true,cols:'4',counts:true};
+function renderShopFilters(){
+  $('#content').innerHTML=`<div class="wrap">
+    <div class="page-head"><h2>Shop Filters</h2><p>Control exactly what appears in the storefront filter panel — turn groups on or off, reorder them, and hand-pick which categories, brands and concerns show.</p></div>
+    <div class="grid2-sf" style="display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:start">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="card pad"><div class="pe-h" style="margin-bottom:6px">Filter groups</div><div id="sfGroups"></div></div>
+        <div class="card pad"><div class="pe-h" style="margin-bottom:12px">Panel display</div>
+          <div class="pref"><div class="pl"><b>Sticky panel</b><small>Keeps filters in view while the page scrolls</small></div><div class="tog${SFCFG.sticky?' on':''}" data-sf="sticky"></div></div>
+          <div class="pref"><div class="pl"><b>Show product counts</b><small>e.g. “Serums (64)”</small></div><div class="tog${SFCFG.counts?' on':''}" data-sf="counts"></div></div>
+          <div class="pref" style="border:0"><div class="pl"><b>Default grid columns</b><small>Shoppers can still switch</small></div><div class="sfseg" id="sfCols">${['2','3','4'].map(c=>`<button data-c="${c}" class="${SFCFG.cols===c?'on':''}">${c}</button>`).join('')}</div></div>
+          <button class="btn" style="margin-top:14px" onclick="toast('Shop filters saved (preview)')">Save changes</button>
+        </div>
+      </div>
+      <div class="card pad sfprev"><div class="pe-h" style="margin-bottom:4px">Storefront preview</div><div id="sfPrev"></div></div>
+    </div></div>`;
+  renderSFGroups();renderSFPrev();
+  $$('#content .tog[data-sf]').forEach(t=>t.onclick=()=>{SFCFG[t.dataset.sf]=!SFCFG[t.dataset.sf];t.classList.toggle('on');renderSFPrev();});
+  $$('#sfCols button').forEach(b=>b.onclick=()=>{SFCFG.cols=b.dataset.c;$$('#sfCols button').forEach(x=>x.classList.toggle('on',x===b));});
+}
+function renderSFGroups(){
+  const box=$('#sfGroups');
+  box.innerHTML=SFCFG.order.map((g,i)=>{
+    const manual=SF_MANUAL[g], mode=SFCFG.mode[g], on=SFCFG.on[g];
+    let checks='';
+    if(manual&&on&&mode==='manual'){checks=`<div class="sfchecks">${SF_ITEMS[g]().map(it=>`<span class="tagchip${SFCFG.picks[g].has(it)?' on':''}" data-pick="${g}" data-v="${it}">${it}</span>`).join('')}</div>`;}
+    return `<div class="sfrow">
+      <div class="sfmv"><button data-mv="up" data-i="${i}">${ic('<path d="m6 15 6-6 6 6"/>')}</button><button data-mv="down" data-i="${i}">${ic('<path d="m6 9 6 6 6-6"/>')}</button></div>
+      <div style="flex:1;min-width:0"><b style="font-size:13.5px">${SF_LABELS[g]}</b>${manual?`<div style="font-size:11px;color:var(--ink-soft)">${mode==='all'?'Showing all':SFCFG.picks[g].size+' selected'}</div>`:`<div style="font-size:11px;color:var(--ink-soft)">Fixed options</div>`}</div>
+      ${manual?`<div class="sfseg" data-modeg="${g}"><button data-m="all" class="${mode==='all'?'on':''}">Show all</button><button data-m="manual" class="${mode==='manual'?'on':''}">Manual</button></div>`:''}
+      <div class="tog${on?' on':''}" data-on="${g}"></div>
+    </div>${checks}`;
+  }).join('');
+  $$('#sfGroups .sfmv button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,j=b.dataset.mv==='up'?i-1:i+1;if(j<0||j>=SFCFG.order.length)return;[SFCFG.order[i],SFCFG.order[j]]=[SFCFG.order[j],SFCFG.order[i]];renderSFGroups();renderSFPrev();});
+  $$('#sfGroups .tog[data-on]').forEach(t=>t.onclick=()=>{SFCFG.on[t.dataset.on]=!SFCFG.on[t.dataset.on];renderSFGroups();renderSFPrev();});
+  $$('#sfGroups .sfseg[data-modeg] button').forEach(b=>b.onclick=()=>{SFCFG.mode[b.closest('.sfseg').dataset.modeg]=b.dataset.m;renderSFGroups();renderSFPrev();});
+  $$('#sfGroups .tagchip[data-pick]').forEach(c=>c.onclick=()=>{const g=c.dataset.pick,s=SFCFG.picks[g];s.has(c.dataset.v)?s.delete(c.dataset.v):s.add(c.dataset.v);renderSFGroups();renderSFPrev();});
+}
+function renderSFPrev(){
+  const box=$('#sfPrev');
+  const groups=SFCFG.order.filter(g=>SFCFG.on[g]);
+  if(!groups.length){box.innerHTML=`<p style="font-size:12px;color:var(--ink-soft)">All filter groups are hidden.</p>`;return;}
+  box.innerHTML=groups.map(g=>{
+    let items=[];
+    if(g==='price')items=['Under AED 50','50–100','100–200','200+'];
+    else if(g==='offers')items=['On sale','In stock'];
+    else{const all=SF_ITEMS[g]();items=SFCFG.mode[g]==='manual'?[...SFCFG.picks[g]]:all;}
+    if(!items.length)items=['(none selected)'];
+    const shown=items.slice(0,8);
+    return `<div class="fg"><div class="fgt">${SF_LABELS[g]}</div><div class="tagchips">${shown.map(t=>`<span class="tagchip">${t}${SFCFG.counts&&g!=='price'&&g!=='offers'&&t!=='(none selected)'?'':''}</span>`).join('')}${items.length>8?`<span class="tagchip" style="opacity:.6">+${items.length-8}</span>`:''}</div></div>`;
+  }).join('');
+}
+window.renderShopFilters=renderShopFilters;
+
+/* ---------- modal + toast + env ---------- */
+function openModal(html){$('#modal').innerHTML=html;$('#modalBg').classList.add('on');}
+function closeModal(){$('#modalBg').classList.remove('on');}
+$('#modalBg').onclick=e=>{if(e.target===$('#modalBg'))closeModal();};
+$('#drawerBg').onclick=closeDrawer;
+let toastT;function toast(m){const t=$('#toast');t.innerHTML=ic(I.check)+'<span>'+m+'</span>';t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2400);}
+$$('#envtog button').forEach(b=>b.onclick=()=>{
+  $$('#envtog button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  document.body.dataset.env=b.dataset.e;
+  toast(b.dataset.e==='sandbox'?'Switched to Sandbox':'Switched to Live');
+});
+window.go=go;window.toast=toast;window.reportModal=reportModal;window.closeModal=closeModal;window.deploy=deploy;window.rollback=rollback;
+
+/* ---------- console settings + theme ---------- */
+/* id, name, gradient, bg, surface, accent, line, ink, accentSoft */
+const THEMES=[
+  ['aurora','Aurora Green','linear-gradient(135deg,#15a85a,#0f8f4b)','#f6f7fb','#ffffff','#15a85a','#e6e9f2','#101729','#e7f7ee'],
+  ['indigo','Indigo','linear-gradient(135deg,#4f63e0,#3a4cc4)','#f6f7fb','#ffffff','#4f63e0','#e6e9f2','#101729','#ebedfd'],
+  ['rose','Rose','linear-gradient(135deg,#e0567b,#c13e63)','#fbf7f8','#ffffff','#e0567b','#ede2e6','#2a2228','#fce6ee'],
+  ['slate','Slate','linear-gradient(135deg,#4b5a72,#374255)','#f5f6f8','#ffffff','#4b5a72','#e5e8ee','#101729','#eef1f6'],
+  ['midnight','Midnight','linear-gradient(135deg,#1b2235,#0c1120)','#0c1120','#141a2b','#22c06c','#28324b','#eef1f9','#10301f']
+];
+let theme='aurora';
+let consolePrefs={density:'comfortable',landing:'dash',perpage:'50',lang:'en',reduce:false};
+function setTheme(t){
+  theme=t;
+  if(t==='aurora')document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.dataset.theme=t;
+  toast('Console theme: '+THEMES.find(x=>x[0]===t)[1]);
+  if(cur==='console')$$('#content .theme-card').forEach(c=>c.classList.toggle('on',c.dataset.t===t));
+}
+function tpv(th){const[,,,bg,sf,ac,ln,ink,as]=th;
+  return `<div class="tpv" style="background:${bg};border-color:${ln}">
+    <div class="tpv-side" style="background:${sf};border-color:${ln}">
+      <div class="tpv-logo" style="background:${ac}"></div>
+      <div class="tpv-line" style="background:${as};width:80%"></div>
+      <div class="tpv-line" style="background:${ln};width:64%"></div>
+      <div class="tpv-line" style="background:${ln};width:72%"></div></div>
+    <div class="tpv-main"><div class="tpv-bar" style="background:${ac}"></div>
+      <div class="tpv-card2" style="background:${sf};border-color:${ln}"></div></div></div>`;
+}
+const segHTML=(opts,cur,pref)=>`<div class="seg" data-pref="${pref}">${opts.map(o=>`<button data-v="${o[0]}" class="${o[0]===cur?'on':''}">${o[1]}</button>`).join('')}</div>`;
+const optHTML=(o,cur)=>Object.entries(o).map(([v,l])=>`<option value="${v}"${v===cur?' selected':''}>${l}</option>`).join('');
+function renderConsole(){
+  $('#content').innerHTML=`<div class="wrap">
+    <div class="page-head"><h2>Console</h2><p>Preferences for this admin console — yours and your team's. Separate from store settings; new console options will keep landing here.</p></div>
+    <div class="sec-title">Appearance · theme</div>
+    <div class="theme-grid">
+      ${THEMES.map(t=>`<div class="theme-card${t[0]===theme?' on':''}" data-t="${t[0]}">${tpv(t)}<div class="tcb"><span class="popsw" style="background:${t[2]}"></span><b>${t[1]}</b><span class="ck2">${ic(I.check)}</span></div></div>`).join('')}
+    </div>
+    <div class="sec-title">Console preferences</div>
+    <div class="card pad">
+      <div class="pref"><div class="pl"><b>Sidebar density</b><small>Spacing of the navigation</small></div>${segHTML([['comfortable','Comfortable'],['compact','Compact']],consolePrefs.density,'density')}</div>
+      <div class="pref"><div class="pl"><b>Default landing page</b><small>Where the console opens</small></div><select class="inp" data-pref="landing">${optHTML({dash:'Dashboard',modules:'Modules',debug:'Debug & Monitor',sandbox:'Sandbox & Deploy'},consolePrefs.landing)}</select></div>
+      <div class="pref"><div class="pl"><b>Rows per page</b><small>For lists & tables</small></div><select class="inp" data-pref="perpage">${optHTML({'25':'25','50':'50','100':'100'},consolePrefs.perpage)}</select></div>
+      <div class="pref"><div class="pl"><b>Console language</b><small>Admin interface language</small></div><select class="inp" data-pref="lang">${optHTML({en:'English',ar:'العربية (RTL)'},consolePrefs.lang)}</select></div>
+      <div class="pref"><div class="pl"><b>Reduced motion</b><small>Minimise animations</small></div><div class="tog${consolePrefs.reduce?' on':''}" data-pref="reduce"></div></div>
+    </div>
+    <div class="banner" style="margin-top:18px">${ic('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>')}<div>These are console-only preferences. Storefront design lives in <b>K-Beauty Bliss Theme</b>; store configuration lives in <b>Settings</b>.</div></div>
+  </div>`;
+  $$('#content .theme-card').forEach(c=>c.onclick=()=>setTheme(c.dataset.t));
+  $$('#content .seg button').forEach(b=>b.onclick=()=>{const sg=b.closest('.seg');$$('button',sg).forEach(x=>x.classList.remove('on'));b.classList.add('on');consolePrefs[sg.dataset.pref]=b.dataset.v;toast('Saved (preview)');});
+  $$('#content .tog[data-pref]').forEach(t=>t.onclick=()=>{t.classList.toggle('on');consolePrefs[t.dataset.pref]=t.classList.contains('on');toast('Saved (preview)');});
+  $$('#content select.inp').forEach(s=>s.onchange=()=>{consolePrefs[s.dataset.pref]=s.value;toast('Saved (preview)');});
+}
+
+$('.side-pin .nav-item').onclick=()=>go('console');
+buildNav();go('dash');
+</script>
+</body>
+</html>

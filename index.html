@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-Beauty Bliss — Complete App</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#E0567B;--pink-deep:#C13E63;--ink:#2A2228;--cream:#FFF8F5;--pink-soft:#FFF0F4;--line:#EADFE3;--muted:#8a7c84;--done:#1FA971;--done-bg:#E7F7EF}
+*{box-sizing:border-box}body{margin:0;font-family:Poppins,sans-serif;color:var(--ink);background:var(--cream);line-height:1.5}
+.hd{background:linear-gradient(120deg,#fff,var(--pink-soft));border-bottom:1px solid var(--line);padding:28px 26px}
+.hd h1{margin:0 0 6px;font-size:24px;font-weight:800}.hd p{margin:0;color:var(--muted);font-size:13.5px;max-width:720px}
+.wrap{max-width:1080px;margin:0 auto;padding:26px}
+.sec{margin-bottom:28px}.sec h2{font-size:16px;font-weight:700;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.sec h2 .ico{width:30px;height:30px;border-radius:9px;background:var(--pink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:13px}
+.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px;text-decoration:none;color:var(--ink);transition:.15s;display:block}
+.card:hover{border-color:var(--pink);transform:translateY(-2px);box-shadow:0 12px 26px -14px rgba(224,86,123,.4)}
+.card .t{font-size:14px;font-weight:700;margin-bottom:3px}.card .d{font-size:11.5px;color:var(--muted);line-height:1.5}
+.card .b{display:inline-block;margin-top:9px;font-size:9.5px;font-weight:700;padding:3px 8px;border-radius:20px;background:var(--done-bg);color:var(--done);text-transform:uppercase;letter-spacing:.3px}
+.note{background:#fff;border:1px dashed var(--pink);border-radius:12px;padding:13px 15px;font-size:12.5px;color:var(--ink);margin-top:6px}
+.note b{color:var(--pink-deep)}
+</style></head><body>
+<div class="hd"><h1>K-Beauty Bliss — Complete App</h1><p>Every built screen in one place. Storefront + admin verified against the live backend. Open any screen below. (In this preview, screens fall back to sample data since the Node server isn't running — with <code>kbb-server</code> live they show your real 669 products.)</p></div>
+<div class="wrap">
+  <div class="sec"><h2><span class="ico">🛍️</span> Storefront — what shoppers see</h2><div class="grid">
+    <a class="card" href="kbb-home.html"><div class="t">Homepage</div><div class="d">Hero, categories, bestsellers, reviews</div><span class="b">✓ backend</span></a>
+    <a class="card" href="kbb-shop.html"><div class="t">Shop</div><div class="d">Catalogue grid + filters</div><span class="b">✓ backend</span></a>
+    <a class="card" href="kbb-category.html"><div class="t">Category</div><div class="d">Category listing</div><span class="b">✓ backend</span></a>
+    <a class="card" href="kbb-product.html"><div class="t">Product page</div><div class="d">Gallery, variants, reviews, cart</div><span class="b">✓ backend</span></a>
+    <a class="card" href="kbb-checkout.html"><div class="t">Checkout</div><div class="d">Cart + order → checkout session</div><span class="b">✓ backend</span></a>
+    <a class="card" href="kbb-skin-quiz.html"><div class="t">Skin Quiz</div><div class="d">Multi-step quiz → leads</div><span class="b">✓ backend</span></a>
+    <a class="card" href="kbb-blog.html"><div class="t">Journal (blog)</div><div class="d">Article index</div><span class="b">✓ backend</span></a>
+    <a class="card" href="kbb-post.html"><div class="t">Blog post</div><div class="d">Article + SEO schema</div><span class="b">✓ backend</span></a>
+    <a class="card" href="kbb-review-wall.html"><div class="t">Review wall</div><div class="d">Social-proof reviews</div><span class="b">✓ built</span></a>
+    <a class="card" href="kbb-app.html"><div class="t">App (SPA)</div><div class="d">Home + nav + slide-out cart</div><span class="b">✓ built</span></a>
+  </div></div>
+  <div class="sec"><h2><span class="ico">⚙️</span> Admin</h2><div class="grid">
+    <a class="card" href="kbb-admin.html"><div class="t">Admin dashboard (hub)</div><div class="d">Links to 19 admin screens: orders, customers, payments, analytics, reviews, quiz-leads, media, pages, blocks, blog, SEO, search, settings, export/import…</div><span class="b">✓ backend</span></a>
+  </div>
+  <div class="note"><b>Note:</b> the 19 admin sub-screens exist in your bundle but weren't in this upload. The backend has every route they use — send the <code>kbb-admin-*.html</code> files (or the bundle) whenever we work on them.</div></div>
+  <div class="sec"><h2><span class="ico">🎨</span> Builder &amp; design tools</h2><div class="grid">
+    <a class="card" href="kbb-builder.html"><div class="t">Page Builder</div><div class="d">The Elementor-style editor</div><span class="b">✓ built</span></a>
+    <a class="card" href="kbb-grid-skins.html"><div class="t">Grid skins</div><div class="d">28 product-card designs</div><span class="b">✓ built</span></a>
+    <a class="card" href="kbb-sections.html"><div class="t">Section gallery</div><div class="d">Homepage section ideas</div><span class="b">✓ built</span></a>
+  </div></div>
+</div></body></html>

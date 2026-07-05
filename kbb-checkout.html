@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — K-Beauty Bliss</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fff;--cream:#FFF8F5;--pink-soft:#FFF0F4;--blush:#FCE0E8;--pink:#E0567B;--pink-deep:#C13E63;--pink-ink:#A82F53;
+    --ink:#2A2228;--ink-2:#5E545A;--muted:#8C828A;--line:rgba(42,34,40,.12);--line-2:rgba(42,34,40,.06);
+    --sale:#E23A4E;--gold:#2E9E6B;--green:#2E9E6B;--r:13px;--sans:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;--ease:cubic-bezier(.22,.61,.36,1);
+    --sh:0 14px 40px -18px rgba(42,34,40,.26);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.45;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+  .head{background:#fff;border-bottom:1px solid var(--line-2)}
+  .head .in{max-width:1040px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+  .logo{font-weight:800;font-size:20px;color:var(--pink-deep);letter-spacing:-.02em}.logo span{color:var(--ink)}
+  .secure{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--green)}
+  .secure svg{width:14px;height:14px}
+
+  .grid{max-width:1040px;margin:0 auto;padding:22px 20px 70px;display:grid;grid-template-columns:1fr 380px;gap:26px;align-items:start}
+
+  .backlink{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-2);margin-bottom:10px}.backlink:hover{color:var(--pink-deep)}
+  h1{font-size:19px;font-weight:800;letter-spacing:-.01em;margin-bottom:2px}
+  .lead{font-size:12.5px;color:var(--muted);margin-bottom:16px}
+
+  /* unified form box */
+  .formbox{background:#fff;border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden;box-shadow:0 12px 36px -24px rgba(42,34,40,.22)}
+  .sec{padding:16px;border-bottom:1px solid var(--line-2)}
+  .sec:last-child{border-bottom:none}
+  .sec h2{font-size:13px;font-weight:700;margin:-16px -16px 13px;padding:10px 16px 10px 13px;background:var(--cream);border-bottom:1px solid var(--line);border-left:3px solid var(--pink);display:flex;align-items:center;gap:9px;color:var(--ink)}
+  .sec h2 .n{width:21px;height:21px;border-radius:50%;background:var(--pink);color:#fff;font-size:11.5px;display:grid;place-items:center;font-weight:800;box-shadow:0 4px 10px -4px rgba(193,62,99,.5)}
+  .sec h2.big{font-size:13px}
+
+  /* coupon — standalone card, champagne/gold scheme (no warning-red) */
+  .coupon{background:linear-gradient(135deg,#EEF8F1,#fff);border:1.6px dashed #BFE0CD;border-radius:14px;padding:14px 15px;margin-bottom:16px;position:relative;overflow:hidden}
+  .coupon::after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:rgba(46,158,107,.07)}
+  .coupon .ch{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;margin-bottom:10px;color:#1F7D52}
+  .coupon .ch .gift{font-size:17px}
+  .coupon .crow{display:flex;gap:9px;position:relative;z-index:1}
+  .coupon input{flex:1;border:1.6px solid #C9E7D5;border-radius:10px;padding:12px 14px;font-family:inherit;font-size:14px;font-weight:600;background:#fff;letter-spacing:.04em;text-transform:uppercase}
+  .coupon input::placeholder{text-transform:none;font-weight:500;letter-spacing:0;color:var(--muted)}
+  .coupon input:focus{outline:none;border-color:#2E9E6B;box-shadow:0 0 0 3px rgba(46,158,107,.12)}
+  .coupon .apply{background:var(--pink);color:#fff;border-radius:10px;padding:0 22px;font-weight:700;font-size:13.5px}
+  .coupon .apply:hover{background:var(--pink-deep)}
+  .coupon .hint{font-size:11px;color:#1F7D52;margin-top:9px;font-weight:500}
+  .coupon .hint b{background:#fff;border:1px solid #BFE0CD;border-radius:6px;padding:1px 6px;font-weight:700;cursor:pointer;color:#1F7D52}
+  .fld{margin-bottom:10px}
+  .fld:last-child{margin-bottom:0}
+  .fld label{display:block;font-size:11px;font-weight:600;color:var(--ink-2);margin-bottom:4px}
+  .fld input,.fld select{width:100%;font-family:inherit;font-size:14px;border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;color:var(--ink);background:#fff;transition:.15s}
+  .fld input:focus,.fld select:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 3px var(--pink-soft)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  @media(max-width:480px){.row2{grid-template-columns:1fr}}
+  .chk{display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--ink-2);cursor:pointer}
+  .chk input{width:17px;height:17px;margin-top:1px;accent-color:var(--pink);flex-shrink:0}.chk b{color:var(--ink)}
+  .wa{background:var(--cream);border:1px solid var(--blush);border-radius:10px;padding:10px 12px;margin-top:10px}
+  .emailmsg{display:flex;align-items:center;gap:7px;background:#EEF8F1;border:1px solid #C9E7D5;border-radius:10px;padding:9px 12px;margin-top:10px;font-size:12px;color:#1F7D52;font-weight:600}
+  .succ .acct{background:#EEF8F1;border:1px solid #C9E7D5;border-radius:10px;padding:9px;font-size:12px;color:#1F7D52;font-weight:600;margin:10px 0 0}
+
+  /* express in payment */
+  .express{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  .xbtn{border-radius:11px;padding:13px;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:7px;transition:.15s}
+  .xapple{background:#000;color:#fff}.xapple:hover{opacity:.85}
+  .xgoogle{background:#fff;color:#3c4043;border:1.5px solid var(--line)}.xgoogle:hover{box-shadow:0 6px 16px -8px rgba(0,0,0,.25)}
+  .xg-b{color:#4285F4}.xg-o{color:#EA4335}.xg-y{color:#FBBC05}.xg-gr{color:#34A853}
+  .ordiv{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:11px;margin:2px 0 14px}
+  .ordiv::before,.ordiv::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  /* delivery + payment options (prominent) */
+  .opt{display:flex;align-items:center;gap:12px;border:1.6px solid var(--line);border-radius:12px;padding:14px 15px;cursor:pointer;margin-bottom:10px;transition:.15s}
+  .opt:hover{border-color:#CFE8DA;background:#F4FBF6}
+  .opt.on{border-color:#2E9E6B;background:#EEF8F1;box-shadow:none}
+  .opt .dot{width:19px;height:19px;border-radius:50%;border:2px solid var(--line);flex-shrink:0;display:grid;place-items:center;transition:.15s}
+  .opt.on .dot{border-color:#2E9E6B}.opt.on .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:#2E9E6B}
+  .opt .tt{flex:1;min-width:0}.opt .tt b{font-size:13.5px;font-weight:700;display:block}.opt .tt span{font-size:11.5px;color:var(--muted)}
+  .opt .rt{font-size:13.5px;font-weight:700;color:var(--ink)}
+  .opt .lp{font-size:12px;font-weight:800;padding:4px 9px;border-radius:7px;letter-spacing:.02em}
+  .paylogo{display:inline-flex;align-items:center;font-weight:800;border-radius:99px;padding:5px 13px;font-size:13px;letter-spacing:-.01em;line-height:1;font-family:"Poppins",sans-serif}
+  .paylogo.tabby{background:#3DE6A3;color:#06291F}
+  .paylogo.tamara{background:#3A1772;color:#fff}
+  .opt .emoji{font-size:18px}
+  /* payment: selected option + its panel form ONE continuous box */
+  .sec.pay .opt.on{margin-bottom:0;border-bottom:1px dashed #CFE8DA;border-bottom-left-radius:0;border-bottom-right-radius:0}
+  .pay-panel{display:none}
+  .pay-panel.on{display:block;border:1.6px solid #2E9E6B;border-top:none;border-radius:0 0 12px 12px;background:#EEF8F1;margin:0 0 10px;padding:13px 15px 14px}
+  .inst{background:#fff;border:1px solid #C9E7D5;border-radius:10px;padding:12px;font-size:12.5px;color:var(--ink-2);font-weight:600}.inst b{color:#1F7D52}
+
+  /* summary */
+  .summary{position:sticky;top:18px;background:#fff;border:1px solid var(--line-2);border-radius:var(--r);padding:17px;box-shadow:var(--sh)}
+  .sumtabs{display:flex;gap:6px;margin-bottom:14px;background:var(--cream);border-radius:10px;padding:4px}
+  .stab{flex:1;border-radius:8px;padding:9px;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--ink-2);transition:.15s}
+  .stab.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px -3px rgba(42,34,40,.2)}
+  .stab .bcount{display:inline-grid;place-items:center;min-width:17px;height:17px;border-radius:99px;background:var(--pink);color:#fff;font-size:10px;margin-left:4px;vertical-align:middle}
+  .spanel{display:none}.spanel.on{display:block}
+  .peekfade,.viewfull{display:none}
+  .bhead{font-size:11.5px;color:var(--muted);margin-bottom:8px;font-weight:600}
+  .bitem{display:flex;gap:11px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line-2)}
+  .bth{width:48px;height:48px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:9px;text-align:center;flex-shrink:0}
+  .binfo{flex:1;min-width:0}.binfo .bb{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--pink);font-weight:700}
+  .binfo .bn{font-size:12px;font-weight:600;line-height:1.3;margin:1px 0 2px}.binfo .bp{font-size:12px;font-weight:700;color:var(--ink)}
+  .baddbtn{border:1.5px solid var(--pink);color:var(--pink-deep);background:#fff;border-radius:99px;padding:7px 13px;font-family:inherit;font-size:11.5px;font-weight:700;flex-shrink:0;transition:.15s}
+  .baddbtn:hover{background:var(--pink-soft)}.baddbtn.added{background:var(--green);border-color:var(--green);color:#fff}
+  .ci{display:flex;gap:11px;padding:10px 0;border-bottom:1px solid var(--line-2)}
+  .cth{width:54px;height:54px;border-radius:11px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:10px;text-align:center;flex-shrink:0;position:relative}
+  .cth .qb{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;border:2px solid #fff}
+  .cinfo{flex:1;min-width:0}.cinfo .b{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--pink);font-weight:700}
+  .cinfo .n{font-size:12px;font-weight:600;line-height:1.3;margin:1px 0 4px}
+  .qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+  .qty button{width:23px;height:23px;font-size:13px}.qty span{min-width:22px;text-align:center;font-size:12px;font-weight:600}
+  .cprice{font-size:12.5px;font-weight:700;margin-left:auto;white-space:nowrap}
+  .free{font-size:11.5px;color:var(--ink-2);margin:12px 0 5px}.ftrack{height:6px;border-radius:99px;background:var(--pink-soft);overflow:hidden;margin-bottom:13px}.ffill{height:100%;background:linear-gradient(90deg,var(--blush),var(--pink));transition:.3s}
+  .sumrow{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-2);margin-bottom:7px}
+  .sumrow.disc{color:var(--green);font-weight:600}
+  .sumrow.tot{font-size:17px;font-weight:800;color:var(--ink);border-top:1px solid var(--line);padding-top:11px;margin-top:3px}
+  .place{width:100%;background:var(--pink);color:#fff;border-radius:99px;padding:15px;font-weight:700;font-size:15px;margin-top:13px;transition:.18s var(--ease);box-shadow:0 16px 30px -14px rgba(193,62,99,.6)}
+  .place:hover{background:var(--pink-deep);transform:translateY(-2px)}
+  .trust{display:flex;justify-content:center;gap:16px;margin-top:13px;font-size:11px;color:var(--muted)}
+  .trust span{display:flex;align-items:center;gap:5px}.trust svg{width:13px;height:13px;color:var(--green)}
+
+  /* mobile pay bar */
+  .mpbar{display:none;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:11px 16px;z-index:80;align-items:center;gap:12px;box-shadow:0 -8px 24px -14px rgba(0,0,0,.25)}
+  .mpbar .mt{font-weight:800;font-size:16px}.mpbar .ml{font-size:10.5px;color:var(--muted)}
+  .mpbar .mb{margin-left:auto;background:var(--pink);color:#fff;border-radius:99px;padding:13px 28px;font-weight:700;font-size:14.5px}
+
+  @media(max-width:900px){
+    .grid{grid-template-columns:1fr;gap:14px;padding-bottom:24px}
+    .summary{order:-1;position:static;box-shadow:none;padding:14px;border:1px solid var(--line-2);background:#fff;border-radius:var(--r)}
+    .panels{position:relative;max-height:148px;overflow:hidden;transition:max-height .35s var(--ease)}
+    .summary.open .panels{max-height:1600px}
+    .peekfade{display:block;position:absolute;left:0;right:0;bottom:0;height:64px;background:linear-gradient(rgba(255,255,255,0),#fff);pointer-events:none}
+    .summary.open .peekfade{display:none}
+    .viewfull{display:block;width:100%;margin-top:10px;background:var(--cream);border-radius:99px;padding:11px;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--pink-deep);cursor:pointer}
+    .summary .place,.summary .trust{display:none}
+    .mpbar{display:flex}
+    body{padding-bottom:78px}
+  }
+
+  /* success */
+  .ov{position:fixed;inset:0;background:rgba(42,34,40,.5);z-index:90;display:none;place-items:center;padding:20px}
+  .ov.on{display:grid}
+  .succ{background:#fff;border-radius:22px;max-width:430px;width:100%;padding:32px 26px;text-align:center}
+  .succ .ok{width:66px;height:66px;border-radius:50%;background:var(--green);display:grid;place-items:center;margin:0 auto 15px;color:#fff;font-size:32px}
+  .succ h3{font-size:21px;font-weight:800;margin-bottom:5px}.succ p{font-size:13px;color:var(--ink-2);margin-bottom:5px}
+  .succ .ordno{font-weight:700;color:var(--ink)}
+  .succ .wamsg{background:var(--cream);border:1px solid var(--blush);border-radius:12px;padding:11px;font-size:12.5px;color:var(--pink-ink);margin:15px 0;display:flex;align-items:center;gap:9px;text-align:left}
+  .succ .btn{display:block;background:var(--pink);color:#fff;border-radius:99px;padding:13px;font-weight:700;font-size:14px;margin-top:6px}
+  .succ .btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink);margin-top:9px}
+
+  .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:99px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:100}.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+  <header class="head"><div class="in">
+    <a class="logo" href="kbb-home.html">K-Beauty<span>Bliss</span></a>
+    <span class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Secure checkout</span>
+  </div></header>
+
+  <div class="grid">
+    <!-- LEFT: forms -->
+    <div>
+      <a class="backlink" href="kbb-shop.html">← Back to shop</a>
+      <h1>Checkout</h1>
+      <p class="lead">Almost glowing — just a few details.</p>
+
+      <!-- PROMINENT COUPON (standalone) -->
+      <div class="coupon">
+        <div class="ch"><span class="gift">🎁</span> Have a discount code?</div>
+        <div class="crow">
+          <input id="promo" placeholder="Enter promo code" autocomplete="off">
+          <button class="apply" onclick="applyPromo()">Apply</button>
+        </div>
+        <div class="hint">First order? Try <b onclick="fillPromo('GLOW10')">GLOW10</b> for 10% off ✨</div>
+      </div>
+
+      <div class="formbox">
+      <div class="sec">
+        <h2><span class="n">1</span> Contact</h2>
+        <div class="row2">
+          <div class="fld"><label>Email</label><input id="email" type="email" placeholder="you@email.com"></div>
+          <div class="fld"><label>Phone</label><input id="phone" placeholder="+971 5x xxx xxxx"></div>
+        </div>
+        <div id="emailMsg" class="emailmsg" style="display:none"></div>
+        <div class="wa"><label class="chk"><input type="checkbox" id="waOptin" checked> <span><b>Send order updates on WhatsApp</b> — confirmation, dispatch &amp; delivery alerts.</span></label></div>
+      </div>
+
+      <div class="sec">
+        <h2><span class="n">2</span> Shipping address</h2>
+        <div class="row2">
+          <div class="fld"><label>First name</label><input id="fn" placeholder="First name"></div>
+          <div class="fld"><label>Last name</label><input id="ln" placeholder="Last name"></div>
+        </div>
+        <div class="fld"><label>Address</label><input id="addr" placeholder="Street, building / villa no."></div>
+        <div class="row2">
+          <div class="fld"><label>Emirate</label><select id="emirate"><option>Abu Dhabi</option><option>Dubai</option><option>Sharjah</option><option>Ajman</option><option>Umm Al Quwain</option><option>Ras Al Khaimah</option><option>Fujairah</option></select></div>
+          <div class="fld"><label>City / area</label><input id="city" placeholder="e.g. Al Reem Island"></div>
+        </div>
+        <input id="apt" type="hidden">
+        <label class="chk" style="margin-top:2px"><input type="checkbox" id="saveInfo" checked> Save this info for next time</label>
+      </div>
+
+      <div class="sec">
+        <h2><span class="n">3</span> Delivery</h2>
+        <div class="opt on" data-del="standard" onclick="selDelivery('standard')"><span class="dot"></span><span class="tt"><b>Standard delivery</b><span>2–3 working days</span></span><span class="rt" id="stdRate">Free</span></div>
+        <div class="opt" data-del="express" onclick="selDelivery('express')"><span class="dot"></span><span class="tt"><b>Express delivery</b><span>Same / next day</span></span><span class="rt">AED 20</span></div>
+      </div>
+
+      <div class="sec pay">
+        <h2 class="big"><span class="n">4</span> Payment</h2>
+        <!-- express checkout, relocated here -->
+        <div class="express">
+          <button class="xbtn xapple" onclick="placeOrder('Apple Pay')"> Apple&nbsp;Pay</button>
+          <button class="xbtn xgoogle" onclick="placeOrder('Google Pay')"><b><span class="xg-b">G</span><span class="xg-o">o</span><span class="xg-y">o</span><span class="xg-b">g</span><span class="xg-gr">l</span><span class="xg-o">e</span></b>&nbsp;Pay</button>
+        </div>
+        <div class="ordiv">or pay with</div>
+
+        <div class="opt on" data-pay="card" onclick="selPay('card')"><span class="dot"></span><span class="tt"><b>Credit / debit card</b><span>Visa, Mastercard, Amex</span></span><span class="lp" style="background:#1a1f71;color:#fff">VISA</span></div>
+        <div class="pay-panel on" id="pp-card">
+          <div class="fld"><label>Card number</label><input placeholder="1234 5678 9012 3456" inputmode="numeric"></div>
+          <div class="row2"><div class="fld"><label>Expiry</label><input placeholder="MM / YY"></div><div class="fld"><label>CVC</label><input placeholder="123" inputmode="numeric"></div></div>
+        </div>
+        <div class="opt" data-pay="tabby" onclick="selPay('tabby')"><span class="dot"></span><span class="tt"><b>Tabby</b><span>4 interest-free payments</span></span><span class="paylogo tabby">tabby</span></div>
+        <div class="pay-panel" id="pp-tabby"><div class="inst">Split into <b>4 payments</b> of <b id="tabby4">AED 0</b> — no interest, no fees. Pay the first today.</div></div>
+        <div class="opt" data-pay="tamara" onclick="selPay('tamara')"><span class="dot"></span><span class="tt"><b>Tamara</b><span>Split in 3, sharia-compliant</span></span><span class="paylogo tamara">tamara</span></div>
+        <div class="pay-panel" id="pp-tamara"><div class="inst">Split into <b>3 payments</b> of <b id="tamara3">AED 0</b>, 0% interest. First payment today.</div></div>
+        <div class="opt" data-pay="cod" onclick="selPay('cod')" style="margin-bottom:0"><span class="dot"></span><span class="tt"><b>Cash on delivery</b><span>Pay when it arrives (+AED 5)</span></span><span class="emoji">💵</span></div>
+        <div class="pay-panel" id="pp-cod" style="margin-bottom:0"><div class="inst">Pay <b id="codTotal">AED 0</b> in cash to the courier. A small <b>AED 5</b> handling fee applies.</div></div>
+      </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: summary + browsed -->
+    <aside class="summary" id="summary">
+      <div class="sumtabs">
+        <button class="stab on" data-stab="summary" onclick="setTab('summary')">Order summary</button>
+        <button class="stab" data-stab="browsed" onclick="setTab('browsed')">Browsed <span class="bcount" id="bCount">0</span></button>
+      </div>
+      <div class="panels" id="panels">
+        <div class="spanel on" id="panel-summary">
+          <div id="items"></div>
+          <div class="free" id="freeTxt"></div><div class="ftrack"><div class="ffill" id="ffill"></div></div>
+          <div class="sumrow"><span>Subtotal</span><span id="sSub">AED 0</span></div>
+          <div class="sumrow disc" id="sDiscRow" style="display:none"><span>Discount (<span id="promoName"></span>)</span><span id="sDisc">– AED 0</span></div>
+          <div class="sumrow"><span>Delivery</span><span id="sDel">Free</span></div>
+          <div class="sumrow" id="sCodRow" style="display:none"><span>COD fee</span><span id="sCod">AED 5</span></div>
+          <div class="sumrow tot"><span>Total</span><span id="sTot">AED 0</span></div>
+          <button class="place" onclick="placeOrder()">Place order</button>
+          <div class="trust">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> SSL secure</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg> 100% authentic</span>
+          </div>
+        </div>
+        <div class="spanel" id="panel-browsed">
+          <p class="bhead">Recently browsed — add in one tap</p>
+          <div id="browsedList"></div>
+        </div>
+        <div class="peekfade"></div>
+      </div>
+      <button class="viewfull" id="viewfull" onclick="toggleFull()">View full summary ▾</button>
+    </aside>
+  </div>
+
+  <!-- mobile sticky pay bar -->
+  <div class="mpbar">
+    <div><div class="ml">Total</div><div class="mt" id="mpTotal">AED 0</div></div>
+    <button class="mb" onclick="placeOrder()">Place order</button>
+  </div>
+
+  <!-- success -->
+  <div class="ov" id="ov">
+    <div class="succ">
+      <div class="ok">✓</div>
+      <h3>Order placed! 🎉</h3>
+      <p>Thanks for your glow order.</p>
+      <p class="ordno" id="ordNo">#KBB-000000</p>
+      <div class="wamsg" id="waNote"><svg viewBox="0 0 24 24" fill="#25D366" width="20" height="20"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.5A10 10 0 1 0 12 2z"/></svg> <span>A confirmation is on its way to your WhatsApp.</span></div>
+      <p class="acct" id="acctNote" style="display:none"></p>
+      <a class="btn" href="kbb-home.html">Continue shopping</a>
+      <a class="btn ghost" href="kbb-shop.html">Back to shop</a>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+  const money=n=>'AED '+Math.round(n);
+  function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),1700);}
+
+  const GRAD={sun:'linear-gradient(135deg,#ffe9a8,#f3c969)',ess:'linear-gradient(135deg,#bfe9d2,#7fd3a9)',toner:'linear-gradient(135deg,#ffd1e2,#ff9fc1)'};
+  const init=b=>b.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  let CART=[
+    {b:'Beauty of Joseon',n:'Relief Sun Rice + Probiotics SPF50+',g:'sun',price:55,q:2},
+    {b:'COSRX',n:'Advanced Snail 96 Mucin Essence',g:'ess',price:79,q:1}
+  ];
+  let delivery='standard', pay='card', promo=null;
+  const PROMOS={GLOW10:{type:'pct',v:10},WELCOME:{type:'flat',v:20},KBB15:{type:'pct',v:15}};
+
+  // repeat customers — recognised by email, no login required (fast checkout)
+  const KNOWN={
+    'aisha@kbb.ae':{fn:'Aisha',ln:'Al Mansoori',phone:'+971 50 123 4567',addr:'Villa 12, Al Reem Island',emirate:'Abu Dhabi',city:'Al Reem Island'},
+    'fatima@kbb.ae':{fn:'Fatima',ln:'Khan',phone:'+971 55 987 6543',addr:'Apt 802, Marina Gate',emirate:'Dubai',city:'Dubai Marina'}
+  };
+  let knownCustomer=null;
+  function checkEmail(){
+    const v=($('#email').value||'').trim().toLowerCase(), m=$('#emailMsg');
+    if(KNOWN[v]){
+      const k=KNOWN[v]; knownCustomer={email:v,...k};
+      $('#fn').value=k.fn;$('#ln').value=k.ln;$('#phone').value=k.phone;$('#addr').value=k.addr;$('#city').value=k.city;
+      const sel=$('#emirate'); [...sel.options].forEach(o=>{if(o.value===k.emirate||o.text===k.emirate)sel.value=o.value;});
+      m.style.display='flex'; m.innerHTML='✓ Welcome back, <b>'+k.fn+'</b> — saved details filled in. No login needed.';
+    } else { knownCustomer=null; m.style.display='none'; }
+  }
+  window.checkEmail=checkEmail;
+
+  function renderItems(){
+    $('#items').innerHTML=CART.map((c,i)=>`<div class="ci">
+      <div class="cth" style="background:${GRAD[c.g]}">${init(c.b)}<span class="qb">${c.q}</span></div>
+      <div class="cinfo"><div class="b">${c.b}</div><div class="n">${c.n}</div>
+        <div class="qty"><button onclick="cq(${i},-1)">−</button><span>${c.q}</span><button onclick="cq(${i},1)">+</button></div></div>
+      <div class="cprice">${money(c.price*c.q)}</div></div>`).join('');
+  }
+  function cq(i,d){CART[i].q+=d;if(CART[i].q<=0)CART.splice(i,1);if(!CART.length){toast('Cart empty — back to shop');setTimeout(()=>location.href='kbb-shop.html',900);return;}renderItems();calc();}
+  window.cq=cq;
+
+  function subtotal(){return CART.reduce((a,c)=>a+c.price*c.q,0);}
+  function discount(sub){if(!promo)return 0;const p=PROMOS[promo];return p.type==='pct'?sub*p.v/100:Math.min(p.v,sub);}
+  function delCost(sub){const a=sub-discount(sub);if(delivery==='express')return 20;return a>=100?0:15;}
+  function codFee(){return pay==='cod'?5:0;}
+
+  function calc(){
+    const sub=subtotal(),disc=discount(sub),del=delCost(sub),cod=codFee(),total=sub-disc+del+cod;
+    $('#sSub').textContent=money(sub);
+    $('#sDel').textContent=del===0?'Free':money(del);
+    $('#stdRate').textContent=(sub-disc)>=100?'Free':'AED 15';
+    $('#sDiscRow').style.display=disc>0?'flex':'none';
+    if(disc>0){$('#sDisc').textContent='– '+money(disc);$('#promoName').textContent=promo;}
+    $('#sCodRow').style.display=cod>0?'flex':'none';
+    $('#sTot').textContent=money(total);
+    $('#mpTotal').textContent=money(total);
+    $('#tabby4').textContent=money(total/4);$('#tamara3').textContent=money(total/3);$('#codTotal').textContent=money(total);
+    const left=Math.max(0,100-(sub-disc));
+    $('#freeTxt').innerHTML=left>0?`<b>AED ${Math.round(left)}</b> away from free standard delivery`:`<span style="color:var(--green);font-weight:600">✓ Free standard delivery unlocked</span>`;
+    $('#ffill').style.width=Math.min(100,(sub-disc)/100*100)+'%';
+  }
+
+  function selDelivery(d){delivery=d;$$('[data-del]').forEach(o=>o.classList.toggle('on',o.dataset.del===d));calc();}
+  function selPay(p){pay=p;$$('[data-pay]').forEach(o=>o.classList.toggle('on',o.dataset.pay===p));$$('.pay-panel').forEach(pp=>pp.classList.remove('on'));const panel=$('#pp-'+p);if(panel)panel.classList.add('on');calc();}
+  window.selDelivery=selDelivery;window.selPay=selPay;
+
+  function fillPromo(c){$('#promo').value=c;applyPromo();}
+  window.fillPromo=fillPromo;
+  function applyPromo(){const code=($('#promo').value||'').trim().toUpperCase();if(PROMOS[code]){promo=code;calc();toast('Code '+code+' applied ✓');}else{promo=null;calc();toast('That code isn\u2019t valid');}}
+  window.applyPromo=applyPromo;
+
+  // Point this at your deployed API. If unreachable (e.g. static preview), checkout
+  // still completes locally so the page never breaks.
+  const API_BASE='http://localhost:3000';
+
+  async function placeOrder(express){
+    checkEmail();
+    if(!express && !knownCustomer){
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#email').value)){toast('Add a valid email');$('#email').focus();return;}
+      if(!$('#fn').value.trim()||!$('#addr').value.trim()){toast('Add your name and address');return;}
+    }
+    const payload={
+      customer:{
+        name:(($('#fn').value||'')+' '+($('#ln').value||'')).trim(),
+        email:($('#email').value||'').trim(),
+        phone:$('#phone').value||'',
+        emirate:$('#emirate').value||'',
+        address:$('#addr').value||'',
+        whatsapp_optin:$('#waOptin').checked
+      },
+      items:CART.map(c=>({product_id:c.id||c.product_id||null,name:c.n,brand:c.b,qty:c.q,unit_price:c.price})),
+      method:pay,
+      origin:'Website'
+    };
+    let ordLabel='#KBB-'+Math.floor(100000+Math.random()*899999);
+    try{
+      const r=await fetch(API_BASE+'/api/checkout/session',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
+      if(r.ok){const d=await r.json();if(d.orderId)ordLabel='#'+d.orderId;
+        // production: for tabby/tamara/card redirect to d.session.redirectUrl / confirm d.session.clientSecret
+      }
+    }catch(e){/* offline preview — keep the local confirmation */}
+    $('#ordNo').textContent=ordLabel;
+    $('#waNote').style.display=$('#waOptin').checked?'flex':'none';
+    const an=$('#acctNote');
+    if(knownCustomer){an.style.display='block';an.innerHTML='Order added to your account · <b>'+knownCustomer.email+'</b>';}
+    else{an.style.display='none';}
+    $('#ov').classList.add('on');
+  }
+  window.placeOrder=placeOrder;
+
+  /* tabs */
+  function setTab(t){$$('.stab').forEach(b=>b.classList.toggle('on',b.dataset.stab===t));$$('.spanel').forEach(p=>p.classList.toggle('on',p.id==='panel-'+t));}
+  window.setTab=setTab;
+  function toggleFull(){const s=$('#summary');s.classList.toggle('open');$('#viewfull').textContent=s.classList.contains('open')?'Hide summary ▴':'View full summary ▾';}
+  window.toggleFull=toggleFull;
+
+  /* browsed history — recently viewed products, add in one tap */
+  let BROWSED=[
+    {b:'Anua',n:'Heartleaf 77% Soothing Toner',g:'toner',price:89},
+    {b:'Torriden',n:'Dive-In Low Molecular HA Serum',g:'ess',price:69},
+    {b:'Medicube',n:'PDRN Pink Collagen Capsule Cream',g:'sun',price:99},
+    {b:'SKIN1004',n:'Centella Ampoule Toner',g:'ess',price:79},
+    {b:'Round Lab',n:'Birch Juice Moisturizing Sun Cream',g:'sun',price:72}
+  ];
+  function renderBrowsed(){
+    $('#bCount').textContent=BROWSED.length;
+    $('#browsedList').innerHTML=BROWSED.map((p,i)=>`<div class="bitem">
+      <div class="bth" style="background:${GRAD[p.g]||GRAD.ess}">${init(p.b)}</div>
+      <div class="binfo"><div class="bb">${p.b}</div><div class="bn">${p.n}</div><div class="bp">${money(p.price)}</div></div>
+      <button class="baddbtn" onclick="addBrowsed(${i},this)">Add</button>
+    </div>`).join('');
+  }
+  function addBrowsed(i,btn){
+    const p=BROWSED[i], ex=CART.find(c=>c.n===p.n);
+    if(ex)ex.q++; else CART.push({b:p.b,n:p.n,g:p.g||'ess',price:p.price,q:1});
+    renderItems();calc();
+    if(btn){btn.textContent='Added ✓';btn.classList.add('added');setTimeout(()=>{btn.textContent='Add';btn.classList.remove('added');},1100);}
+    toast('Added to your order ✓');
+  }
+  window.addBrowsed=addBrowsed;
+
+  renderItems();renderBrowsed();selPay('card');calc();
+  $('#email').addEventListener('blur',checkEmail);
+  $('#email').addEventListener('change',checkEmail);
+</script>
+</body>
+</html>

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KBB · Homepage Section Options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff;--cream:#FFF8F5;--pink-soft:#FFF0F4;--blush:#FCE0E8;--pink:#E0567B;--pink-deep:#C13E63;
+  --pink-ink:#A82F53;--ink:#2A2228;--ink-2:#5E545A;--muted:#8C828A;--line:rgba(42,34,40,.10);
+  --line-2:rgba(42,34,40,.06);--gold:#BE8E2E;--green:#2E9E6B;--sale:#E23A4E;
+  --sans:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);--sh-s:0 2px 10px rgba(42,34,40,.06);--sh-m:0 14px 34px -12px rgba(168,47,83,.28);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--sans);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;line-height:1.5}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer;border:0;background:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--pink);color:#fff;font-weight:600;font-size:13.5px;padding:11px 20px;border-radius:99px;transition:.18s var(--ease)}
+.btn:hover{background:var(--pink-deep);transform:translateY(-1px);box-shadow:var(--sh-m)}
+.btn.sm{padding:8px 15px;font-size:12.5px}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--pink);color:var(--pink-deep);background:#fff}
+.btn.dark{background:var(--ink)}
+.btn.dark:hover{background:#000}
+
+/* ---- page intro ---- */
+.top{background:radial-gradient(120% 130% at 85% 0%,var(--blush),var(--pink-soft) 50%,var(--cream));border-bottom:1px solid var(--line-2)}
+.top-in{padding:46px 0 40px}
+.kicker{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--pink-deep);background:#fff;border:1px solid var(--blush);padding:7px 14px;border-radius:99px;margin-bottom:18px}
+.top h1{font-size:clamp(28px,4.4vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.top p{font-size:15px;color:var(--ink-2);margin-top:14px;max-width:620px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.fact{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:12.5px;font-weight:500;color:var(--ink-2)}
+.fact b{color:var(--ink);font-weight:700}
+
+/* ---- option frame ---- */
+.opt{padding:40px 0}
+.opt:nth-child(even){background:#fff}
+.opt-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:22px}
+.opt-no{flex-shrink:0;width:46px;height:46px;border-radius:13px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:.02em}
+.opt-meta h2{font-size:21px;font-weight:700;letter-spacing:-.02em}
+.opt-why{font-size:13px;color:var(--ink-2);margin-top:5px;max-width:680px;line-height:1.55}
+.opt-why b{color:var(--pink-ink);font-weight:600}
+.mock{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--sh-s)}
+.opt:nth-child(even) .mock{background:var(--cream)}
+.mh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.mh .t{font-size:18px;font-weight:700;letter-spacing:-.01em}
+.mh .t small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:2px;letter-spacing:0}
+.mh .more{font-size:12.5px;font-weight:600;color:var(--pink-deep)}
+
+/* product mini tile */
+.prow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:760px){.prow{grid-template-columns:repeat(2,1fr)}}
+.pcard{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;transition:.18s var(--ease)}
+.pcard:hover{transform:translateY(-3px);box-shadow:var(--sh-m);border-color:var(--blush)}
+.pthumb{aspect-ratio:1;display:grid;place-items:center;font-weight:800;font-size:24px;color:var(--pink);background:radial-gradient(120% 120% at 30% 20%,#fff,var(--blush));position:relative}
+.pthumb .badge{position:absolute;top:9px;left:9px;background:var(--sale);color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:99px}
+.pthumb .badge.hot{background:var(--ink)}
+.pthumb .badge.new{background:var(--green)}
+.pbody{padding:11px 12px 13px}
+.pbrand{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pink-ink)}
+.pname{font-size:12.5px;font-weight:600;line-height:1.3;margin:3px 0 7px;height:2.6em;overflow:hidden}
+.pmeta{display:flex;align-items:center;justify-content:space-between}
+.pprice{font-size:13px;font-weight:700}
+.pprice s{color:var(--muted);font-weight:400;font-size:11px;margin-left:4px}
+.prate{font-size:11px;color:var(--gold);font-weight:600}
+
+/* concern tiles */
+.concerns{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:760px){.concerns{grid-template-columns:repeat(2,1fr)}}
+.ctile{display:flex;flex-direction:column;align-items:center;gap:11px;text-align:center;border:1px solid var(--line);border-radius:16px;padding:20px 12px;background:#fff;transition:.18s var(--ease)}
+.ctile:hover{transform:translateY(-3px);box-shadow:var(--sh-m);border-color:var(--blush)}
+.cic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--pink-soft);color:var(--pink-deep)}
+.cic svg{width:26px;height:26px}
+.ctile .cn{font-size:13px;font-weight:600}
+.ctile .cc{font-size:11px;color:var(--muted)}
+
+/* quiz banner */
+.quiz{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;background:linear-gradient(120deg,var(--pink),var(--pink-deep));border-radius:20px;padding:30px;color:#fff;overflow:hidden;position:relative}
+@media(max-width:760px){.quiz{grid-template-columns:1fr;padding:24px}}
+.quiz h3{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.quiz p{font-size:13.5px;opacity:.92;margin-top:9px;max-width:380px}
+.qchips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.qchip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:12px;font-weight:600;padding:7px 13px;border-radius:99px;transition:.16s}
+.qchip:hover{background:#fff;color:var(--pink-deep)}
+.btn.qbtn{background:#fff;color:var(--pink-deep)}
+.btn.qbtn:hover{background:var(--ink);color:#fff}
+.qsteps{display:grid;gap:10px}
+.qstep{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:13px;padding:12px 14px}
+.qstep .qn{width:26px;height:26px;border-radius:50%;background:#fff;color:var(--pink-deep);font-weight:800;font-size:12px;display:grid;place-items:center;flex-shrink:0}
+.qstep span{font-size:12.5px;font-weight:500}
+
+/* routine stepper */
+.routine{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:stretch}
+@media(max-width:760px){.routine{grid-template-columns:repeat(2,1fr)}}
+.rstep{border:1px dashed var(--line);border-radius:14px;padding:13px;text-align:center;background:#fff;position:relative}
+.rstep .rn{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pink-deep)}
+.rthumb{aspect-ratio:1;border-radius:10px;margin:9px 0;display:grid;place-items:center;font-weight:800;color:var(--pink);background:radial-gradient(120% 120% at 30% 20%,#fff,var(--blush))}
+.rstep .rname{font-size:11.5px;font-weight:600;line-height:1.3}
+.rstep .rprice{font-size:11px;color:var(--ink-2);margin-top:3px}
+.routine-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.routine-foot .rsum{font-size:13px}
+.routine-foot .rsum b{font-size:18px}
+.routine-foot .rsum s{color:var(--muted);font-weight:400;margin-left:6px}
+.save-pill{background:var(--green);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;margin-left:8px}
+
+/* skin type pills */
+.types{display:flex;flex-wrap:wrap;gap:12px}
+.tpill{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:99px;padding:11px 18px;font-size:13.5px;font-weight:600;background:#fff;transition:.16s var(--ease)}
+.tpill:hover{border-color:var(--pink);color:var(--pink-deep);transform:translateY(-2px)}
+.tpill .td{width:11px;height:11px;border-radius:50%}
+
+/* climate cards */
+.climate{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.climate{grid-template-columns:1fr}}
+.clcard{border:1px solid var(--line);border-radius:16px;padding:20px;background:linear-gradient(135deg,#fff,var(--pink-soft))}
+.clic{width:42px;height:42px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--pink-deep);margin-bottom:12px;box-shadow:var(--sh-s)}
+.clic svg{width:23px;height:23px}
+.clcard h4{font-size:14.5px;font-weight:700}
+.clcard p{font-size:12px;color:var(--ink-2);margin-top:5px;line-height:1.5}
+
+/* ingredient chips */
+.ings{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.ings{grid-template-columns:repeat(2,1fr)}}
+.ing{display:flex;align-items:center;gap:13px;border:1px solid var(--line);border-radius:14px;padding:13px 15px;background:#fff;transition:.16s var(--ease)}
+.ing:hover{border-color:var(--blush);transform:translateY(-2px);box-shadow:var(--sh-s)}
+.ing .iemoji{width:42px;height:42px;border-radius:11px;background:var(--pink-soft);display:grid;place-items:center;font-weight:800;color:var(--pink-deep);flex-shrink:0}
+.ing .iname{font-size:13.5px;font-weight:700}
+.ing .idesc{font-size:11px;color:var(--muted);margin-top:1px}
+
+/* social / viral */
+.ugc{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:6px}
+@media(max-width:760px){.ugc{grid-template-columns:repeat(3,1fr)}}
+.ugct{aspect-ratio:9/14;border-radius:12px;background:linear-gradient(160deg,var(--blush),var(--pink-soft));position:relative;overflow:hidden;display:grid;place-items:end center;padding-bottom:9px}
+.ugct .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center;color:var(--pink-deep)}
+.ugct .hand{font-size:10px;font-weight:700;color:var(--pink-ink);background:rgba(255,255,255,.85);padding:2px 8px;border-radius:99px}
+
+/* reviews wall */
+.rev-top{display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:16px}
+.opt:nth-child(even) .rev-top{background:#fff}
+.rev-big{font-size:40px;font-weight:800;line-height:1}
+.rev-stars{color:var(--gold);font-size:15px;letter-spacing:2px}
+.rev-sub{font-size:12px;color:var(--muted)}
+.rev-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.rev-cards{grid-template-columns:1fr}}
+.rcard{border:1px solid var(--line);border-radius:14px;padding:15px;background:#fff}
+.rcard .rh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.rav{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--pink-deep));color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px}
+.rcard .rn{font-size:12.5px;font-weight:700}
+.rcard .rv{font-size:10px;color:var(--green);font-weight:700}
+.rcard .rt{font-size:12.5px;color:var(--ink-2);line-height:1.55}
+.rcard .rstars{color:var(--gold);font-size:12px;margin-bottom:6px;letter-spacing:1px}
+
+/* perks */
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.perks{grid-template-columns:1fr}}
+.perk{border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center;background:#fff}
+.perk .pic{width:50px;height:50px;border-radius:14px;background:var(--pink-soft);color:var(--pink-deep);display:grid;place-items:center;margin:0 auto 12px}
+.perk .pic svg{width:25px;height:25px}
+.perk h4{font-size:14.5px;font-weight:700}
+.perk p{font-size:12px;color:var(--ink-2);margin-top:5px;line-height:1.5}
+
+/* value split */
+.value{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+@media(max-width:760px){.value{grid-template-columns:1fr}}
+.value .vbundles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.under54{background:linear-gradient(140deg,var(--ink),#43343c);border-radius:16px;padding:24px;color:#fff;display:flex;flex-direction:column;justify-content:center}
+.under54 .u-eye{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blush)}
+.under54 h3{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:6px 0 4px}
+.under54 p{font-size:12.5px;opacity:.85;margin-bottom:16px}
+
+/* editorial */
+.journal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.journal{grid-template-columns:1fr}}
+.jcard{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;transition:.18s var(--ease)}
+.jcard:hover{transform:translateY(-3px);box-shadow:var(--sh-m)}
+.jthumb{aspect-ratio:16/10;background:linear-gradient(135deg,var(--blush),var(--pink-soft));display:grid;place-items:center;color:var(--pink);font-weight:800}
+.jbody{padding:14px}
+.jtag{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pink-deep)}
+.jbody h4{font-size:14px;font-weight:700;line-height:1.35;margin:6px 0}
+.jbody p{font-size:11.5px;color:var(--muted)}
+
+/* seasonal */
+.season{background:linear-gradient(120deg,#1f1620,#3a2230);border-radius:20px;padding:34px;color:#fff;position:relative;overflow:hidden}
+.season .s-eye{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.season h3{font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.02em;margin:8px 0 6px}
+.season p{font-size:13px;opacity:.85;max-width:440px;margin-bottom:18px}
+.season .moon{position:absolute;right:6%;top:50%;transform:translateY(-50%);width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--gold),transparent 70%);opacity:.5;filter:blur(6px)}
+
+.foot{padding:40px 0 60px;text-align:center;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line)}
+.foot b{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap top-in">
+  <span class="kicker">Homepage section options · preview</span>
+  <h1>Pick the sections that<br>make K-Beauty Bliss convert.</h1>
+  <p>Ten ready-to-place homepage sections, each shaped by what beauty shoppers in the UAE &amp; GCC actually respond to. Browse them, then tell me the numbers you want and I'll build them into the live homepage.</p>
+  <div class="facts">
+    <div class="fact">Top concerns: <b>hydration · glow · even tone · SPF</b></div>
+    <div class="fact">Concern quizzes convert at <b>40–60%</b></div>
+    <div class="fact"><b>80%</b> of skincare buys are social-influenced</div>
+    <div class="fact"><b>60%</b> of GCC shoppers are under 30</div>
+  </div>
+</div></header>
+
+<!-- 01 SHOP BY CONCERN -->
+<section class="opt"><div class="wrap">
+  <div class="opt-head"><div class="opt-no">01</div><div class="opt-meta">
+    <h2>Shop by Concern</h2>
+    <p class="opt-why">The single most-requested beauty homepage block. GCC shoppers buy by <b>problem to solve</b>, not category — solution-based collections (brightening, dark spots, SPF) are proven to lift conversion.</p>
+  </div></div>
+  <div class="mock">
+    <div class="mh"><div class="t">What's your skin goal?<small>Shop by what you want to fix</small></div><span class="more">View all ›</span></div>
+    <div class="concerns">
+      <a class="ctile"><span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg></span><span class="cn">Hydration</span><span class="cc">38 products</span></a>
+      <a class="ctile"><span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span><span class="cn">Glow &amp; Radiance</span><span class="cc">46 products</span></a>
+      <a class="ctile"><span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.3"/><circle cx="15" cy="13" r="1.3"/></svg></span><span class="cn">Dark Spots &amp; Tone</span><span class="cc">29 products</span></a>
+      <a class="ctile"><span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></span><span class="cn">Sun Protection</span><span class="cc">22 products</span></a>
+      <a class="ctile"><span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="9.5" r="1"/><circle cx="14" cy="14" r="1.2"/><circle cx="15" cy="8" r=".8"/></svg></span><span class="cn">Acne &amp; Blemishes</span><span class="cc">31 products</span></a>
+      <a class="ctile"><span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 18c4-2 4-12 8-12s4 10 8 12"/></svg></span><span class="cn">Anti-Aging</span><span class="cc">25 products</span></a>
+      <a class="ctile"><span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></span><span class="cn">Sensitive &amp; Barrier</span><span class="cc">19 products</span></a>
+      <a class="ctile"><span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="10" cy="9" r=".9"/><circle cx="14" cy="11" r=".9"/><circle cx="11" cy="14" r=".9"/></svg></span><span class="cn">Pores &amp; Oil</span><span class="cc">27 products</span></a>
+    </div>
+  </div>
+</div></section>
+
+<!-- 02 SKIN QUIZ -->
+<section class="opt"><div class="wrap">
+  <div class="opt-head"><div class="opt-no">02</div><div class="opt-meta">
+    <h2>Find Your Glow — Skin Quiz</h2>
+    <p class="opt-why">A 1-minute quiz replaces the in-store beauty advisor and removes choice overload. <b>The highest-converting tool</b> in beauty e-commerce, and a natural email-capture point.</p>
+  </div></div>
+  <div class="mock">
+    <div class="quiz">
+      <div>
+        <h3>Not sure where to start?</h3>
+        <p>Answer 5 quick questions and get a personalised Korean skincare routine — built for your skin and the UAE climate.</p>
+        <div class="qchips"><span class="qchip">Dry</span><span class="qchip">Oily</span><span class="qchip">Combination</span><span class="qchip">Sensitive</span><span class="qchip">Not sure</span></div>
+        <button class="btn qbtn">Start the quiz · get 10% off</button>
+      </div>
+      <div class="qsteps">
+        <div class="qstep"><span class="qn">1</span><span>Tell us your skin type &amp; goals</span></div>
+        <div class="qstep"><span class="qn">2</span><span>Get a routine matched to you</span></div>
+        <div class="qstep"><span class="qn">3</span><span>Add the whole routine in one tap</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 03 BUILD YOUR ROUTINE -->
+<section class="opt"><div class="wrap">
+  <div class="opt-head"><div class="opt-no">03</div><div class="opt-meta">
+    <h2>Build Your Routine — 5-Step Set</h2>
+    <p class="opt-why">Pre-built routines bundled at a saving raise <b>average order value</b> and teach newcomers the K-beauty steps — a tactic Soko Glam and other top stores lean on heavily.</p>
+  </div></div>
+  <div class="mock">
+    <div class="mh"><div class="t">Your complete glass-skin routine<small>5 steps that work together — bundled to save</small></div></div>
+    <div class="routine">
+      <div class="rstep"><div class="rn">Step 1 · Cleanse</div><div class="rthumb">KB</div><div class="rname">Heartleaf Cleansing Oil</div><div class="rprice">AED 79</div></div>
+      <div class="rstep"><div class="rn">Step 2 · Tone</div><div class="rthumb">KB</div><div class="rname">Heartleaf 77 Toner</div><div class="rprice">AED 89</div></div>
+      <div class="rstep"><div class="rn">Step 3 · Treat</div><div class="rthumb">KB</div><div class="rname">PDRN Glow Serum</div><div class="rprice">AED 149</div></div>
+      <div class="rstep"><div class="rn">Step 4 · Moisturise</div><div class="rthumb">KB</div><div class="rname">Capsule Cream</div><div class="rprice">AED 129</div></div>
+      <div class="rstep"><div class="rn">Step 5 · Protect</div><div class="rthumb">KB</div><div class="rname">Relief Sun SPF50+</div><div class="rprice">AED 95</div></div>
+    </div>
+    <div class="routine-foot">
+      <div class="rsum">Complete routine <b>AED 432</b><s>AED 541</s><span class="save-pill">SAVE 20%</span></div>
+      <button class="btn">Add full routine to bag</button>
+    </div>
+  </div>
+</div></section>
+
+<!-- 04 SHOP BY SKIN TYPE -->
+<section class="opt"><div class="wrap">
+  <div class="opt-head"><div class="opt-no">04</div><div class="opt-meta">
+    <h2>Shop by Skin Type</h2>
+    <p class="opt-why">GCC shoppers prefer products <b>tailored to their skin type</b> over generic picks. A fast, tappable filter that gets first-time visitors to relevant products in one click.</p>
+  </div></div>
+  <div class="mock">
+    <div class="mh"><div class="t">Find your match<small>Pick your skin type</small></div></div>
+    <div class="types">
+      <a class="tpill"><span class="td" style="background:#7CC6F0"></span>Dry</a>
+      <a class="tpill"><span class="td" style="background:#F0C04B"></span>Oily</a>
+      <a class="tpill"><span class="td" style="background:#9ED9A6"></span>Combination</a>
+      <a class="tpill"><span class="td" style="background:#F2A0B5"></span>Sensitive</a>
+      <a class="tpill"><span class="td" style="background:#C9B6E4"></span>Normal</a>
+      <a class="tpill"><span class="td" style="background:#E78F6E"></span>Acne-Prone</a>
+      <a class="tpill"><span class="td" style="background:#7FD3C3"></span>Mature</a>
+    </div>
+  </div>
+</div></section>
+
+<!-- 05 CLIMATE -->
+<section class="opt"><div class="wrap">
+  <div class="opt-head"><div class="opt-no">05</div><div class="opt-meta">
+    <h2>Made for UAE Weather</h2>
+    <p class="opt-why">A section nobody else localises well. Heat, humidity, AC and a <b>year-round UV index of 9–12</b> make SPF and hydration daily essentials — speak directly to the Gulf climate.</p>
+  </div></div>
+  <div class="mock">
+    <div class="mh"><div class="t">Skincare built for the Gulf<small>Heat · humidity · AC · year-round sun</small></div></div>
+    <div class="climate">
+      <div class="clcard"><span class="clic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></span><h4>Daily SPF, no white cast</h4><p>Lightweight Korean sunscreens that survive UV 9–12 without the greasy feel.</p></div>
+      <div class="clcard"><span class="clic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg></span><h4>All-day hydration</h4><p>Barrier-loving moisture that holds up against air-con and desert dryness.</p></div>
+      <div class="clcard"><span class="clic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8 14c1.5 1.5 6.5 1.5 8 0"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/></svg></span><h4>Anti-pollution glow</h4><p>Antioxidant serums that defend city skin and keep your radiance up.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 06 VIRAL / TIKTOK -->
+<section class="opt"><div class="wrap">
+  <div class="opt-head"><div class="opt-no">06</div><div class="opt-meta">
+    <h2>Viral on TikTok — Trending Now</h2>
+    <p class="opt-why">Social content drives up to <b>80% of skincare decisions</b> in the region. Surface what's blowing up, plus real creator clips, to turn the FOMO into add-to-carts.</p>
+  </div></div>
+  <div class="mock">
+    <div class="mh"><div class="t">Trending in the UAE right now<small>The products everyone's talking about</small></div><span class="more">Shop all viral ›</span></div>
+    <div class="prow">
+      <div class="pcard"><div class="pthumb"><span class="badge hot">TRENDING</span>KB</div><div class="pbody"><div class="pbrand">Medicube</div><div class="pname">PDRN Pink Collagen Capsule Cream</div><div class="pmeta"><span class="pprice">AED 129</span><span class="prate">★ 4.9</span></div></div></div>
+      <div class="pcard"><div class="pthumb"><span class="badge hot">TRENDING</span>KB</div><div class="pbody"><div class="pbrand">Anua</div><div class="pname">Heartleaf 77 Soothing Toner</div><div class="pmeta"><span class="pprice">AED 89</span><span class="prate">★ 4.8</span></div></div></div>
+      <div class="pcard"><div class="pthumb"><span class="badge hot">TRENDING</span>KB</div><div class="pbody"><div class="pbrand">Beauty of Joseon</div><div class="pname">Relief Sun SPF50+ Rice + Probiotics</div><div class="pmeta"><span class="pprice">AED 65</span><span class="prate">★ 5.0</span></div></div></div>
+      <div class="pcard"><div class="pthumb"><span class="badge hot">TRENDING</span>KB</div><div class="pbody"><div class="pbrand">COSRX</div><div class="pname">Advanced Snail 96 Mucin Essence</div><div class="pmeta"><span class="pprice">AED 79</span><span class="prate">★ 4.9</span></div></div></div>
+    </div>
+    <div class="ugc">
+      <div class="ugct"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="hand">@dubaiglow</span></div>
+      <div class="ugct"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="hand">@noorskin</span></div>
+      <div class="ugct"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="hand">@kbeautyuae</span></div>
+      <div class="ugct"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="hand">@glowwithsara</span></div>
+      <div class="ugct"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="hand">@skinbyaisha</span></div>
+      <div class="ugct"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="hand">@mariamreviews</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 07 SHOP BY INGREDIENT -->
+<section class="opt"><div class="wrap">
+  <div class="opt-head"><div class="opt-no">07</div><div class="opt-meta">
+    <h2>Shop by Ingredient</h2>
+    <p class="opt-why">Young GCC shoppers are <b>science-led and ingredient-literate</b>. Let them shop the hero actives directly — it builds authority and supports premium pricing.</p>
+  </div></div>
+  <div class="mock">
+    <div class="mh"><div class="t">Shop the hero ingredients<small>Know your actives</small></div></div>
+    <div class="ings">
+      <a class="ing"><span class="iemoji">P</span><span><span class="iname">PDRN</span><span class="idesc">Plumping &amp; bounce</span></span></a>
+      <a class="ing"><span class="iemoji">C</span><span><span class="iname">Centella (Cica)</span><span class="idesc">Calms &amp; soothes</span></span></a>
+      <a class="ing"><span class="iemoji">N</span><span><span class="iname">Niacinamide</span><span class="idesc">Brightens tone</span></span></a>
+      <a class="ing"><span class="iemoji">H</span><span><span class="iname">Hyaluronic Acid</span><span class="idesc">Deep hydration</span></span></a>
+      <a class="ing"><span class="iemoji">R</span><span><span class="iname">Retinol</span><span class="idesc">Smooths &amp; firms</span></span></a>
+      <a class="ing"><span class="iemoji">V</span><span><span class="iname">Vitamin C</span><span class="idesc">Glow &amp; dark spots</span></span></a>
+    </div>
+  </div>
+</div></section>
+
+<!-- 08 VALUE / BUNDLES -->
+<section class="opt"><div class="wrap">
+  <div class="opt-head"><div class="opt-no">08</div><div class="opt-meta">
+    <h2>Bundles &amp; Value Picks</h2>
+    <p class="opt-why">The "Wiser Wallet" shopper weighs value carefully. Pair discounted <b>glow sets</b> with an "under AED 54" doorway so every budget finds a reason to start.</p>
+  </div></div>
+  <div class="mock">
+    <div class="value">
+      <div>
+        <div class="mh"><div class="t">Glow sets — save up to 30%</div><span class="more">All bundles ›</span></div>
+        <div class="vbundles">
+          <div class="pcard"><div class="pthumb"><span class="badge">-30%</span>KB</div><div class="pbody"><div class="pbrand">SKIN1004</div><div class="pname">Centella Travel Kit</div><div class="pmeta"><span class="pprice">AED 139<s>AED 199</s></span><span class="prate">★ 5.0</span></div></div></div>
+          <div class="pcard"><div class="pthumb"><span class="badge">-25%</span>KB</div><div class="pbody"><div class="pbrand">Anua</div><div class="pname">5-Step Glow Set</div><div class="pmeta"><span class="pprice">AED 564<s>AED 815</s></span><span class="prate">★ 4.9</span></div></div></div>
+        </div>
+      </div>
+      <div class="under54">
+        <span class="u-eye">Budget glow</span>
+        <h3>Everything under AED 54</h3>
+        <p>Cult K-beauty heroes that won't break the bank.</p>
+        <button class="btn" style="align-self:flex-start">Shop the deals</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 09 REVIEWS WALL -->
+<section class="opt"><div class="wrap">
+  <div class="opt-head"><div class="opt-no">09</div><div class="opt-meta">
+    <h2>Loved Across the UAE</h2>
+    <p class="opt-why">Authenticity worries are the #1 barrier for buying Korean beauty online. A wall of <b>real, verified reviews</b> and customer photos is the strongest trust signal you can show.</p>
+  </div></div>
+  <div class="mock">
+    <div class="rev-top">
+      <div><div class="rev-big">4.9</div><div class="rev-stars">★★★★★</div></div>
+      <div><div style="font-size:14px;font-weight:700">Rated excellent by UAE shoppers</div><div class="rev-sub">Based on 12,400+ verified reviews</div></div>
+      <button class="btn ghost sm" style="margin-left:auto">Read reviews</button>
+    </div>
+    <div class="rev-cards">
+      <div class="rcard"><div class="rh"><span class="rav">FA</span><div><div class="rn">Fatima A. <span class="rv">✓ Verified</span></div></div></div><div class="rstars">★★★★★</div><div class="rt">Arrived in 2 days in Dubai, sealed and 100% authentic. The glow is real!</div></div>
+      <div class="rcard"><div class="rh"><span class="rav">NH</span><div><div class="rn">Noor H. <span class="rv">✓ Verified</span></div></div></div><div class="rstars">★★★★★</div><div class="rt">My dark spots are fading after 3 weeks. Free samples in every order too.</div></div>
+      <div class="rcard"><div class="rh"><span class="rav">MR</span><div><div class="rn">Mariam R. <span class="rv">✓ Verified</span></div></div></div><div class="rstars">★★★★★</div><div class="rt">Finally a UAE store with real Korean brands. My whole routine is from here now.</div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 10 PERKS / REWARDS -->
+<section class="opt"><div class="wrap">
+  <div class="opt-head"><div class="opt-no">10</div><div class="opt-meta">
+    <h2>Free Gifts &amp; Glow Rewards</h2>
+    <p class="opt-why">Gifts-with-purchase, loyalty points and referrals are proven retention drivers and a regional favourite. They nudge bigger baskets and turn one order into repeat ones.</p>
+  </div></div>
+  <div class="mock">
+    <div class="perks">
+      <div class="perk"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13M12 8S9 3 6.5 4.5 9 8 12 8zM12 8s3-5 5.5-3.5S15 8 12 8z"/></svg></span><h4>Free gift over AED 199</h4><p>Unlock a deluxe Korean skincare sample with every qualifying order.</p></div>
+      <div class="perk"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m12 2 2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg></span><h4>Glow Rewards</h4><p>Earn points on every purchase and redeem them for money off your faves.</p></div>
+      <div class="perk"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5M15 20c0-2 1-3.5 3-3.5"/></svg></span><h4>Refer a friend</h4><p>Give AED 25, get AED 25 — share your glow and you both save.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- BONUS A: SEASONAL -->
+<section class="opt"><div class="wrap">
+  <div class="opt-head"><div class="opt-no">+</div><div class="opt-meta">
+    <h2>Bonus · Ramadan &amp; Eid Edit (seasonal)</h2>
+    <p class="opt-why">A swappable seasonal hero for the Gulf's biggest gifting moments — Ramadan, Eid, White Friday, anniversary. Drives urgency and gifting baskets at peak times.</p>
+  </div></div>
+  <div class="mock">
+    <div class="season">
+      <div class="moon"></div>
+      <span class="s-eye">Ramadan Glow Edit</span>
+      <h3>Gift the glow this Ramadan.</h3>
+      <p>Limited-edition sets, ready-to-gift wrapping and an extra 30% off with code GLOW30.</p>
+      <button class="btn">Shop the edit</button>
+    </div>
+  </div>
+</div></section>
+
+<!-- BONUS B: EDITORIAL -->
+<section class="opt"><div class="wrap">
+  <div class="opt-head"><div class="opt-no">+</div><div class="opt-meta">
+    <h2>Bonus · The Glow Journal (editorial)</h2>
+    <p class="opt-why">Education builds trust and brings in <b>SEO traffic</b> (blogging stores see ~55% more visitors). Routines and ingredient guides keep shoppers returning between purchases.</p>
+  </div></div>
+  <div class="mock">
+    <div class="mh"><div class="t">The Glow Journal<small>Routines, tips &amp; ingredient guides</small></div><span class="more">Read more ›</span></div>
+    <div class="journal">
+      <div class="jcard"><div class="jthumb">KB</div><div class="jbody"><div class="jtag">Routine</div><h4>The 5-step Korean routine for UAE summer skin</h4><p>5 min read</p></div></div>
+      <div class="jcard"><div class="jthumb">KB</div><div class="jbody"><div class="jtag">Ingredient</div><h4>PDRN explained: the "salmon glow" everyone wants</h4><p>4 min read</p></div></div>
+      <div class="jcard"><div class="jthumb">KB</div><div class="jbody"><div class="jtag">Concern</div><h4>Fading dark spots in our climate: what actually works</h4><p>6 min read</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <p>Preview only — nothing here is wired into the live store yet.<br>Tell me the section numbers you like (e.g. <b>“build 01, 02, 03 and 06”</b>) and I'll add them to the homepage in your real KBB design.</p>
+</div></footer>
+
+</body>
+</html>
